@@ -1,0 +1,15 @@
+{
+    "Metadata": {
+        "title": "Esbós",
+        "description": "La red social para estudiantes de Bellas Artes: publica tus proyectos en proceso, comparte y colabora."
+    },
+    "Home": {
+        "title": "Esbós",
+        "tagline": "Muestra tus proyectos en proceso, comparte y colabora con otros estudiantes de Bellas Artes."
+    },
+    "LanguageSwitcher": {
+        "label": "Idioma",
+        "es": "Castellano",
+        "ca": "Valencià"
+    }
+}
