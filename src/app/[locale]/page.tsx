@@ -20,13 +20,15 @@ export default async function HomePage({
     } = await supabase.auth.getUser();
 
     let displayName: string | null = null;
+    let username: string | null = null;
     if (user) {
         const { data: profile } = await supabase
             .from("profiles")
-            .select("display_name")
+            .select("display_name, username")
             .eq("id", user.id)
             .maybeSingle();
         displayName = profile?.display_name ?? null;
+        username = profile?.username ?? null;
     }
 
     return (
@@ -37,6 +39,11 @@ export default async function HomePage({
             {user ? (
                 <div className="flex items-center gap-4">
                     <span>{tAuth("nav.hello", { name: displayName ?? "" })}</span>
+                    {username && (
+                        <Link href={`/u/${username}`} className="text-sm font-medium underline">
+                            {tAuth("nav.myProfile")}
+                        </Link>
+                    )}
                     <form action={logout}>
                         <button type="submit" className="rounded-full border border-neutral-300 px-4 py-1.5 text-sm font-medium hover:border-neutral-900">
                             {tAuth("nav.logout")}
