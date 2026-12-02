@@ -13,7 +13,8 @@
             "login": "Entrar",
             "signup": "Registrar-se",
             "logout": "Eixir",
-            "hello": "Hola, {name}"
+            "hello": "Hola, {name}",
+            "myProfile": "El meu perfil"
         },
         "signup": {
             "title": "Crea el teu compte",
@@ -53,5 +54,43 @@
         "label": "Idioma",
         "es": "Castellano",
         "ca": "Valencià"
+    },
+
+    "Profile": {
+        "editTitle": "Edita el perfil",
+        "displayName": "Nom",
+        "discipline": "Disciplina",
+        "disciplineNone": "Sense especificar",
+        "bio": "Sobre tu",
+        "bioHint": "Màxim 500 caràcters",
+        "save": "Guarda els canvis",
+        "saved": "Canvis guardats",
+        "avatar": "Foto de perfil",
+        "avatarChange": "Canvia la foto",
+        "avatarHint": "JPG, PNG o WebP. Màxim 5 MB.",
+        "uploading": "Pujant…",
+        "viewProfile": "Veure el meu perfil",
+        "edit": "Edita el perfil",
+        "noBio": "Encara no hi ha cap descripció.",
+        "errors": {
+            "invalid": "Revisa les dades.",
+            "generic": "Alguna cosa ha anat malament. Torna-ho a provar.",
+            "fileType": "Format no admés. Usa JPG, PNG o WebP.",
+            "fileSize": "La imatge pesa més de 5 MB."
+        }
+    },
+    
+    "Disciplines": {
+        "pintura": "Pintura",
+        "escultura": "Escultura",
+        "dibujo": "Dibuix",
+        "grabado": "Gravat",
+        "fotografia": "Fotografia",
+        "videoarte": "Videoart",
+        "diseno": "Disseny",
+        "ilustracion": "Il·lustració",
+        "ceramica": "Ceràmica",
+        "arte_digital": "Art digital",
+        "otras": "Altres"
     }
 }
