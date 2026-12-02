@@ -1,0 +1,99 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import FeedFilters from "@/components/FeedFilters";
+import ProjectCard, { type ProjectCardData } from "@/components/ProjectCard";
+import { Link } from "@/i18n/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { buildFeedQuery, feedFiltersSchema } from "@/lib/validation/feed";
+
+const PAGE_SIZE = 12;
+
+type SearchParams = Record<string, string | string[] | undefined>;
+const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+
+export default async function FeedPage({
+    params,
+    searchParams,
+}: {
+    params: Promise<{ locale: string }>;
+    searchParams: Promise<SearchParams>;
+}) {
+    const { locale } = await params;
+    setRequestLocale(locale);
+    const t = await getTranslations("Feed");
+    const sp = await searchParams;
+
+    const filters = feedFiltersSchema.parse({
+        discipline: first(sp.discipline),
+        status: first(sp.status),
+        tag: first(sp.tag)?.trim().toLowerCase(),
+        collab: first(sp.collab),
+        page: first(sp.page),
+    });
+
+    const from = (filters.page - 1) * PAGE_SIZE;
+    const supabase = await createClient();
+
+    let query = supabase
+        .from("projects")
+        .select(
+            "id, title, status, discipline, tags, seeking_collaborators, author:profiles(username, display_name, avatar_path), project_images(path, position, alt_text)",
+            { count: "exact" },
+        )
+        .order("created_at", { ascending: false })
+        .range(from, from + PAGE_SIZE - 1);
+
+    if (filters.discipline) query = query.eq("discipline", filters.discipline);
+    if (filters.status) query = query.eq("status", filters.status);
+    if (filters.collab) query = query.eq("seeking_collaborators", true);
+    if (filters.tag) query = query.contains("tags", [filters.tag]);
+
+    const { data, count, error } = await query;
+    const projects = error ? [] : ((data ?? []) as unknown as ProjectCardData[]);
+    const total = error ? 0 : (count ?? 0);
+    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    const hasFilters = Boolean(filters.discipline || filters.status || filters.tag || filters.collab);
+
+    return (
+        <main className="mx-auto max-w-5xl space-y-6 px-4 py-10">
+            <h1 className="text-3xl font-bold">{t("title")}</h1>
+
+            <FeedFilters filters={filters} />
+
+            <p className="text-sm text-neutral-500" aria-live="polite">
+                {t("results", { count: total })}
+            </p>
+
+            {projects.length > 0 ? (
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {projects.map((p) => (
+                        <ProjectCard key={p.id} project={p} />
+                    ))}
+                </div>
+            ) : (
+                <p className="py-10 text-center text-neutral-500">
+                    {hasFilters ? t("empty") : t("emptyAll")}
+                </p>
+            )}
+
+            {totalPages > 1 && (
+                <nav className="flex items-center justify-between text-sm" aria-label={t("pagination")}>
+                    {filters.page > 1 ? (
+                        <Link href={{ pathname: "/feed", query: buildFeedQuery(filters, filters.page - 1) }} className="font-medium underline">
+                            {t("prev")}
+                        </Link>
+                    ) : (
+                        <span />
+                    )}
+                    <span className="text-neutral-500">{t("page", { page: filters.page, total: totalPages })}</span>
+                    {filters.page < totalPages ? (
+                        <Link href={{ pathname: "/feed", query: buildFeedQuery(filters, filters.page + 1) }} className="font-medium underline">
+                            {t("next")}
+                        </Link>
+                    ) : (
+                        <span />
+                    )}
+                </nav>
+            )}
+        </main>
+    );
+}

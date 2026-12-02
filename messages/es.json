@@ -113,6 +113,26 @@
             "fileSize": "Una imagen pesa más de 5 MB."
         }
     },
+
+    "Feed": {
+        "title": "Explorar proyectos",
+        "discipline": "Disciplina",
+        "allDisciplines": "Todas",
+        "status": "Estado",
+        "allStatuses": "Todos",
+        "tag": "Etiqueta",
+        "tagPlaceholder": "p. ej. óleo",
+        "collabOnly": "Solo los que buscan colaboradores",
+        "apply": "Aplicar",
+        "clear": "Quitar filtros",
+        "results": "{count, plural, one {# proyecto} other {# proyectos}}",
+        "empty": "No hay proyectos con esos filtros.",
+        "emptyAll": "Todavía no hay proyectos. ¡Sé el primero en publicar!",
+        "pagination": "Paginación",
+        "prev": "Anterior",
+        "next": "Siguiente",
+        "page": "Página {page} de {total}"
+    },
     
     "Disciplines": {
         "pintura": "Pintura",

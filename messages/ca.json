@@ -114,6 +114,26 @@
         }
     },
     
+    "Feed": {
+        "title": "Explora projectes",
+        "discipline": "Disciplina",
+        "allDisciplines": "Totes",
+        "status": "Estat",
+        "allStatuses": "Tots",
+        "tag": "Etiqueta",
+        "tagPlaceholder": "p. ex. oli",
+        "collabOnly": "Només els que cerquen col·laboradors",
+        "apply": "Aplica",
+        "clear": "Lleva els filtres",
+        "results": "{count, plural, one {# projecte} other {# projectes}}",
+        "empty": "No hi ha projectes amb eixos filtres.",
+        "emptyAll": "Encara no hi ha projectes. Sigues el primer a publicar!",
+        "pagination": "Paginació",
+        "prev": "Anterior",
+        "next": "Següent",
+        "page": "Pàgina {page} de {total}"
+    },
+    
     "Disciplines": {
         "pintura": "Pintura",
         "escultura": "Escultura",
