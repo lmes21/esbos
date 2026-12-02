@@ -4,6 +4,7 @@ import Avatar from "@/components/Avatar";
 import { Link } from "@/i18n/navigation";
 import { avatarUrl } from "@/lib/avatar";
 import { createClient } from "@/lib/supabase/server";
+import ProjectCard, { type ProjectCardData } from "@/components/ProjectCard";
 
 export default async function PublicProfilePage({
     params,
@@ -28,6 +29,13 @@ export default async function PublicProfilePage({
     } = await supabase.auth.getUser();
     const isOwn = user?.id === profile.id;
 
+    const tProj = await getTranslations("Projects");
+    const { data: projects } = await supabase
+        .from("projects")
+        .select("id, title, status, discipline, seeking_collaborators, project_images(path, position, alt_text)")
+        .eq("author_id", profile.id)
+        .order("created_at", { ascending: false });
+
     return (
         <main className="mx-auto max-w-2xl px-4 py-10">
             <div className="flex items-center gap-5">
@@ -48,10 +56,28 @@ export default async function PublicProfilePage({
             </p>
 
             {isOwn && (
-                <Link href="/profile/edit" className="mt-6 inline-block rounded-full border border-neutral-300 px-4 py-1.5 text-sm font-medium hover:border-neutral-900">
-                    {t("edit")}
-                </Link>
+                <div className="mt-6 flex gap-3">
+                    <Link href="/profile/edit" className="rounded-full border border-neutral-300 px-4 py-1.5 text-sm font-medium hover:border-neutral-900">
+                        {t("edit")}
+                    </Link>
+                    <Link href="/projects/new" className="rounded-full bg-neutral-900 px-4 py-1.5 text-sm font-medium text-white hover:bg-neutral-700">
+                        {tProj("newButton")}
+                    </Link>
+                </div>
             )}
+
+            <section className="mt-10">
+                <h2 className="mb-4 text-xl font-bold">{tProj("myProjects")}</h2>
+                {projects && projects.length > 0 ? (
+                    <div className="grid gap-4 sm:grid-cols-2">
+                        {(projects as ProjectCardData[]).map((p) => (
+                            <ProjectCard key={p.id} project={p} />
+                        ))}
+                    </div>
+                ) : (
+                    <p className="text-neutral-500">{tProj("noProjects")}</p>
+                )}
+            </section>
         </main>
     );
 }
