@@ -79,6 +79,40 @@
             "fileSize": "La imagen pesa más de 5 MB."
         }
     },
+
+    "Projects": {
+        "newTitle": "Publicar proyecto",
+        "title": "Título",
+        "description": "Descripción",
+        "descriptionHint": "Cuenta en qué estás trabajando: técnica, materiales, qué quieres mejorar.",
+        "discipline": "Disciplina",
+        "disciplinePick": "Elige una disciplina",
+        "tags": "Etiquetas",
+        "tagsHint": "Separadas por comas, máximo 5. Ej.: óleo, retrato, paisaje",
+        "status": "Estado",
+        "statusInProgress": "En proceso",
+        "statusFinished": "Terminado",
+        "seeking": "Busco colaboradores",
+        "collab": "Busca colaboradores",
+        "images": "Imágenes",
+        "imagesHint": "De 1 a 6 imágenes. JPG, PNG o WebP, máximo 5 MB cada una.",
+        "addImages": "Añadir imágenes",
+        "altText": "Descripción de la imagen (opcional)",
+        "remove": "Quitar",
+        "publish": "Publicar",
+        "publishing": "Publicando…",
+        "myProjects": "Proyectos",
+        "newButton": "Publicar proyecto",
+        "noProjects": "Todavía no hay proyectos.",
+        "errors": {
+            "invalid": "Revisa los datos del proyecto.",
+            "generic": "Algo ha ido mal. Inténtalo de nuevo.",
+            "noImages": "Añade al menos una imagen.",
+            "tooMany": "Máximo 6 imágenes.",
+            "fileType": "Formato no admitido. Usa JPG, PNG o WebP.",
+            "fileSize": "Una imagen pesa más de 5 MB."
+        }
+    },
     
     "Disciplines": {
         "pintura": "Pintura",

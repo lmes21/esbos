@@ -80,6 +80,40 @@
         }
     },
     
+    "Projects": {
+        "newTitle": "Publica un projecte",
+        "title": "Títol",
+        "description": "Descripció",
+        "descriptionHint": "Conta en què estàs treballant: tècnica, materials, què vols millorar.",
+        "discipline": "Disciplina",
+        "disciplinePick": "Tria una disciplina",
+        "tags": "Etiquetes",
+        "tagsHint": "Separades per comes, màxim 5. Ex.: oli, retrat, paisatge",
+        "status": "Estat",
+        "statusInProgress": "En procés",
+        "statusFinished": "Acabat",
+        "seeking": "Cerque col·laboradors",
+        "collab": "Cerca col·laboradors",
+        "images": "Imatges",
+        "imagesHint": "D'1 a 6 imatges. JPG, PNG o WebP, màxim 5 MB cada una.",
+        "addImages": "Afig imatges",
+        "altText": "Descripció de la imatge (opcional)",
+        "remove": "Lleva",
+        "publish": "Publica",
+        "publishing": "Publicant…",
+        "myProjects": "Projectes",
+        "newButton": "Publica un projecte",
+        "noProjects": "Encara no hi ha projectes.",
+        "errors": {
+            "invalid": "Revisa les dades del projecte.",
+            "generic": "Alguna cosa ha anat malament. Torna-ho a provar.",
+            "noImages": "Afig almenys una imatge.",
+            "tooMany": "Màxim 6 imatges.",
+            "fileType": "Format no admés. Usa JPG, PNG o WebP.",
+            "fileSize": "Una imatge pesa més de 5 MB."
+        }
+    },
+    
     "Disciplines": {
         "pintura": "Pintura",
         "escultura": "Escultura",
