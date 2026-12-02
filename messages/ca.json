@@ -14,7 +14,8 @@
             "signup": "Registrar-se",
             "logout": "Eixir",
             "hello": "Hola, {name}",
-            "myProfile": "El meu perfil"
+            "myProfile": "El meu perfil",
+            "explore": "Explora"
         },
         "signup": {
             "title": "Crea el teu compte",

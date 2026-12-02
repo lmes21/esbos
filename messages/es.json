@@ -14,7 +14,8 @@
             "signup": "Registrarse",
             "logout": "Salir",
             "hello": "Hola, {name}",
-            "myProfile": "Mi perfil"
+            "myProfile": "Mi perfil",
+            "explore": "Explorar"
         },
         "signup": {
             "title": "Crea tu cuenta",
