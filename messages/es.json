@@ -7,6 +7,48 @@
         "title": "Esbós",
         "tagline": "Muestra tus proyectos en proceso, comparte y colabora con otros estudiantes de Bellas Artes."
     },
+
+    "Auth": {
+        "nav": {
+            "login": "Entrar",
+            "signup": "Registrarse",
+            "logout": "Salir",
+            "hello": "Hola, {name}"
+        },
+        "signup": {
+            "title": "Crea tu cuenta",
+            "displayName": "Nombre",
+            "username": "Nombre de usuario",
+            "usernameHint": "3-20 caracteres: minúsculas, números y _",
+            "email": "Correo electrónico",
+            "password": "Contraseña",
+            "passwordHint": "Mínimo 8 caracteres",
+            "ageConfirmed": "Confirmo que tengo 18 años o más",
+            "acceptTerms": "Acepto las normas de la comunidad y el aviso de privacidad",
+            "submit": "Crear cuenta",
+            "haveAccount": "¿Ya tienes cuenta?",
+            "goLogin": "Entra",
+            "successTitle": "Revisa tu correo",
+            "successText": "Te hemos enviado un enlace para confirmar tu cuenta. Si no lo ves, mira en la carpeta de spam."
+        },
+        "login": {
+            "title": "Entra en Esbós",
+            "submit": "Entrar",
+            "noAccount": "¿No tienes cuenta?",
+            "goSignup": "Regístrate",
+            "confirmError": "No se pudo confirmar el enlace. Prueba a registrarte o a entrar de nuevo."
+        },
+        "errors": {
+            "invalid": "Revisa los datos: hay campos incorrectos.",
+            "usernameTaken": "Ese nombre de usuario ya está en uso.",
+            "weakPassword": "La contraseña es demasiado débil. Usa al menos 8 caracteres y mezcla letras y números.",
+            "rateLimit": "Demasiados intentos. Espera unos minutos.",
+            "invalidCredentials": "Correo o contraseña incorrectos.",
+            "notConfirmed": "Aún no has confirmado tu correo. Revisa tu bandeja de entrada.",
+            "generic": "Algo ha ido mal. Inténtalo de nuevo."
+        }
+    },
+
     "LanguageSwitcher": {
         "label": "Idioma",
         "es": "Castellano",
