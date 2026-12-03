@@ -24,20 +24,24 @@ export default function ProjectCard({ project }: { project: ProjectCardData }) {
 
     return (
         <article className="overflow-hidden rounded-xl border border-neutral-200">
-            {cover ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                    src={projectImageUrl(cover.path)}
-                    alt={cover.alt_text || project.title}
-                    loading="lazy"
-                    className="aspect-[4/3] w-full object-cover"
-                />
-            ) : (
-                <div className="aspect-[4/3] w-full bg-neutral-100" />
-            )}
+            <Link href={`/p/${project.id}`} tabIndex={-1} aria-hidden="true" className="block">
+                {cover ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                        src={projectImageUrl(cover.path)}
+                        alt={cover.alt_text || project.title}
+                        loading="lazy"
+                        className="aspect-[4/3] w-full object-cover"
+                    />
+                ) : (
+                    <div className="aspect-[4/3] w-full bg-neutral-100" />
+                )}
+            </Link>
 
             <div className="space-y-2 p-3">
-                <h3 className="font-semibold">{project.title}</h3>
+                <h3 className="font-semibold">
+                    <Link href={`/p/${project.id}`} className="hover:underline">{project.title}</Link>
+                </h3>
 
                 {project.author && (
                     <Link

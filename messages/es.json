@@ -112,7 +112,10 @@
             "tooMany": "Máximo 6 imágenes.",
             "fileType": "Formato no admitido. Usa JPG, PNG o WebP.",
             "fileSize": "Una imagen pesa más de 5 MB."
-        }
+        },
+        "publishedOn": "Publicado el {date}",
+        "detailCollabTitle": "Este proyecto busca colaboradores",
+        "detailCollabText": "Deja un comentario para ofrecer tu ayuda o ponerte en contacto con su autor."
     },
 
     "Feed": {
