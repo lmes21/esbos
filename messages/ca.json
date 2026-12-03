@@ -168,5 +168,90 @@
         "ceramica": "Ceràmica",
         "arte_digital": "Art digital",
         "otras": "Altres"
+    },
+
+    "Footer": {
+        "label": "Informació legal",
+        "privacy": "Avís de privacitat",
+        "rules": "Normes de la comunitat",
+        "contact": "Contacte"
+    },
+    
+    "Privacy": {
+        "title": "Avís de privacitat",
+        "updated": "Última actualització: 3 de desembre de 2026",
+        "controller": {
+            "title": "Qui és el responsable",
+            "body": "El responsable del tractament de les teues dades és {owner}, a títol particular, amb contacte en {email}. Esbós és un projecte independent per a estudiants de Belles Arts."
+        },
+        "data": {
+            "title": "Quines dades tractem",
+            "body": "En registrar-te: el teu correu electrònic i la teua contrasenya (guardada de manera xifrada, mai en text llegible).\nEn el teu perfil: nom, nom d'usuari, foto, descripció i disciplina, que tu decidixes omplir.\nQuan participes: els projectes, imatges i comentaris que publiques, i els avisos que envies per a reportar contingut.\nEl teu nom, nom d'usuari, foto, descripció, projectes i comentaris són públics: qualsevol persona pot veure'ls, tinga o no compte. El teu correu no es mostra a altres usuaris."
+        },
+        "purpose": {
+            "title": "Per a què les usem",
+            "body": "Per a crear el teu compte, mostrar el teu perfil i els teus projectes, permetre comentar i col·laborar, enviar-te els correus necessaris del servei (com la confirmació del compte) i mantindre la comunitat segura revisant els avisos de contingut inadequat. No usem les teues dades per a publicitat ni les venem."
+        },
+        "legal": {
+            "title": "Base jurídica",
+            "body": "El tractament és necessari per a prestar-te el servei que sol·licites en crear el teu compte. Les dades que publiques en el teu perfil i projectes les compartixes voluntàriament. La revisió de continguts reportats respon al nostre interès legítim a mantindre una comunitat segura."
+        },
+        "recipients": {
+            "title": "Amb qui compartim dades",
+            "body": "Usem proveïdors que tracten dades per compte nostre: Supabase (base de dades, autenticació i emmagatzematge d'arxius, en servidors de la Unió Europea) i Vercel (allotjament del web). Això pot implicar transferències internacionals de dades amb les garanties legals corresponents. No cedim les teues dades a tercers per a altres finalitats, excepte obligació legal."
+        },
+        "retention": {
+            "title": "Quant de temps les conservem",
+            "body": "Mentre mantingues el teu compte. Si l'elimines des del teu perfil, s'esborren les teues dades, projectes, imatges i comentaris. Els avisos de contingut que hages enviat també s'eliminen."
+        },
+        "rights": {
+            "title": "Els teus drets",
+            "body": "Pots exercir els teus drets d'accés, rectificació, supressió, oposició, limitació del tractament i portabilitat escrivint a {email}. Pots editar les dades del perfil i eliminar el teu compte tu mateix des de l'aplicació. Si creus que no tractem bé les teues dades, pots reclamar davant l'Agència Espanyola de Protecció de Dades (www.aepd.es)."
+        },
+        "minors": {
+            "title": "Edat mínima",
+            "body": "Esbós és només per a persones majors de 18 anys. Si descobrim que un compte pertany a un menor, l'eliminarem."
+        },
+        "cookies": {
+            "title": "Galetes",
+            "body": "Usem únicament galetes tècniques necessàries per a mantindre la teua sessió iniciada i recordar el teu idioma. No usem galetes de publicitat ni d'analítica de tercers."
+        },
+        "changes": {
+            "title": "Canvis en este avís",
+            "body": "Si modifiquem este avís de manera rellevant, ho indicarem en esta pàgina amb una nova data."
+        }
+    },
+
+    "Rules": {
+        "title": "Normes de la comunitat",
+        "updated": "Última actualització: 3 de desembre de 2026",
+        "respect": {
+            "title": "Respecte",
+            "body": "Tracta els altres amb respecte. No s'admeten insults, assetjament, discriminació ni discurs d'odi."
+        },
+        "yours": {
+            "title": "La teua obra, els teus drets",
+            "body": "Publica només treballs que siguen teus o per als quals tingues permís. Si uses referències o col·labores amb altres persones, indica-ho. No s'admet el plagi."
+        },
+        "content": {
+            "title": "Contingut permés",
+            "body": "No publiques contingut il·legal, violent de manera gratuïta, sexualment explícit ni que mostre menors en situacions inapropiades. Evita dades personals de tercers (adreces, telèfons) sense el seu permís."
+        },
+        "critique": {
+            "title": "Crítiques constructives",
+            "body": "Esbós és un espai per a compartir treballs en procés. Comenta per a ajudar i aprendre; critica l'obra, no la persona."
+        },
+        "spam": {
+            "title": "Sense brossa",
+            "body": "No uses la plataforma per a publicitat no sol·licitada ni publiques el mateix contingut repetidament."
+        },
+        "accounts": {
+            "title": "Comptes",
+            "body": "Una persona, un compte, amb dades de contacte reals. No suplantes altres persones."
+        },
+        "report": {
+            "title": "Reportar",
+            "body": "Si veus contingut que incomplix estes normes, usa el botó de reportar. Revisarem els avisos i podem ocultar contingut o suspendre comptes que incomplisquen les normes. També pots escriure a {email}."
+        }
     }
 }

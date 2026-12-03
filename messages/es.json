@@ -168,5 +168,90 @@
         "ceramica": "Cerámica",
         "arte_digital": "Arte digital",
         "otras": "Otras"
+    },
+
+    "Footer": {
+        "label": "Información legal",
+        "privacy": "Aviso de privacidad",
+        "rules": "Normas de la comunidad",
+        "contact": "Contacto"
+    },
+
+    "Privacy": {
+        "title": "Aviso de privacidad",
+        "updated": "Última actualización: 3 de diciembre de 2026",
+        "controller": {
+            "title": "Quién es el responsable",
+            "body": "El responsable del tratamiento de tus datos es {owner}, a título particular, con contacto en {email}. Esbós es un proyecto independiente para estudiantes de Bellas Artes."
+        },
+        "data": {
+            "title": "Qué datos tratamos",
+            "body": "Al registrarte: tu correo electrónico y tu contraseña (guardada de forma cifrada, nunca en texto legible).\nEn tu perfil: nombre, nombre de usuario, foto, descripción y disciplina, que tú decides rellenar.\nCuando participas: los proyectos, imágenes y comentarios que publicas, y los avisos que envías para reportar contenido.\nTu nombre, nombre de usuario, foto, descripción, proyectos y comentarios son públicos: cualquier persona puede verlos, tenga o no cuenta. Tu correo no se muestra a otros usuarios."
+        },
+        "purpose": {
+            "title": "Para qué los usamos",
+            "body": "Para crear tu cuenta, mostrar tu perfil y tus proyectos, permitir comentar y colaborar, enviarte los correos necesarios del servicio (como la confirmación de tu cuenta) y mantener la comunidad segura revisando los avisos de contenido inadecuado. No usamos tus datos para publicidad ni los vendemos."
+        },
+        "legal": {
+            "title": "Base jurídica",
+            "body": "El tratamiento es necesario para prestarte el servicio que solicitas al crear tu cuenta. Los datos que publicas en tu perfil y proyectos los compartes voluntariamente. La revisión de contenidos reportados responde a nuestro interés legítimo en mantener una comunidad segura."
+        },
+        "recipients": {
+            "title": "Con quién compartimos datos",
+            "body": "Usamos proveedores que tratan datos por cuenta nuestra: Supabase (base de datos, autenticación y almacenamiento de archivos, en servidores de la Unión Europea) y Vercel (alojamiento de la web). Esto puede implicar transferencias internacionales de datos con las garantías legales correspondientes. No cedemos tus datos a terceros para otros fines, salvo obligación legal."
+        },
+        "retention": {
+            "title": "Cuánto tiempo los conservamos",
+            "body": "Mientras mantengas tu cuenta. Si la eliminas desde tu perfil, se borran tus datos, proyectos, imágenes y comentarios. Los avisos de contenido que hayas enviado también se eliminan."
+        },
+        "rights": {
+            "title": "Tus derechos",
+            "body": "Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a {email}. Puedes editar tus datos de perfil y eliminar tu cuenta tú mismo desde la aplicación. Si crees que no tratamos bien tus datos, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es)."
+        },
+        "minors": {
+            "title": "Edad mínima",
+            "body": "Esbós es solo para personas mayores de 18 años. Si descubrimos que una cuenta pertenece a un menor, la eliminaremos."
+        },
+        "cookies": {
+            "title": "Cookies",
+            "body": "Usamos únicamente cookies técnicas necesarias para mantener tu sesión iniciada y recordar tu idioma. No usamos cookies de publicidad ni de analítica de terceros."
+        },
+        "changes": {
+            "title": "Cambios en este aviso",
+            "body": "Si modificamos este aviso de forma relevante, lo indicaremos en esta página con una nueva fecha."
+        }
+    },
+    
+    "Rules": {
+        "title": "Normas de la comunidad",
+        "updated": "Última actualización: 3 de diciembre de 2026",
+        "respect": {
+            "title": "Respeto",
+            "body": "Trata a los demás con respeto. No se admiten insultos, acoso, discriminación ni discurso de odio."
+        },
+        "yours": {
+            "title": "Tu obra, tus derechos",
+            "body": "Publica solo trabajos que sean tuyos o para los que tengas permiso. Si usas referencias o colaboras con otras personas, indícalo. No se admite el plagio."
+        },
+        "content": {
+            "title": "Contenido permitido",
+            "body": "No publiques contenido ilegal, violento de forma gratuita, sexualmente explícito ni que muestre a menores en situaciones inapropiadas. Evita datos personales de terceros (direcciones, teléfonos) sin su permiso."
+        },
+        "critique": {
+            "title": "Críticas constructivas",
+            "body": "Esbós es un espacio para compartir trabajos en proceso. Comenta para ayudar y aprender; critica la obra, no a la persona."
+        },
+        "spam": {
+            "title": "Sin spam",
+            "body": "No uses la plataforma para publicidad no solicitada ni publiques el mismo contenido repetidamente."
+        },
+        "accounts": {
+            "title": "Cuentas",
+            "body": "Una persona, una cuenta, con datos de contacto reales. No suplantes a otras personas."
+        },
+        "report": {
+            "title": "Reportar",
+            "body": "Si ves contenido que incumple estas normas, usa el botón de reportar. Revisaremos los avisos y podemos ocultar contenido o suspender cuentas que incumplan las normas. También puedes escribir a {email}."
+        }
     }
 }

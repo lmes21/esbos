@@ -4,6 +4,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
+import SiteFooter from "@/components/SiteFooter";
 
 type Props = {
     children: React.ReactNode;
@@ -30,7 +31,10 @@ export default async function LocaleLayout({ children, params }: Props) {
     return (
         <html lang={locale}>
             <body className="min-h-screen bg-white text-neutral-900 antialiased">
-                <NextIntlClientProvider>{children}</NextIntlClientProvider>
+                <NextIntlClientProvider>
+                    {children}
+                    <SiteFooter />
+                </NextIntlClientProvider>
             </body>
         </html>
     );
