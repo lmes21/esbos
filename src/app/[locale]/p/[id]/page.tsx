@@ -6,6 +6,7 @@ import { avatarUrl } from "@/lib/avatar";
 import { projectImageUrl } from "@/lib/projects";
 import { createClient } from "@/lib/supabase/server";
 import Comments from "./Comments";
+import DeleteProjectButton from "./DeleteProjectButton";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -102,6 +103,7 @@ export default async function ProjectPage({
                     <p className="mt-1 text-sm text-amber-900">{t("detailCollabText")}</p>
                 </aside>
             )}
+        {user?.id === project.author_id && <DeleteProjectButton projectId={project.id} />}
         <Comments projectId={project.id} projectAuthorId={project.author_id} userId={user?.id ?? null} />
         </main>
     );

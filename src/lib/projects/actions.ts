@@ -3,6 +3,9 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { projectSchema } from "@/lib/validation/project";
+import { redirect } from "next/navigation";
+import { getLocale } from "next-intl/server";
+import { z } from "zod";
 
 export type CreateProjectResult =
     | { status: "ok"; id: string }
@@ -55,4 +58,37 @@ export async function createProject(input: unknown): Promise<CreateProjectResult
 
     revalidatePath("/", "layout");
     return { status: "ok", id: p.id };
+}
+
+export async function deleteProject(formData: FormData): Promise<void> {
+    const id = z.uuid().safeParse(String(formData.get("projectId") ?? ""));
+    if (!id.success) return;
+
+    const supabase = await createClient();
+    const {
+        data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return;
+
+    const { data: images } = await supabase
+        .from("project_images")
+        .select("path")
+        .eq("project_id", id.data);
+
+    // Solo se borra si el proyecto es tuyo; las imágenes y comentarios caen en cascada
+    const { data: deleted } = await supabase
+        .from("projects")
+        .delete()
+        .eq("id", id.data)
+        .eq("author_id", user.id)
+        .select("id");
+    if (!deleted || deleted.length === 0) return;
+
+    const paths = (images ?? []).map((i: { path: string }) => i.path);
+    if (paths.length > 0) {
+        await supabase.storage.from("project-images").remove(paths);
+    }
+
+    revalidatePath("/", "layout");
+    redirect(`/${await getLocale()}/feed`);
 }

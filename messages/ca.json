@@ -115,7 +115,9 @@
         },
         "publishedOn": "Publicat el {date}",
         "detailCollabTitle": "Este projecte cerca col·laboradors",
-        "detailCollabText": "Deixa un comentari per a oferir la teua ajuda o posar-te en contacte amb l'autor."
+        "detailCollabText": "Deixa un comentari per a oferir la teua ajuda o posar-te en contacte amb l'autor.",
+        "delete": "Elimina el projecte",
+        "confirmDelete": "Vols eliminar este projecte i les seues imatges? No es pot desfer."
     },
     
     "Feed": {

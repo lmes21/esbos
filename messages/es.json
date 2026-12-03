@@ -115,7 +115,9 @@
         },
         "publishedOn": "Publicado el {date}",
         "detailCollabTitle": "Este proyecto busca colaboradores",
-        "detailCollabText": "Deja un comentario para ofrecer tu ayuda o ponerte en contacto con su autor."
+        "detailCollabText": "Deja un comentario para ofrecer tu ayuda o ponerte en contacto con su autor.",
+        "delete": "Eliminar proyecto",
+        "confirmDelete": "¿Eliminar este proyecto y sus imágenes? No se puede deshacer."
     },
 
     "Feed": {
