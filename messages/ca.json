@@ -137,6 +137,22 @@
         "next": "Següent",
         "page": "Pàgina {page} de {total}"
     },
+
+    "Comments": {
+        "title": "Comentaris",
+        "count": "{count, plural, =0 {Sense comentaris} one {# comentari} other {# comentaris}}",
+        "empty": "Sigues la primera persona a comentar.",
+        "label": "Escriu un comentari",
+        "submit": "Comenta",
+        "delete": "Esborra",
+        "loginToComment": "Inicia sessió per a comentar.",
+        "login": "Entra",
+        "errors": {
+            "invalid": "El comentari ha de tindre entre 1 i 1000 caràcters.",
+            "auth": "Inicia sessió per a comentar.",
+            "generic": "Alguna cosa ha anat malament. Torna-ho a provar."
+        }
+    },
     
     "Disciplines": {
         "pintura": "Pintura",

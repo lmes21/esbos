@@ -137,6 +137,22 @@
         "next": "Siguiente",
         "page": "Página {page} de {total}"
     },
+
+    "Comments": {
+        "title": "Comentarios",
+        "count": "{count, plural, =0 {Sin comentarios} one {# comentario} other {# comentarios}}",
+        "empty": "Sé la primera persona en comentar.",
+        "label": "Escribe un comentario",
+        "submit": "Comentar",
+        "delete": "Borrar",
+        "loginToComment": "Inicia sesión para comentar.",
+        "login": "Entrar",
+        "errors": {
+            "invalid": "El comentario debe tener entre 1 y 1000 caracteres.",
+            "auth": "Inicia sesión para comentar.",
+            "generic": "Algo ha ido mal. Inténtalo de nuevo."
+        }
+    },
     
     "Disciplines": {
         "pintura": "Pintura",

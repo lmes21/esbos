@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { avatarUrl } from "@/lib/avatar";
 import { projectImageUrl } from "@/lib/projects";
 import { createClient } from "@/lib/supabase/server";
+import Comments from "./Comments";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -30,6 +31,9 @@ export default async function ProjectPage({
         .eq("id", id)
         .maybeSingle();
     if (!project) notFound();
+    const {
+        data: { user },
+    } = await supabase.auth.getUser();
 
     const images = [...project.project_images].sort(
         (a: { position: number }, b: { position: number }) => a.position - b.position,
@@ -98,6 +102,7 @@ export default async function ProjectPage({
                     <p className="mt-1 text-sm text-amber-900">{t("detailCollabText")}</p>
                 </aside>
             )}
+        <Comments projectId={project.id} projectAuthorId={project.author_id} userId={user?.id ?? null} />
         </main>
     );
 }
