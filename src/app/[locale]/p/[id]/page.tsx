@@ -10,6 +10,20 @@ import DeleteProjectButton from "./DeleteProjectButton";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+type ProjectDetail = {
+    id: string;
+    author_id: string;
+    title: string;
+    description: string;
+    status: "in_progress" | "finished";
+    discipline: string;
+    tags: string[];
+    seeking_collaborators: boolean;
+    created_at: string;
+    author: { username: string; display_name: string; avatar_path: string | null };
+    project_images: { path: string; position: number; alt_text: string | null }[];
+};
+
 export default async function ProjectPage({
     params,
 }: {
@@ -24,13 +38,14 @@ export default async function ProjectPage({
     const format = await getFormatter();
 
     const supabase = await createClient();
-    const { data: project } = await supabase
+    const { data } = await supabase
         .from("projects")
         .select(
             "id, author_id, title, description, status, discipline, tags, seeking_collaborators, created_at, author:profiles(username, display_name, avatar_path), project_images(path, position, alt_text)",
         )
         .eq("id", id)
         .maybeSingle();
+    const project = data as unknown as ProjectDetail | null;
     if (!project) notFound();
     const {
         data: { user },
