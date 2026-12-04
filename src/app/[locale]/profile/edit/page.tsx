@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AvatarUploader from "./AvatarUploader";
 import ProfileForm from "./ProfileForm";
+import DeleteAccountForm from "./DeleteAccountForm";
 
 export default async function EditProfilePage({
     params,
@@ -39,6 +40,7 @@ export default async function EditProfilePage({
             <Link href={`/u/${profile.username}`} className="inline-block text-sm font-medium underline">
                 {t("viewProfile")}
             </Link>
+            <DeleteAccountForm username={profile.username} />
         </main>
     );
 }

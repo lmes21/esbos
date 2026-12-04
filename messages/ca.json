@@ -274,5 +274,17 @@
             "auth": "Inicia sessió per a reportar.",
             "generic": "Alguna cosa ha anat malament. Torna-ho a provar."
         }
+    },
+
+    "Account": {
+        "summary": "Elimina el meu compte",
+        "warning": "S'esborraran de manera permanent el teu perfil, la teua foto, tots els teus projectes amb les seues imatges i els teus comentaris. No es pot desfer.",
+        "confirmLabel": "Per a confirmar, escriu el teu nom d'usuari: {username}",
+        "submit": "Elimina el meu compte definitivament",
+        "errors": {
+            "confirm": "El nom d'usuari no coincideix.",
+            "auth": "La teua sessió ha caducat. Torna a entrar.",
+            "generic": "No s'ha pogut eliminar el compte. Torna-ho a provar."
+        }
     }
 }
