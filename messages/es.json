@@ -253,5 +253,26 @@
             "title": "Reportar",
             "body": "Si ves contenido que incumple estas normas, usa el botón de reportar. Revisaremos los avisos y podemos ocultar contenido o suspender cuentas que incumplan las normas. También puedes escribir a {email}."
         }
+    },
+    
+    "Report": {
+        "summary": "Reportar",
+        "reason": "Motivo",
+        "reasonPick": "Elige un motivo",
+        "reasons": {
+            "spam": "Spam o publicidad",
+            "inappropriate": "Contenido inapropiado",
+            "harassment": "Acoso o falta de respeto",
+            "copyright": "Plagio o derechos de autor",
+            "other": "Otro motivo"
+        },
+        "details": "Detalles (opcional)",
+        "submit": "Enviar aviso",
+        "success": "Gracias. Revisaremos el aviso.",
+        "errors": {
+            "invalid": "Revisa los datos.",
+            "auth": "Inicia sesión para reportar.",
+            "generic": "Algo ha ido mal. Inténtalo de nuevo."
+        }
     }
 }

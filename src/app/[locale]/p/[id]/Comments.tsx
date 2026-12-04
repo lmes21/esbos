@@ -5,6 +5,7 @@ import { avatarUrl } from "@/lib/avatar";
 import { deleteComment } from "@/lib/comments/actions";
 import { createClient } from "@/lib/supabase/server";
 import CommentForm from "./CommentForm";
+import ReportButton from "@/components/ReportButton";
 
 type Props = { projectId: string; projectAuthorId: string; userId: string | null };
 
@@ -60,6 +61,9 @@ export default async function Comments({ projectId, projectAuthorId, userId }: P
                                         {t("delete")}
                                     </button>
                                 </form>
+                            )}
+                            {userId && userId !== c.author_id && (
+                                <ReportButton targetType="comment" targetId={c.id} />
                             )}
                         </li>
                     ))}

@@ -253,5 +253,26 @@
             "title": "Reportar",
             "body": "Si veus contingut que incomplix estes normes, usa el botó de reportar. Revisarem els avisos i podem ocultar contingut o suspendre comptes que incomplisquen les normes. També pots escriure a {email}."
         }
+    },
+
+    "Report": {
+        "summary": "Reporta",
+        "reason": "Motiu",
+        "reasonPick": "Tria un motiu",
+        "reasons": {
+            "spam": "Brossa o publicitat",
+            "inappropriate": "Contingut inapropiat",
+            "harassment": "Assetjament o falta de respecte",
+            "copyright": "Plagi o drets d'autor",
+            "other": "Un altre motiu"
+        },
+        "details": "Detalls (opcional)",
+        "submit": "Envia l'avís",
+        "success": "Gràcies. Revisarem l'avís.",
+        "errors": {
+            "invalid": "Revisa les dades.",
+            "auth": "Inicia sessió per a reportar.",
+            "generic": "Alguna cosa ha anat malament. Torna-ho a provar."
+        }
     }
 }

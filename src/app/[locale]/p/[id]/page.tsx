@@ -7,6 +7,7 @@ import { projectImageUrl } from "@/lib/projects";
 import { createClient } from "@/lib/supabase/server";
 import Comments from "./Comments";
 import DeleteProjectButton from "./DeleteProjectButton";
+import ReportButton from "@/components/ReportButton";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -119,6 +120,9 @@ export default async function ProjectPage({
                 </aside>
             )}
         {user?.id === project.author_id && <DeleteProjectButton projectId={project.id} />}
+            {user && user.id !== project.author_id && (
+                <ReportButton targetType="project" targetId={project.id} />
+            )}
         <Comments projectId={project.id} projectAuthorId={project.author_id} userId={user?.id ?? null} />
         </main>
     );
