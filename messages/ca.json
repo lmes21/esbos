@@ -26,7 +26,7 @@
             "password": "Contrasenya",
             "passwordHint": "Mínim 8 caràcters",
             "ageConfirmed": "Confirme que tinc 18 anys o més",
-            "acceptTerms": "Accepte les normes de la comunitat i l'avís de privacitat",
+            "acceptTerms": "Accepte les <rules>normes de la comunitat</rules> i <privacy>l'avís de privacitat</privacy>",
             "submit": "Crea el compte",
             "haveAccount": "Ja tens compte?",
             "goLogin": "Entra",

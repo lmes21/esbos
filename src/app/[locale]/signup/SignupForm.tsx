@@ -74,7 +74,16 @@ export default function SignupForm() {
 
             <label className="flex items-start gap-2 text-sm">
                 <input type="checkbox" name="acceptTerms" required className="mt-1" />
-                <span>{t("signup.acceptTerms")}</span>
+                <span>
+                    {t.rich("signup.acceptTerms", {
+                        rules: (chunks) => (
+                            <Link href="/rules" target="_blank" className="underline">{chunks}</Link>
+                        ),
+                        privacy: (chunks) => (
+                            <Link href="/privacy" target="_blank" className="underline">{chunks}</Link>
+                        ),
+                    })}
+                </span>
             </label>
 
             <button type="submit" disabled={pending} className={buttonClass}>

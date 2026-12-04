@@ -26,7 +26,7 @@
             "password": "Contraseña",
             "passwordHint": "Mínimo 8 caracteres",
             "ageConfirmed": "Confirmo que tengo 18 años o más",
-            "acceptTerms": "Acepto las normas de la comunidad y el aviso de privacidad",
+            "acceptTerms": "Acepto las <rules>normas de la comunidad</rules> y el <privacy>aviso de privacidad</privacy>",
             "submit": "Crear cuenta",
             "haveAccount": "¿Ya tienes cuenta?",
             "goLogin": "Entra",
