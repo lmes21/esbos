@@ -111,7 +111,8 @@
             "noImages": "Afig almenys una imatge.",
             "tooMany": "Màxim 6 imatges.",
             "fileType": "Format no admés. Usa JPG, PNG o WebP.",
-            "fileSize": "Una imatge pesa més de 5 MB."
+            "fileSize": "Una imatge pesa més de 5 MB.",
+            "rateLimit": "Has publicat massa projectes en poc de temps. Torna-ho a provar més tard."
         },
         "publishedOn": "Publicat el {date}",
         "detailCollabTitle": "Este projecte cerca col·laboradors",
@@ -152,7 +153,8 @@
         "errors": {
             "invalid": "El comentari ha de tindre entre 1 i 1000 caràcters.",
             "auth": "Inicia sessió per a comentar.",
-            "generic": "Alguna cosa ha anat malament. Torna-ho a provar."
+            "generic": "Alguna cosa ha anat malament. Torna-ho a provar.",
+            "rateLimit": "Estàs comentant massa ràpid. Espera un minut."
         }
     },
     

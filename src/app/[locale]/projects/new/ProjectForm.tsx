@@ -109,9 +109,11 @@ export default function ProjectForm({
             if (uploaded.length > 0) {
                 await supabase.storage.from("project-images").remove(uploaded);
             }
-            setError(
-                t(err instanceof Error && err.message === "invalid" ? "errors.invalid" : "errors.generic"),
-            );
+            const key =
+                err instanceof Error && (err.message === "invalid" || err.message === "rateLimit")
+                    ? err.message
+                    : "generic";
+            setError(t(`errors.${key}`));
             setBusy(false);
         }
     }

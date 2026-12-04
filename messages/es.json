@@ -111,7 +111,8 @@
             "noImages": "Añade al menos una imagen.",
             "tooMany": "Máximo 6 imágenes.",
             "fileType": "Formato no admitido. Usa JPG, PNG o WebP.",
-            "fileSize": "Una imagen pesa más de 5 MB."
+            "fileSize": "Una imagen pesa más de 5 MB.",
+            "rateLimit": "Has publicado demasiados proyectos en poco tiempo. Inténtalo más tarde."
         },
         "publishedOn": "Publicado el {date}",
         "detailCollabTitle": "Este proyecto busca colaboradores",
@@ -152,7 +153,8 @@
         "errors": {
             "invalid": "El comentario debe tener entre 1 y 1000 caracteres.",
             "auth": "Inicia sesión para comentar.",
-            "generic": "Algo ha ido mal. Inténtalo de nuevo."
+            "generic": "Algo ha ido mal. Inténtalo de nuevo.",
+            "rateLimit": "Estás comentando demasiado rápido. Espera un minuto."
         }
     },
     

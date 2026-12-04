@@ -12,7 +12,7 @@ const commentSchema = z.object({
 export type CommentState =
     | { status: "idle" }
     | { status: "success" }
-    | { status: "error"; error: "invalid" | "auth" | "generic"; body?: string };
+    | { status: "error"; error: "invalid" | "auth" | "rateLimit" | "generic"; body?: string };
 
 export async function addComment(
     _prev: CommentState,
@@ -36,7 +36,13 @@ export async function addComment(
         author_id: user.id,
         body: parsed.data.body,
     });
-    if (error) return { status: "error", error: "generic", body };
+    if (error) {
+        return {
+            status: "error",
+            error: error.message.includes("rate_limit") ? "rateLimit" : "generic",
+            body,
+        };
+    }
 
     revalidatePath("/", "layout");
     return { status: "success" };

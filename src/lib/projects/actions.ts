@@ -9,7 +9,7 @@ import { z } from "zod";
 
 export type CreateProjectResult =
     | { status: "ok"; id: string }
-    | { status: "error"; error: "invalid" | "generic" };
+    | { status: "error"; error: "invalid" | "rateLimit" | "generic" };
 
 export async function createProject(input: unknown): Promise<CreateProjectResult> {
     const parsed = projectSchema.safeParse(input);
@@ -41,7 +41,12 @@ export async function createProject(input: unknown): Promise<CreateProjectResult
         status: p.status,
         seeking_collaborators: p.seekingCollaborators,
     });
-    if (projectError) return { status: "error", error: "generic" };
+    if (projectError) {
+        return {
+            status: "error",
+            error: projectError.message.includes("rate_limit") ? "rateLimit" : "generic",
+        };
+    }
 
     const { error: imagesError } = await supabase.from("project_images").insert(
         p.images.map((img, i) => ({
