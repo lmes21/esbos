@@ -13,3 +13,14 @@ export const loginSchema = z.object({
     email: z.email().max(254),
     password: z.string().min(1).max(72),
 });
+
+export const forgotPasswordSchema = z.object({
+    email: z.email().max(254),
+});
+
+export const resetPasswordSchema = z
+    .object({
+        password: z.string().min(8).max(72),
+        confirm: z.string().max(72),
+    })
+    .refine((data) => data.password === data.confirm, { path: ["confirm"] });
