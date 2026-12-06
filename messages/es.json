@@ -10,7 +10,14 @@
 
     "Auth": {
         "nav": {
-            "login": "Entrar",
+            "login": {
+                        "title": "Entra en Esbós",
+                        "submit": "Entrar",
+                        "noAccount": "¿No tienes cuenta?",
+                        "goSignup": "Regístrate",
+                        "forgot": "¿Has olvidado tu contraseña?",
+                        "confirmError": "No se pudo confirmar el enlace. Prueba a registrarte o a entrar de nuevo."
+                        },
             "signup": "Registrarse",
             "logout": "Salir",
             "hello": "Hola, {name}",
