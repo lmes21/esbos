@@ -3,7 +3,12 @@
 import { getLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { loginSchema, signupSchema } from "@/lib/validation/auth";
+import {
+    forgotPasswordSchema,
+    loginSchema,
+    resetPasswordSchema,
+    signupSchema,
+} from "@/lib/validation/auth";
 
 export type AuthErrorCode =
     | "invalid"
@@ -12,6 +17,8 @@ export type AuthErrorCode =
     | "rateLimit"
     | "invalidCredentials"
     | "notConfirmed"
+    | "expiredLink"
+    | "samePassword"
     | "generic";
 
 export type AuthState =
@@ -109,6 +116,65 @@ export async function login(
 export async function logout() {
     const supabase = await createClient();
     await supabase.auth.signOut();
+    const locale = await getLocale();
+    redirect(`/${locale}`);
+}
+
+export async function requestPasswordReset(
+    _prev: AuthState,
+    formData: FormData,
+): Promise<AuthState> {
+    const values = { displayName: "", username: "", email: text(formData, "email") };
+
+    const parsed = forgotPasswordSchema.safeParse({ email: values.email });
+    if (!parsed.success) return { status: "error", error: "invalid", values };
+
+    const supabase = await createClient();
+    const locale = await getLocale();
+    const { error } = await supabase.auth.resetPasswordForEmail(parsed.data.email, {
+        redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/callback?locale=${locale}&next=reset`,
+    });
+
+    if (error) {
+        const code: AuthErrorCode =
+            error.code === "over_email_send_rate_limit" ? "rateLimit" : "generic";
+        return { status: "error", error: code, values };
+    }
+
+    // Mismo resultado exista o no la cuenta: no revelamos qué correos están registrados.
+    return { status: "success" };
+}
+
+export async function resetPassword(
+    _prev: AuthState,
+    formData: FormData,
+): Promise<AuthState> {
+    const parsed = resetPasswordSchema.safeParse({
+        password: String(formData.get("password") ?? ""),
+        confirm: String(formData.get("confirm") ?? ""),
+    });
+    if (!parsed.success) return { status: "error", error: "invalid" };
+
+    const supabase = await createClient();
+    const {
+        data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return { status: "error", error: "expiredLink" };
+
+    const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+    if (error) {
+        const code: AuthErrorCode =
+            error.code === "weak_password"
+                ? "weakPassword"
+                : error.code === "same_password"
+                    ? "samePassword"
+                    : "generic";
+        return { status: "error", error: code };
+    }
+
+    // Cierra las demás sesiones abiertas con la contraseña anterior.
+    await supabase.auth.signOut({ scope: "others" });
+
     const locale = await getLocale();
     redirect(`/${locale}`);
 }
