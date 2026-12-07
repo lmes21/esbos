@@ -7,7 +7,6 @@
         "title": "Esbós",
         "tagline": "Mostra els teus projectes en procés, comparteix i col·labora amb altres estudiants de Belles Arts."
     },
-
     "Auth": {
         "nav": {
             "login": "Entrar",
@@ -38,7 +37,23 @@
             "submit": "Entrar",
             "noAccount": "No tens compte?",
             "goSignup": "Registra't",
+            "forgot": "Has oblidat la contrasenya?",
             "confirmError": "No s'ha pogut confirmar l'enllaç. Prova de registrar-te o d'entrar de nou."
+        },
+        "forgot": {
+            "title": "Recupera la contrasenya",
+            "intro": "Escriu el teu correu i t'enviarem un enllaç per a crear una contrasenya nova.",
+            "submit": "Envia l'enllaç",
+            "backToLogin": "Torna a entrar",
+            "successTitle": "Revisa el teu correu",
+            "successText": "Si hi ha un compte amb eixe correu, t'hem enviat un enllaç per a restablir la contrasenya. Si no el veus, mira en la carpeta de correu brossa.",
+            "linkError": "L'enllaç ha caducat o no és vàlid. Demana'n un de nou."
+        },
+        "reset": {
+            "title": "Crea una contrasenya nova",
+            "password": "Contrasenya nova",
+            "confirm": "Repeteix la contrasenya",
+            "submit": "Guarda la contrasenya"
         },
         "errors": {
             "invalid": "Revisa les dades: hi ha camps incorrectes.",
@@ -47,16 +62,16 @@
             "rateLimit": "Massa intents. Espera uns minuts.",
             "invalidCredentials": "Correu o contrasenya incorrectes.",
             "notConfirmed": "Encara no has confirmat el correu. Revisa la safata d'entrada.",
+            "expiredLink": "L'enllaç ha caducat. Demana'n un de nou.",
+            "samePassword": "La contrasenya nova ha de ser diferent de l'anterior.",
             "generic": "Alguna cosa ha anat malament. Torna-ho a provar."
         }
     },
-
     "LanguageSwitcher": {
         "label": "Idioma",
         "es": "Castellano",
         "ca": "Valencià"
     },
-
     "Profile": {
         "editTitle": "Edita el perfil",
         "displayName": "Nom",
@@ -80,7 +95,6 @@
             "fileSize": "La imatge pesa més de 5 MB."
         }
     },
-    
     "Projects": {
         "newTitle": "Publica un projecte",
         "title": "Títol",
@@ -120,7 +134,6 @@
         "delete": "Elimina el projecte",
         "confirmDelete": "Vols eliminar este projecte i les seues imatges? No es pot desfer."
     },
-    
     "Feed": {
         "title": "Explora projectes",
         "discipline": "Disciplina",
@@ -140,7 +153,6 @@
         "next": "Següent",
         "page": "Pàgina {page} de {total}"
     },
-
     "Comments": {
         "title": "Comentaris",
         "count": "{count, plural, =0 {Sense comentaris} one {# comentari} other {# comentaris}}",
@@ -157,7 +169,6 @@
             "rateLimit": "Estàs comentant massa ràpid. Espera un minut."
         }
     },
-    
     "Disciplines": {
         "pintura": "Pintura",
         "escultura": "Escultura",
@@ -171,14 +182,12 @@
         "arte_digital": "Art digital",
         "otras": "Altres"
     },
-
     "Footer": {
         "label": "Informació legal",
         "privacy": "Avís de privacitat",
         "rules": "Normes de la comunitat",
         "contact": "Contacte"
     },
-    
     "Privacy": {
         "title": "Avís de privacitat",
         "updated": "Última actualització: 3 de desembre de 2026",
@@ -223,7 +232,6 @@
             "body": "Si modifiquem este avís de manera rellevant, ho indicarem en esta pàgina amb una nova data."
         }
     },
-
     "Rules": {
         "title": "Normes de la comunitat",
         "updated": "Última actualització: 3 de desembre de 2026",
@@ -256,7 +264,6 @@
             "body": "Si veus contingut que incomplix estes normes, usa el botó de reportar. Revisarem els avisos i podem ocultar contingut o suspendre comptes que incomplisquen les normes. També pots escriure a {email}."
         }
     },
-
     "Report": {
         "summary": "Reporta",
         "reason": "Motiu",
@@ -277,7 +284,6 @@
             "generic": "Alguna cosa ha anat malament. Torna-ho a provar."
         }
     },
-
     "Account": {
         "summary": "Elimina el meu compte",
         "warning": "S'esborraran de manera permanent el teu perfil, la teua foto, tots els teus projectes amb les seues imatges i els teus comentaris. No es pot desfer.",
