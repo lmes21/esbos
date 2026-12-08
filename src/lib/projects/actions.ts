@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { projectSchema } from "@/lib/validation/project";
+import { projectSchema, projectUpdateSchema } from "@/lib/validation/project";
 import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
 import { z } from "zod";
@@ -63,6 +63,41 @@ export async function createProject(input: unknown): Promise<CreateProjectResult
 
     revalidatePath("/", "layout");
     return { status: "ok", id: p.id };
+}
+
+export type UpdateProjectResult =
+    | { status: "ok" }
+    | { status: "error"; error: "invalid" | "generic" };
+
+export async function updateProject(input: unknown): Promise<UpdateProjectResult> {
+    const parsed = projectUpdateSchema.safeParse(input);
+    if (!parsed.success) return { status: "error", error: "invalid" };
+    const p = parsed.data;
+
+    const supabase = await createClient();
+    const {
+        data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return { status: "error", error: "generic" };
+
+    // Solo se edita si el proyecto es tuyo (además de la política de la base de datos)
+    const { data: updated, error } = await supabase
+        .from("projects")
+        .update({
+            title: p.title,
+            description: p.description,
+            discipline: p.discipline,
+            tags: p.tags,
+            status: p.status,
+            seeking_collaborators: p.seekingCollaborators,
+        })
+        .eq("id", p.id)
+        .eq("author_id", user.id)
+        .select("id");
+    if (error || !updated || updated.length === 0) return { status: "error", error: "generic" };
+
+    revalidatePath("/", "layout");
+    return { status: "ok" };
 }
 
 export async function deleteProject(formData: FormData): Promise<void> {
