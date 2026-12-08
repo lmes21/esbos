@@ -7,6 +7,7 @@
         "title": "Esbós",
         "tagline": "Muestra tus proyectos en proceso, comparte y colabora con otros estudiantes de Bellas Artes."
     },
+
     "Auth": {
         "nav": {
             "login": "Entrar",
@@ -67,11 +68,13 @@
             "generic": "Algo ha ido mal. Inténtalo de nuevo."
         }
     },
+
     "LanguageSwitcher": {
         "label": "Idioma",
         "es": "Castellano",
         "ca": "Valencià"
     },
+
     "Profile": {
         "editTitle": "Editar perfil",
         "displayName": "Nombre",
@@ -95,6 +98,7 @@
             "fileSize": "La imagen pesa más de 5 MB."
         }
     },
+
     "Projects": {
         "newTitle": "Publicar proyecto",
         "title": "Título",
@@ -131,9 +135,14 @@
         "publishedOn": "Publicado el {date}",
         "detailCollabTitle": "Este proyecto busca colaboradores",
         "detailCollabText": "Deja un comentario para ofrecer tu ayuda o ponerte en contacto con su autor.",
+        "edit": "Editar",
+        "editTitle": "Editar proyecto",
+        "save": "Guardar cambios",
+        "saving": "Guardando…",
         "delete": "Eliminar proyecto",
         "confirmDelete": "¿Eliminar este proyecto y sus imágenes? No se puede deshacer."
     },
+
     "Feed": {
         "title": "Explorar proyectos",
         "discipline": "Disciplina",
@@ -153,6 +162,7 @@
         "next": "Siguiente",
         "page": "Página {page} de {total}"
     },
+
     "Comments": {
         "title": "Comentarios",
         "count": "{count, plural, =0 {Sin comentarios} one {# comentario} other {# comentarios}}",
@@ -169,6 +179,7 @@
             "rateLimit": "Estás comentando demasiado rápido. Espera un minuto."
         }
     },
+    
     "Disciplines": {
         "pintura": "Pintura",
         "escultura": "Escultura",
@@ -182,12 +193,14 @@
         "arte_digital": "Arte digital",
         "otras": "Otras"
     },
+
     "Footer": {
         "label": "Información legal",
         "privacy": "Aviso de privacidad",
         "rules": "Normas de la comunidad",
         "contact": "Contacto"
     },
+
     "Privacy": {
         "title": "Aviso de privacidad",
         "updated": "Última actualización: 3 de diciembre de 2026",
@@ -232,6 +245,7 @@
             "body": "Si modificamos este aviso de forma relevante, lo indicaremos en esta página con una nueva fecha."
         }
     },
+    
     "Rules": {
         "title": "Normas de la comunidad",
         "updated": "Última actualización: 3 de diciembre de 2026",
@@ -264,6 +278,7 @@
             "body": "Si ves contenido que incumple estas normas, usa el botón de reportar. Revisaremos los avisos y podemos ocultar contenido o suspender cuentas que incumplan las normas. También puedes escribir a {email}."
         }
     },
+    
     "Report": {
         "summary": "Reportar",
         "reason": "Motivo",
@@ -284,6 +299,7 @@
             "generic": "Algo ha ido mal. Inténtalo de nuevo."
         }
     },
+
     "Account": {
         "summary": "Eliminar mi cuenta",
         "warning": "Se borrarán de forma permanente tu perfil, tu foto, todos tus proyectos con sus imágenes y tus comentarios. No se puede deshacer.",
