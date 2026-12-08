@@ -119,7 +119,17 @@ export default async function ProjectPage({
                     <p className="mt-1 text-sm text-amber-900">{t("detailCollabText")}</p>
                 </aside>
             )}
-        {user?.id === project.author_id && <DeleteProjectButton projectId={project.id} />}
+            {user?.id === project.author_id && (
+                <div className="flex flex-wrap items-center gap-4">
+                    <Link
+                        href={`/p/${project.id}/edit`}
+                        className="rounded-full border border-neutral-300 px-4 py-1.5 text-sm font-medium hover:border-neutral-900"
+                    >
+                        {t("edit")}
+                    </Link>
+                    <DeleteProjectButton projectId={project.id} />
+                </div>
+            )}
             {user && user.id !== project.author_id && (
                 <ReportButton targetType="project" targetId={project.id} />
             )}
