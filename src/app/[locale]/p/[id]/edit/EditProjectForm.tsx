@@ -5,8 +5,15 @@ import { useTranslations } from "next-intl";
 import { buttonClass, inputClass } from "@/components/ui";
 import { useRouter } from "@/i18n/navigation";
 import { DISCIPLINES } from "@/lib/disciplines";
+import { resizeToWebp } from "@/lib/image";
+import { projectImageUrl } from "@/lib/projects";
 import { updateProject } from "@/lib/projects/actions";
+import { createClient } from "@/lib/supabase/client";
 import { parseTagInput } from "@/lib/tags";
+
+const MAX_IMAGES = 6;
+const MAX_BYTES = 5 * 1024 * 1024;
+const TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 export type EditableProject = {
     id: string;
@@ -16,24 +23,100 @@ export type EditableProject = {
     tags: string[];
     status: "in_progress" | "finished";
     seeking_collaborators: boolean;
+    images: { path: string; alt: string }[];
 };
 
-export default function EditProjectForm({ project }: { project: EditableProject }) {
+type Item =
+    | { key: string; kind: "saved"; path: string; preview: string; alt: string }
+    | { key: string; kind: "new"; file: File; preview: string; alt: string };
+
+export default function EditProjectForm({
+    project,
+    userId,
+}: {
+    project: EditableProject;
+    userId: string;
+}) {
     const t = useTranslations("Projects");
     const tDisc = useTranslations("Disciplines");
     const router = useRouter();
+    const [items, setItems] = useState<Item[]>(() =>
+        project.images.map((img) => ({
+            key: img.path,
+            kind: "saved" as const,
+            path: img.path,
+            preview: projectImageUrl(img.path),
+            alt: img.alt,
+        })),
+    );
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string | null>(null);
+
+    function onPick(e: React.ChangeEvent<HTMLInputElement>) {
+        const files = Array.from(e.target.files ?? []);
+        e.target.value = "";
+        setError(null);
+
+        const next: Item[] = [];
+        for (const file of files) {
+            if (!TYPES.includes(file.type)) return setError(t("errors.fileType"));
+            if (file.size > MAX_BYTES) return setError(t("errors.fileSize"));
+            next.push({
+                key: crypto.randomUUID(),
+                kind: "new",
+                file,
+                preview: URL.createObjectURL(file),
+                alt: "",
+            });
+        }
+        if (items.length + next.length > MAX_IMAGES) {
+            next.forEach((i) => URL.revokeObjectURL(i.preview));
+            return setError(t("errors.tooMany"));
+        }
+        setItems((prev) => [...prev, ...next]);
+    }
+
+    function removeItem(key: string) {
+        setItems((prev) => {
+            const gone = prev.find((i) => i.key === key);
+            if (gone && gone.kind === "new") URL.revokeObjectURL(gone.preview);
+            return prev.filter((i) => i.key !== key);
+        });
+    }
+
+    function setAlt(key: string, alt: string) {
+        setItems((prev) => prev.map((i) => (i.key === key ? { ...i, alt } : i)));
+    }
 
     async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
         if (busy) return;
+        if (items.length === 0) return setError(t("errors.noImages"));
 
         const form = new FormData(e.currentTarget);
         setBusy(true);
         setError(null);
 
+        const supabase = createClient();
+        const uploaded: string[] = [];
+
         try {
+            const images: { path: string; alt: string }[] = [];
+            for (const [i, item] of items.entries()) {
+                if (item.kind === "saved") {
+                    images.push({ path: item.path, alt: item.alt.trim() });
+                    continue;
+                }
+                const blob = await resizeToWebp(item.file, 1600);
+                const path = `${userId}/${project.id}/${i}-${Date.now()}.webp`;
+                const { error: uploadError } = await supabase.storage
+                    .from("project-images")
+                    .upload(path, blob, { contentType: "image/webp", cacheControl: "31536000" });
+                if (uploadError) throw uploadError;
+                uploaded.push(path);
+                images.push({ path, alt: item.alt.trim() });
+            }
+
             const result = await updateProject({
                 id: project.id,
                 title: String(form.get("title") ?? "").trim(),
@@ -42,15 +125,20 @@ export default function EditProjectForm({ project }: { project: EditableProject 
                 tags: parseTagInput(String(form.get("tags") ?? "")),
                 status: String(form.get("status") ?? ""),
                 seekingCollaborators: form.get("seeking") === "on",
+                images,
             });
-            if (result.status === "error") {
-                setError(t(`errors.${result.error}`));
-                setBusy(false);
-                return;
-            }
+            if (result.status === "error") throw new Error(result.error);
+
+            items.forEach((i) => {
+                if (i.kind === "new") URL.revokeObjectURL(i.preview);
+            });
             router.push(`/p/${project.id}`);
-        } catch {
-            setError(t("errors.generic"));
+        } catch (err) {
+            if (uploaded.length > 0) {
+                await supabase.storage.from("project-images").remove(uploaded);
+            }
+            const key = err instanceof Error && err.message === "invalid" ? "invalid" : "generic";
+            setError(t(`errors.${key}`));
             setBusy(false);
         }
     }
@@ -104,6 +192,42 @@ export default function EditProjectForm({ project }: { project: EditableProject 
                 <input type="checkbox" name="seeking" defaultChecked={project.seeking_collaborators} />
                 <span>{t("seeking")}</span>
             </label>
+
+            <fieldset className="space-y-3">
+                <legend className="text-sm font-medium">{t("images")}</legend>
+                <p className="text-xs text-neutral-500">{t("imagesHint")}</p>
+
+                <ul className="space-y-3">
+                    {items.map((item) => (
+                        <li key={item.key} className="flex gap-3">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={item.preview} alt="" className="h-24 w-24 rounded-lg object-cover" />
+                            <div className="flex-1 space-y-2">
+                                <input
+                                    value={item.alt}
+                                    onChange={(e) => setAlt(item.key, e.target.value)}
+                                    maxLength={200}
+                                    placeholder={t("altText")}
+                                    aria-label={t("altText")}
+                                    className={inputClass}
+                                />
+                                <button type="button" onClick={() => removeItem(item.key)}
+                                    className="text-sm text-red-700 underline">
+                                    {t("remove")}
+                                </button>
+                            </div>
+                        </li>
+                    ))}
+                </ul>
+
+                {items.length < MAX_IMAGES && (
+                    <label className="inline-block cursor-pointer rounded-full border border-neutral-300 px-4 py-1.5 text-sm font-medium hover:border-neutral-900">
+                        {t("addImages")}
+                        <input type="file" multiple accept="image/jpeg,image/png,image/webp"
+                            onChange={onPick} className="hidden" />
+                    </label>
+                )}
+            </fieldset>
 
             <button type="submit" disabled={busy} className={buttonClass}>
                 {busy ? t("saving") : t("save")}
