@@ -2,7 +2,6 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { projectSchema, projectUpdateSchema } from "@/lib/validation/project";
 import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
 import { z } from "zod";
@@ -70,7 +69,7 @@ export type UpdateProjectResult =
     | { status: "error"; error: "invalid" | "generic" };
 
 export async function updateProject(input: unknown): Promise<UpdateProjectResult> {
-    const parsed = projectUpdateSchema.safeParse(input);
+    const parsed = projectSchema.safeParse(input);
     if (!parsed.success) return { status: "error", error: "invalid" };
     const p = parsed.data;
 
@@ -80,7 +79,16 @@ export async function updateProject(input: unknown): Promise<UpdateProjectResult
     } = await supabase.auth.getUser();
     if (!user) return { status: "error", error: "generic" };
 
-    // Solo se edita si el proyecto es tuyo (además de la política de la base de datos)
+    // Las imágenes deben estar en la carpeta del propio usuario y de este proyecto
+    const prefix = `${user.id}/${p.id}/`;
+    const pathsOk = p.images.every(
+        (img) =>
+            img.path.startsWith(prefix) &&
+            /^[\w-]+\.webp$/.test(img.path.slice(prefix.length)),
+    );
+    if (!pathsOk) return { status: "error", error: "invalid" };
+
+    // 1) Datos del proyecto. Solo se edita si es tuyo.
     const { data: updated, error } = await supabase
         .from("projects")
         .update({
@@ -95,6 +103,26 @@ export async function updateProject(input: unknown): Promise<UpdateProjectResult
         .eq("author_id", user.id)
         .select("id");
     if (error || !updated || updated.length === 0) return { status: "error", error: "generic" };
+
+    // 2) Imágenes: recordamos las anteriores para borrar del almacenamiento las que sobran
+    const { data: before } = await supabase
+        .from("project_images")
+        .select("path")
+        .eq("project_id", p.id);
+
+    const { error: imagesError } = await supabase.rpc("replace_project_images", {
+        p_project_id: p.id,
+        p_images: p.images.map((img) => ({ path: img.path, alt: img.alt.trim() })),
+    });
+    if (imagesError) return { status: "error", error: "generic" };
+
+    const keep = new Set(p.images.map((img) => img.path));
+    const removed = (before ?? [])
+        .map((row: { path: string }) => row.path)
+        .filter((path: string) => !keep.has(path));
+    if (removed.length > 0) {
+        await supabase.storage.from("project-images").remove(removed);
+    }
 
     revalidatePath("/", "layout");
     return { status: "ok" };

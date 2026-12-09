@@ -22,5 +22,3 @@ export const projectSchema = z.object({
         .min(1)
         .max(6),
 });
-
-export const projectUpdateSchema = projectSchema.omit({ images: true });
