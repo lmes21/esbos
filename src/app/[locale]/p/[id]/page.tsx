@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 import Comments from "./Comments";
 import DeleteProjectButton from "./DeleteProjectButton";
 import ReportButton from "@/components/ReportButton";
+import type { Metadata } from "next";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -24,6 +25,43 @@ type ProjectDetail = {
     author: { username: string; display_name: string; avatar_path: string | null };
     project_images: { path: string; position: number; alt_text: string | null }[];
 };
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ locale: string; id: string }>;
+}): Promise<Metadata> {
+    const { id } = await params;
+    if (!UUID_RE.test(id)) return {};
+
+    const supabase = await createClient();
+    const { data } = await supabase
+        .from("projects")
+        .select("title, description, project_images(path, position)")
+        .eq("id", id)
+        .maybeSingle();
+    if (!data) return {};
+
+    const project = data as unknown as {
+        title: string;
+        description: string;
+        project_images: { path: string; position: number }[];
+    };
+    const first = [...project.project_images].sort((a, b) => a.position - b.position)[0];
+    const flat = project.description.replace(/\s+/g, " ").trim();
+    const description = flat.length > 160 ? `${flat.slice(0, 157)}…` : flat;
+
+    return {
+        title: `${project.title} · Esbós`,
+        description,
+        openGraph: {
+            title: project.title,
+            description,
+            type: "article",
+            images: first ? [projectImageUrl(first.path)] : undefined,
+        },
+    };
+}
 
 export default async function ProjectPage({
     params,
