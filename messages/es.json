@@ -69,6 +69,13 @@
         }
     },
 
+    "NotFound": {
+        "title": "Página no encontrada",
+        "text": "La página que buscas no existe o se ha movido.",
+        "home": "Volver al inicio",
+        "feed": "Explorar proyectos"
+    },
+
     "LanguageSwitcher": {
         "label": "Idioma",
         "es": "Castellano",

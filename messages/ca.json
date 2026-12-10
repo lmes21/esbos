@@ -69,6 +69,13 @@
         }
     },
 
+    "NotFound": {
+        "title": "Pàgina no trobada",
+        "text": "La pàgina que busques no existix o s'ha mogut.",
+        "home": "Torna a l'inici",
+        "feed": "Explora projectes"
+    },
+
     "LanguageSwitcher": {
         "label": "Idioma",
         "es": "Castellano",
