@@ -2,7 +2,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import Avatar from "@/components/Avatar";
 import { Link } from "@/i18n/navigation";
 import { avatarUrl } from "@/lib/avatar";
-import { deleteComment } from "@/lib/comments/actions";
+import DeleteCommentButton from "./DeleteCommentButton";
 import { createClient } from "@/lib/supabase/server";
 import CommentForm from "./CommentForm";
 import ReportButton from "@/components/ReportButton";
@@ -55,12 +55,7 @@ export default async function Comments({ projectId, projectAuthorId, userId }: P
                             </div>
                             <p className="whitespace-pre-line break-words text-sm">{c.body}</p>
                             {userId && (userId === c.author_id || userId === projectAuthorId) && (
-                                <form action={deleteComment}>
-                                    <input type="hidden" name="commentId" value={c.id} />
-                                    <button type="submit" className="text-xs text-red-700 underline dark:text-red-300">
-                                        {t("delete")}
-                                    </button>
-                                </form>
+                                <DeleteCommentButton commentId={c.id} />
                             )}
                             {userId && userId !== c.author_id && (
                                 <ReportButton targetType="comment" targetId={c.id} />

@@ -179,6 +179,7 @@
         "delete": "Borrar",
         "loginToComment": "Inicia sesión para comentar.",
         "login": "Entrar",
+        "confirmDelete": "¿Eliminar este comentario? No se puede deshacer.",
         "errors": {
             "invalid": "El comentario debe tener entre 1 y 1000 caracteres.",
             "auth": "Inicia sesión para comentar.",
