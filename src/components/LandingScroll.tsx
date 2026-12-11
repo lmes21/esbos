@@ -93,6 +93,7 @@ export default function LandingScroll({
 }) {
     const t = useTranslations("Landing");
     const wrapRef = useRef<HTMLDivElement>(null);
+    const innerRef = useRef<HTMLDivElement>(null);
     const heroRef = useRef<HTMLDivElement>(null);
     const overlayRef = useRef<HTMLDivElement>(null);
     const ctaRef = useRef<HTMLDivElement>(null);
@@ -110,20 +111,25 @@ export default function LandingScroll({
             if (!wrap) return;
             const vw = window.innerWidth;
             const vh = window.innerHeight;
+            const top = wrap.getBoundingClientRect().top;
             const max = Math.max(1, wrap.offsetHeight - vh);
-            const p = clamp(-wrap.getBoundingClientRect().top / max, 0, 1);
+            const p = clamp(-top / max, 0, 1);
             const S = p * TOTAL;
             const mobile = vw < 768;
             const kx = clamp(vw / 1280, 0.65, 1.5);
             const q = ease(clamp((S - 2350) / 600, 0, 1));
-            const reveal = mobile ? clamp(S / 400, 0, 1) : 1;
+            const reveal = mobile ? clamp((S - 200) / 400, 0, 1) : 1;
+
+            // Centra el contenido en la parte visible mientras la cabecera aún se ve
+            if (innerRef.current) {
+                innerRef.current.style.transform = `translateY(${-Math.max(0, top) / 2}px)`;
+            }
 
             cardRefs.current.forEach((el, i) => {
                 if (!el) return;
                 const side = i % 2 === 0 ? -1 : 1;
                 const z = S * 1.2 - i * 300 + 300;
-                const op =
-                    clamp((z + 3000) / 1000, 0, 1) * clamp(1 - (z - 150) / 450, 0, 1) * (1 - q) * reveal;
+                const op = clamp((z + 3000) / 1000, 0, 1) * clamp(1 - (z - 150) / 450, 0, 1) * (1 - q) * reveal;
                 const x = mobile ? side * (vw * 0.27 + DX[i] * 0.3) : side * (400 + DX[i]) * kx;
                 const y = mobile ? DY[i] * 0.7 : DY[i];
                 el.style.opacity = String(op);
@@ -131,7 +137,7 @@ export default function LandingScroll({
                 el.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateY(${side * -32}deg)`;
             });
 
-            const heroOp = clamp(1 - (S - 2000) / 300, 0, 1);
+            const heroOp = mobile ? clamp(1 - S / 450, 0, 1) : clamp(1 - (S - 2000) / 300, 0, 1);
             if (heroRef.current) {
                 heroRef.current.style.opacity = String(heroOp);
                 heroRef.current.inert = heroOp < 0.05;
@@ -173,44 +179,49 @@ export default function LandingScroll({
 
             <div ref={wrapRef} className="relative h-[420svh] motion-reduce:hidden">
                 <div className="sticky top-0 h-svh overflow-hidden">
-                    {/* Pasillo 3D (decorativo) */}
-                    <div aria-hidden="true" className="absolute inset-0" style={{ perspective: "1000px" }}>
-                        {Array.from({ length: N }, (_, i) => {
-                            const p = projects[i % projects.length];
-                            return (
-                                <div
-                                    key={i}
-                                    ref={(el) => {
-                                        cardRefs.current[i] = el;
-                                    }}
-                                    className="absolute left-1/2 top-1/2 -ml-[75px] -mt-[98px] w-[150px] opacity-0 md:-ml-[115px] md:-mt-[150px] md:w-[230px]"
-                                >
-                                    <Link href={`/p/${p.id}`} tabIndex={-1} className="block">
-                                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                                        <img
-                                            src={p.url}
-                                            alt=""
-                                            className="h-[195px] w-full rounded-2xl object-cover shadow-lg md:h-[300px]"
-                                        />
-                                        <p className="mt-2 truncate px-0.5 text-xs font-semibold text-fg md:text-sm">
-                                            {p.title}
-                                        </p>
-                                    </Link>
-                                </div>
-                            );
-                        })}
-                    </div>
+                    <div ref={innerRef} className="absolute inset-0">
+                        {/* Pasillo 3D (decorativo) */}
+                        <div aria-hidden="true" className="absolute inset-0" style={{ perspective: "1000px" }}>
+                            {Array.from({ length: N }, (_, i) => {
+                                const p = projects[i % projects.length];
+                                return (
+                                    <div
+                                        key={i}
+                                        ref={(el) => {
+                                            cardRefs.current[i] = el;
+                                        }}
+                                        className="absolute left-1/2 top-1/2 -ml-[75px] -mt-[98px] w-[150px] opacity-0 md:-ml-[115px] md:-mt-[150px] md:w-[230px]"
+                                    >
+                                        <Link href={`/p/${p.id}`} tabIndex={-1} className="block">
+                                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                                            <img
+                                                src={p.url}
+                                                alt=""
+                                                className="h-[195px] w-full rounded-2xl object-cover shadow-lg md:h-[300px]"
+                                            />
+                                            <p className="mt-2 truncate px-0.5 text-xs font-semibold text-fg md:text-sm">
+                                                {p.title}
+                                            </p>
+                                        </Link>
+                                    </div>
+                                );
+                            })}
+                        </div>
 
-                    {/* Texto principal con fondo sólido para que se lea */}
-                    <div
-                        ref={heroRef}
-                        className="absolute left-1/2 top-1/2 z-[5] w-[min(600px,92vw)] -translate-x-1/2 -translate-y-1/2 text-center"
-                    >
-                        <div aria-hidden="true" className="absolute -inset-12 -z-10 rounded-[60px] bg-page blur-2xl" />
-                        <HeroText loggedIn={loggedIn} />
-                        <p aria-hidden="true" className="mt-5 text-sm font-semibold text-accent">
-                            {t("scroll")} ↓
-                        </p>
+                        {/* Texto principal con fondo sólido para que se lea */}
+                        <div
+                            ref={heroRef}
+                            className="absolute left-1/2 top-1/2 z-[5] w-[min(600px,92vw)] -translate-x-1/2 -translate-y-1/2 text-center"
+                        >
+                            <div
+                                aria-hidden="true"
+                                className="absolute -inset-12 -z-10 hidden rounded-[60px] bg-page blur-2xl md:block"
+                            />
+                            <HeroText loggedIn={loggedIn} />
+                            <p aria-hidden="true" className="mt-5 text-sm font-semibold text-accent">
+                                {t("scroll")} ↓
+                            </p>
+                        </div>
                     </div>
 
                     {/* Marco final que se expande */}
