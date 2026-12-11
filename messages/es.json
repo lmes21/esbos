@@ -201,6 +201,14 @@
         "otras": "Otras"
     },
 
+    "Theme": {
+        "toDark": "Cambiar a modo oscuro",
+        "toLight": "Cambiar a modo claro"
+    },
+    "Header": {
+        "label": "Navegación principal"
+    },
+
     "Footer": {
         "label": "Información legal",
         "privacy": "Aviso de privacidad",

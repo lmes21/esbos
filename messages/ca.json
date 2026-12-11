@@ -201,6 +201,14 @@
         "otras": "Altres"
     },
 
+    "Theme": {
+        "toDark": "Canviar a mode fosc",
+        "toLight": "Canviar a mode clar"
+    },
+    "Header": {
+        "label": "Navegació principal"
+    },
+
     "Footer": {
         "label": "Informació legal",
         "privacy": "Avís de privacitat",
