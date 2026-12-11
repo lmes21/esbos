@@ -9,3 +9,6 @@ export const pillPrimary =
 
 export const pillGhost =
     "inline-flex items-center rounded-full border-2 border-accent px-5 py-2 text-sm font-semibold text-accent transition hover:bg-tag";
+
+export const errorBoxClass =
+    "rounded-lg bg-red-100 px-3 py-2 text-sm text-red-800 dark:bg-red-950 dark:text-red-200";
