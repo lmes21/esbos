@@ -54,23 +54,23 @@ export default async function FeedPage({
     const hasFilters = Boolean(filters.discipline || filters.status || filters.tag || filters.collab);
 
     return (
-        <main className="mx-auto max-w-5xl space-y-6 px-4 py-10">
-            <h1 className="text-3xl font-bold">{t("title")}</h1>
+        <main className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-8">
+            <h1 className="font-display text-5xl uppercase tracking-tight sm:text-6xl">{t("title")}</h1>
 
             <FeedFilters filters={filters} />
 
-            <p className="text-sm text-neutral-500" aria-live="polite">
+            <p className="text-sm text-muted" aria-live="polite">
                 {t("results", { count: total })}
             </p>
 
             {projects.length > 0 ? (
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid items-start gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:[&>*:nth-child(4n+2)]:mt-10 lg:[&>*:nth-child(4n+4)]:mt-20">
                     {projects.map((p) => (
                         <ProjectCard key={p.id} project={p} />
                     ))}
                 </div>
             ) : (
-                <p className="py-10 text-center text-neutral-500">
+                <p className="py-10 text-center text-muted">
                     {hasFilters ? t("empty") : t("emptyAll")}
                 </p>
             )}
@@ -78,15 +78,15 @@ export default async function FeedPage({
             {totalPages > 1 && (
                 <nav className="flex items-center justify-between text-sm" aria-label={t("pagination")}>
                     {filters.page > 1 ? (
-                        <Link href={{ pathname: "/feed", query: buildFeedQuery(filters, filters.page - 1) }} className="font-medium underline">
+                        <Link href={{ pathname: "/feed", query: buildFeedQuery(filters, filters.page - 1) }} className="font-medium text-accent underline">
                             {t("prev")}
                         </Link>
                     ) : (
                         <span />
                     )}
-                    <span className="text-neutral-500">{t("page", { page: filters.page, total: totalPages })}</span>
+                    <span className="text-muted">{t("page", { page: filters.page, total: totalPages })}</span>
                     {filters.page < totalPages ? (
-                        <Link href={{ pathname: "/feed", query: buildFeedQuery(filters, filters.page + 1) }} className="font-medium underline">
+                        <Link href={{ pathname: "/feed", query: buildFeedQuery(filters, filters.page + 1) }} className="font-medium text-accent underline">
                             {t("next")}
                         </Link>
                     ) : (
