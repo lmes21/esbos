@@ -47,6 +47,10 @@
   --font-sans: var(--font-body), system-ui, sans-serif;
   --font-display: var(--font-anton), Impact, sans-serif;
   --font-script: var(--font-yellowtail), cursive;
+
+  --color-paper: #fbf7f0;
+  --color-ink: #1a1216;
+  --color-ink-muted: #5b4f55;
 }
 
 body {
@@ -56,4 +60,10 @@ body {
 
 input[type="checkbox"] {
   accent-color: var(--brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-leaf {
+    transition: none !important;
+  }
 }

@@ -210,6 +210,19 @@
         "label": "Navegación principal"
     },
 
+    "Book": {
+        "title": "Libro visual",
+        "view": "Vista del portfolio",
+        "modeBook": "Libro",
+        "modeGrid": "Cuadrícula",
+        "open": "Abrir proyecto",
+        "prev": "Página anterior",
+        "next": "Página siguiente",
+        "pages": "Págs. {from}–{to} de {total}",
+        "end": "Fin",
+        "thanks": "gracias por pasar"
+    },
+
     "Footer": {
         "label": "Información legal",
         "privacy": "Aviso de privacidad",

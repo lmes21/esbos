@@ -210,6 +210,19 @@
         "label": "Navegació principal"
     },
 
+    "Book": {
+        "title": "Llibre visual",
+        "view": "Vista del portafoli",
+        "modeBook": "Llibre",
+        "modeGrid": "Quadrícula",
+        "open": "Obrir projecte",
+        "prev": "Pàgina anterior",
+        "next": "Pàgina següent",
+        "pages": "Pàgs. {from}–{to} de {total}",
+        "end": "Fi",
+        "thanks": "gràcies per passar"
+    },
+
     "Footer": {
         "label": "Informació legal",
         "privacy": "Avís de privacitat",

@@ -1,10 +1,15 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Avatar from "@/components/Avatar";
+import BookViewer, { type BookProject } from "@/components/BookViewer";
+import ProjectCard, { type ProjectCardData } from "@/components/ProjectCard";
+import { pillGhost, pillPrimary } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { avatarUrl } from "@/lib/avatar";
+import { projectImageUrl } from "@/lib/projects";
 import { createClient } from "@/lib/supabase/server";
-import ProjectCard, { type ProjectCardData } from "@/components/ProjectCard";
+
+type ProfileProject = ProjectCardData & { description: string; created_at: string };
 
 export default async function PublicProfilePage({
     params,
@@ -15,6 +20,7 @@ export default async function PublicProfilePage({
     setRequestLocale(locale);
     const t = await getTranslations("Profile");
     const tDisc = await getTranslations("Disciplines");
+    const tProj = await getTranslations("Projects");
 
     const supabase = await createClient();
     const { data: profile } = await supabase
@@ -29,51 +35,77 @@ export default async function PublicProfilePage({
     } = await supabase.auth.getUser();
     const isOwn = user?.id === profile.id;
 
-    const tProj = await getTranslations("Projects");
-    const { data: projects } = await supabase
+    const { data } = await supabase
         .from("projects")
-        .select("id, title, status, discipline, tags, seeking_collaborators, project_images(path, position, alt_text)")
+        .select(
+            "id, title, description, status, discipline, tags, seeking_collaborators, created_at, project_images(path, position, alt_text)",
+        )
         .eq("author_id", profile.id)
         .order("created_at", { ascending: false });
+    const projects = (data ?? []) as unknown as ProfileProject[];
+
+    const bookProjects: BookProject[] = projects.map((p) => ({
+        id: p.id,
+        title: p.title,
+        description: p.description,
+        discipline: tDisc(p.discipline),
+        status: p.status === "finished" ? tProj("statusFinished") : tProj("statusInProgress"),
+        collab: p.seeking_collaborators,
+        year: new Date(p.created_at).getFullYear(),
+        tags: p.tags ?? [],
+        images: [...p.project_images]
+            .sort((a, b) => a.position - b.position)
+            .map((i) => ({ url: projectImageUrl(i.path), alt: i.alt_text || p.title })),
+    }));
 
     return (
-        <main className="mx-auto max-w-2xl px-4 py-10">
-            <div className="flex items-center gap-5">
-                <Avatar url={avatarUrl(profile.avatar_path)} name={profile.display_name} size={112} />
-                <div className="space-y-1">
-                    <h1 className="text-3xl font-bold">{profile.display_name}</h1>
-                    <p className="text-muted">@{profile.username}</p>
+        <main className="mx-auto max-w-6xl px-4 py-10 sm:px-8">
+            <section className="flex flex-wrap items-center gap-x-8 gap-y-6">
+                <Avatar url={avatarUrl(profile.avatar_path)} name={profile.display_name} size={128} />
+                <div className="min-w-0 flex-1 space-y-2">
+                    <p className="text-sm font-medium text-muted">@{profile.username}</p>
+                    <h1 className="font-script text-6xl leading-tight text-accent sm:text-7xl">
+                        {profile.display_name}
+                    </h1>
                     {profile.discipline && (
-                        <span className="inline-block rounded-full bg-neutral-100 px-3 py-0.5 text-sm">
+                        <span className="inline-block rounded-full bg-tag px-3 py-1 text-sm font-medium text-tag-fg">
                             {tDisc(profile.discipline)}
                         </span>
                     )}
+                    <p className="max-w-xl whitespace-pre-line pt-1 leading-relaxed">
+                        {profile.bio ?? t("noBio")}
+                    </p>
                 </div>
-            </div>
-
-            <p className="mt-6 whitespace-pre-line text-fg">
-                {profile.bio ?? t("noBio")}
-            </p>
+                <div>
+                    <p className="font-display text-5xl leading-none text-num">{projects.length}</p>
+                    <p className="text-sm text-muted">{tProj("myProjects")}</p>
+                </div>
+            </section>
 
             {isOwn && (
-                <div className="mt-6 flex gap-3">
-                    <Link href="/profile/edit" className="rounded-full border-2 border-accent px-4 py-1.5 text-sm font-semibold text-accent hover:bg-tag">
+                <div className="mt-6 flex flex-wrap gap-3">
+                    <Link href="/profile/edit" className={pillGhost}>
                         {t("edit")}
                     </Link>
-                    <Link href="/projects/new" className="rounded-full bg-neutral-900 px-4 py-1.5 text-sm font-medium text-white hover:bg-neutral-700">
+                    <Link href="/projects/new" className={pillPrimary}>
                         {tProj("newButton")}
                     </Link>
                 </div>
             )}
 
-            <section className="mt-10">
-                <h2 className="mb-4 text-xl font-bold">{tProj("myProjects")}</h2>
-                {projects && projects.length > 0 ? (
-                    <div className="grid gap-4 sm:grid-cols-2">
-                        {(projects as ProjectCardData[]).map((p) => (
-                            <ProjectCard key={p.id} project={p} />
-                        ))}
-                    </div>
+            <section className="mt-12">
+                {projects.length > 0 ? (
+                    <BookViewer
+                        projects={bookProjects}
+                        ownerName={profile.display_name}
+                        grid={
+                            <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+                                {projects.map((p) => (
+                                    <ProjectCard key={p.id} project={p} />
+                                ))}
+                            </div>
+                        }
+                    />
                 ) : (
                     <p className="text-muted">{tProj("noProjects")}</p>
                 )}
