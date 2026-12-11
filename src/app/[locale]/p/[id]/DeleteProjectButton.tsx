@@ -14,7 +14,7 @@ export default function DeleteProjectButton({ projectId }: { projectId: string }
             }}
         >
             <input type="hidden" name="projectId" value={projectId} />
-            <button type="submit" className="text-sm text-red-700 underline">
+            <button type="submit" className="text-sm font-medium text-red-700 underline dark:text-red-300">
                 {t("delete")}
             </button>
         </form>

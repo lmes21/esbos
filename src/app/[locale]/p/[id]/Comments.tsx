@@ -30,26 +30,26 @@ export default async function Comments({ projectId, projectAuthorId, userId }: P
     const comments = (data ?? []) as unknown as CommentRow[];
 
     return (
-        <section aria-labelledby="comments-title" className="space-y-5">
-            <h2 id="comments-title" className="text-xl font-bold">
+        <section aria-labelledby="comments-title" className="space-y-5 border-t border-line pt-6">
+            <h2 id="comments-title" className="font-display text-2xl uppercase tracking-tight">
                 {t("title")}{" "}
-                <span className="text-base font-normal text-neutral-500">
+                <span className="font-sans text-base normal-case tracking-normal text-muted">
                     {t("count", { count: comments.length })}
                 </span>
             </h2>
 
             {comments.length === 0 ? (
-                <p className="text-neutral-500">{t("empty")}</p>
+                <p className="text-muted">{t("empty")}</p>
             ) : (
                 <ul className="space-y-4">
                     {comments.map((c) => (
-                        <li key={c.id} className="space-y-1 rounded-xl border border-neutral-200 p-3">
+                        <li key={c.id} className="space-y-1 rounded-2xl border border-line bg-surface p-3">
                             <div className="flex items-center justify-between gap-3">
-                                <Link href={`/u/${c.author.username}`} className="flex items-center gap-2 text-sm font-medium hover:underline">
+                                <Link href={`/u/${c.author.username}`} className="flex items-center gap-2 text-sm font-semibold hover:text-accent">
                                     <Avatar url={avatarUrl(c.author.avatar_path)} name={c.author.display_name} size={24} />
                                     {c.author.display_name}
                                 </Link>
-                                <span className="text-xs text-neutral-500">
+                                <span className="text-xs text-muted">
                                     {format.dateTime(new Date(c.created_at), { dateStyle: "medium" })}
                                 </span>
                             </div>
@@ -57,7 +57,7 @@ export default async function Comments({ projectId, projectAuthorId, userId }: P
                             {userId && (userId === c.author_id || userId === projectAuthorId) && (
                                 <form action={deleteComment}>
                                     <input type="hidden" name="commentId" value={c.id} />
-                                    <button type="submit" className="text-xs text-red-700 underline">
+                                    <button type="submit" className="text-xs text-red-700 underline dark:text-red-300">
                                         {t("delete")}
                                     </button>
                                 </form>
@@ -75,7 +75,7 @@ export default async function Comments({ projectId, projectAuthorId, userId }: P
             ) : (
                 <p className="text-sm">
                     {t("loginToComment")}{" "}
-                    <Link href="/login" className="font-medium underline">{t("login")}</Link>
+                    <Link href="/login" className="font-medium text-accent underline">{t("login")}</Link>
                 </p>
             )}
         </section>
