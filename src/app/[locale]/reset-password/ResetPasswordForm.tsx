@@ -13,12 +13,12 @@ export default function ResetPasswordForm() {
 
   return (
     <form action={formAction} className="space-y-4">
-      <h1 className="text-2xl font-bold">{t("reset.title")}</h1>
+      <h1 className="font-display text-4xl uppercase tracking-tight">{t("reset.title")}</h1>
 
       {state.status === "error" && (
         <p
           role="alert"
-          className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"
+          className="rounded-lg bg-red-100 px-3 py-2 text-sm text-red-800 dark:bg-red-950 dark:text-red-200"
         >
           {t(`errors.${state.error}`)}
         </p>
@@ -38,7 +38,7 @@ export default function ResetPasswordForm() {
           autoComplete="new-password"
           className={inputClass}
         />
-        <p className="text-xs text-neutral-500">{t("signup.passwordHint")}</p>
+        <p className="text-xs text-muted">{t("signup.passwordHint")}</p>
       </div>
 
       <div className="space-y-1">

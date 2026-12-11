@@ -42,7 +42,7 @@ export default async function PublicProfilePage({
                 <Avatar url={avatarUrl(profile.avatar_path)} name={profile.display_name} size={112} />
                 <div className="space-y-1">
                     <h1 className="text-3xl font-bold">{profile.display_name}</h1>
-                    <p className="text-neutral-500">@{profile.username}</p>
+                    <p className="text-muted">@{profile.username}</p>
                     {profile.discipline && (
                         <span className="inline-block rounded-full bg-neutral-100 px-3 py-0.5 text-sm">
                             {tDisc(profile.discipline)}
@@ -51,13 +51,13 @@ export default async function PublicProfilePage({
                 </div>
             </div>
 
-            <p className="mt-6 whitespace-pre-line text-neutral-800">
+            <p className="mt-6 whitespace-pre-line text-fg">
                 {profile.bio ?? t("noBio")}
             </p>
 
             {isOwn && (
                 <div className="mt-6 flex gap-3">
-                    <Link href="/profile/edit" className="rounded-full border border-neutral-300 px-4 py-1.5 text-sm font-medium hover:border-neutral-900">
+                    <Link href="/profile/edit" className="rounded-full border-2 border-accent px-4 py-1.5 text-sm font-semibold text-accent hover:bg-tag">
                         {t("edit")}
                     </Link>
                     <Link href="/projects/new" className="rounded-full bg-neutral-900 px-4 py-1.5 text-sm font-medium text-white hover:bg-neutral-700">
@@ -75,7 +75,7 @@ export default async function PublicProfilePage({
                         ))}
                     </div>
                 ) : (
-                    <p className="text-neutral-500">{tProj("noProjects")}</p>
+                    <p className="text-muted">{tProj("noProjects")}</p>
                 )}
             </section>
         </main>

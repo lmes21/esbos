@@ -19,11 +19,11 @@ export default function ForgotPasswordForm() {
   if (state.status === "success") {
     return (
       <div className="space-y-4">
-        <h1 className="text-2xl font-bold">{t("forgot.successTitle")}</h1>
-        <p className="text-neutral-700">{t("forgot.successText")}</p>
+        <h1 className="font-display text-4xl uppercase tracking-tight">{t("forgot.successTitle")}</h1>
+        <p className="text-fg">{t("forgot.successText")}</p>
         <Link
           href="/login"
-          className="block text-center text-sm font-medium underline"
+          className="block text-center text-sm font-medium text-accent underline"
         >
           {t("forgot.backToLogin")}
         </Link>
@@ -33,13 +33,13 @@ export default function ForgotPasswordForm() {
 
   return (
     <form action={formAction} className="space-y-4">
-      <h1 className="text-2xl font-bold">{t("forgot.title")}</h1>
-      <p className="text-sm text-neutral-600">{t("forgot.intro")}</p>
+      <h1 className="font-display text-4xl uppercase tracking-tight">{t("forgot.title")}</h1>
+      <p className="text-sm text-muted">{t("forgot.intro")}</p>
 
       {state.status === "error" && (
         <p
           role="alert"
-          className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"
+          className="rounded-lg bg-red-100 px-3 py-2 text-sm text-red-800 dark:bg-red-950 dark:text-red-200"
         >
           {t(`errors.${state.error}`)}
         </p>
@@ -64,8 +64,8 @@ export default function ForgotPasswordForm() {
         {t("forgot.submit")}
       </button>
 
-      <p className="text-center text-sm text-neutral-600">
-        <Link href="/login" className="font-medium underline">
+      <p className="text-center text-sm text-muted">
+        <Link href="/login" className="font-medium text-accent underline">
           {t("forgot.backToLogin")}
         </Link>
       </p>

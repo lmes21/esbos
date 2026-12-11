@@ -146,7 +146,7 @@ export default function EditProjectForm({
     return (
         <form onSubmit={onSubmit} className="space-y-4">
             {error && (
-                <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+                <p role="alert" className="rounded-lg bg-red-100 px-3 py-2 text-sm text-red-800 dark:bg-red-950 dark:text-red-200">
                     {error}
                 </p>
             )}
@@ -161,7 +161,7 @@ export default function EditProjectForm({
                 <label htmlFor="description" className="text-sm font-medium">{t("description")}</label>
                 <textarea id="description" name="description" required rows={6} maxLength={5000}
                     defaultValue={project.description} className={inputClass} />
-                <p className="text-xs text-neutral-500">{t("descriptionHint")}</p>
+                <p className="text-xs text-muted">{t("descriptionHint")}</p>
             </div>
 
             <div className="space-y-1">
@@ -177,7 +177,7 @@ export default function EditProjectForm({
             <div className="space-y-1">
                 <label htmlFor="tags" className="text-sm font-medium">{t("tags")}</label>
                 <input id="tags" name="tags" defaultValue={project.tags.join(", ")} className={inputClass} />
-                <p className="text-xs text-neutral-500">{t("tagsHint")}</p>
+                <p className="text-xs text-muted">{t("tagsHint")}</p>
             </div>
 
             <div className="space-y-1">
@@ -195,7 +195,7 @@ export default function EditProjectForm({
 
             <fieldset className="space-y-3">
                 <legend className="text-sm font-medium">{t("images")}</legend>
-                <p className="text-xs text-neutral-500">{t("imagesHint")}</p>
+                <p className="text-xs text-muted">{t("imagesHint")}</p>
 
                 <ul className="space-y-3">
                     {items.map((item) => (
@@ -212,7 +212,7 @@ export default function EditProjectForm({
                                     className={inputClass}
                                 />
                                 <button type="button" onClick={() => removeItem(item.key)}
-                                    className="text-sm text-red-700 underline">
+                                    className="text-sm font-medium text-red-700 underline dark:text-red-300">
                                     {t("remove")}
                                 </button>
                             </div>
@@ -221,7 +221,7 @@ export default function EditProjectForm({
                 </ul>
 
                 {items.length < MAX_IMAGES && (
-                    <label className="inline-block cursor-pointer rounded-full border border-neutral-300 px-4 py-1.5 text-sm font-medium hover:border-neutral-900">
+                    <label className="inline-block cursor-pointer rounded-full border-2 border-accent px-4 py-1.5 text-sm font-semibold text-accent hover:bg-tag">
                         {t("addImages")}
                         <input type="file" multiple accept="image/jpeg,image/png,image/webp"
                             onChange={onPick} className="hidden" />

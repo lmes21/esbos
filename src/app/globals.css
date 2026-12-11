@@ -53,3 +53,7 @@ body {
   background: var(--bg);
   color: var(--fg);
 }
+
+input[type="checkbox"] {
+  accent-color: var(--brand);
+}

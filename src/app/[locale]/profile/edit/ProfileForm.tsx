@@ -18,12 +18,12 @@ export default function ProfileForm({ displayName, bio, discipline }: Props) {
     return (
         <form action={formAction} className="space-y-4">
             {state.status === "error" && (
-                <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+                <p role="alert" className="rounded-lg bg-red-100 px-3 py-2 text-sm text-red-800 dark:bg-red-950 dark:text-red-200">
                     {t(`errors.${state.error}`)}
                 </p>
             )}
             {state.status === "success" && (
-                <p role="status" className="rounded-lg bg-green-50 px-3 py-2 text-sm text-green-800">
+                <p role="status" className="rounded-lg bg-green-100 px-3 py-2 text-sm text-green-900 dark:bg-green-950 dark:text-green-200">
                     {t("saved")}
                 </p>
             )}
@@ -48,7 +48,7 @@ export default function ProfileForm({ displayName, bio, discipline }: Props) {
                 <label htmlFor="bio" className="text-sm font-medium">{t("bio")}</label>
                 <textarea id="bio" name="bio" rows={5} maxLength={500}
                     defaultValue={bio} className={inputClass} />
-                <p className="text-xs text-neutral-500">{t("bioHint")}</p>
+                <p className="text-xs text-muted">{t("bioHint")}</p>
             </div>
 
             <button type="submit" disabled={pending} className={buttonClass}>{t("save")}</button>

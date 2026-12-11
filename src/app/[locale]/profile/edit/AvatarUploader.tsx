@@ -60,10 +60,10 @@ export default function AvatarUploader({ userId, path, name }: Props) {
                 <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp"
                     onChange={onChange} className="hidden" aria-label={t("avatar")} />
                 <button type="button" disabled={busy} onClick={() => inputRef.current?.click()}
-                    className="rounded-full border border-neutral-300 px-4 py-1.5 text-sm font-medium hover:border-neutral-900 disabled:opacity-60">
+                    className="rounded-full border-2 border-accent px-4 py-1.5 text-sm font-semibold text-accent hover:bg-tag disabled:opacity-60">
                     {busy ? t("uploading") : t("avatarChange")}
                 </button>
-                <p className="text-xs text-neutral-500">{t("avatarHint")}</p>
+                <p className="text-xs text-muted">{t("avatarHint")}</p>
                 {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
             </div>
         </div>

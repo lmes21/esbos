@@ -12,14 +12,14 @@ export default function DeleteAccountForm({ username }: { username: string }) {
     const [state, formAction, pending] = useActionState(deleteAccount, initial);
 
     return (
-        <details className="rounded-xl border border-red-200 p-4">
-            <summary className="cursor-pointer font-medium text-red-700">{t("summary")}</summary>
+        <details className="rounded-2xl border border-red-300 p-4 dark:border-red-900">
+            <summary className="cursor-pointer font-medium text-red-700 dark:text-red-300">{t("summary")}</summary>
 
             <form action={formAction} className="mt-4 space-y-3">
                 <p className="text-sm">{t("warning")}</p>
 
                 {state.status === "error" && (
-                    <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+                    <p role="alert" className="rounded-lg bg-red-100 px-3 py-2 text-sm text-red-800 dark:bg-red-950 dark:text-red-200">
                         {t(`errors.${state.error}`)}
                     </p>
                 )}

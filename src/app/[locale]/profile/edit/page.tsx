@@ -30,14 +30,14 @@ export default async function EditProfilePage({
 
     return (
         <main className="mx-auto max-w-md space-y-6 px-4 py-10">
-            <h1 className="text-2xl font-bold">{t("editTitle")}</h1>
+            <h1 className="font-display text-4xl uppercase tracking-tight">{t("editTitle")}</h1>
             <AvatarUploader userId={user.id} path={profile.avatar_path} name={profile.display_name} />
             <ProfileForm
                 displayName={profile.display_name}
                 bio={profile.bio ?? ""}
                 discipline={profile.discipline ?? ""}
             />
-            <Link href={`/u/${profile.username}`} className="inline-block text-sm font-medium underline">
+            <Link href={`/u/${profile.username}`} className="inline-block text-sm font-medium text-accent underline">
                 {t("viewProfile")}
             </Link>
             <DeleteAccountForm username={profile.username} />

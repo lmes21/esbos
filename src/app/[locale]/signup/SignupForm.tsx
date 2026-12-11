@@ -16,18 +16,18 @@ export default function SignupForm() {
     if (state.status === "success") {
         return (
             <div role="status" className="space-y-2 text-center">
-                <h1 className="text-2xl font-bold">{t("signup.successTitle")}</h1>
-                <p className="text-neutral-600">{t("signup.successText")}</p>
+                <h1 className="font-display text-4xl uppercase tracking-tight">{t("signup.successTitle")}</h1>
+                <p className="text-muted">{t("signup.successText")}</p>
             </div>
         );
     }
 
     return (
         <form action={formAction} className="space-y-4">
-            <h1 className="text-2xl font-bold">{t("signup.title")}</h1>
+            <h1 className="font-display text-4xl uppercase tracking-tight">{t("signup.title")}</h1>
 
             {state.status === "error" && (
-                <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+                <p role="alert" className="rounded-lg bg-red-100 px-3 py-2 text-sm text-red-800 dark:bg-red-950 dark:text-red-200">
                     {t(`errors.${state.error}`)}
                 </p>
             )}
@@ -47,7 +47,7 @@ export default function SignupForm() {
                 <input id="username" name="username" required minLength={3} maxLength={20}
                     pattern="[a-zA-Z0-9_]{3,20}" autoComplete="username"
                     defaultValue={values?.username} className={inputClass} />
-                <p className="text-xs text-neutral-500">{t("signup.usernameHint")}</p>
+                <p className="text-xs text-muted">{t("signup.usernameHint")}</p>
             </div>
 
             <div className="space-y-1">
@@ -64,7 +64,7 @@ export default function SignupForm() {
                 </label>
                 <input id="password" name="password" type="password" required minLength={8}
                     maxLength={72} autoComplete="new-password" className={inputClass} />
-                <p className="text-xs text-neutral-500">{t("signup.passwordHint")}</p>
+                <p className="text-xs text-muted">{t("signup.passwordHint")}</p>
             </div>
 
             <label className="flex items-start gap-2 text-sm">
@@ -77,10 +77,10 @@ export default function SignupForm() {
                 <span>
                     {t.rich("signup.acceptTerms", {
                         rules: (chunks) => (
-                            <Link href="/rules" target="_blank" className="underline">{chunks}</Link>
+                            <Link href="/rules" target="_blank" className="font-medium text-accent underline">{chunks}</Link>
                         ),
                         privacy: (chunks) => (
-                            <Link href="/privacy" target="_blank" className="underline">{chunks}</Link>
+                            <Link href="/privacy" target="_blank" className="font-medium text-accent underline">{chunks}</Link>
                         ),
                     })}
                 </span>
@@ -90,9 +90,9 @@ export default function SignupForm() {
                 {t("signup.submit")}
             </button>
 
-            <p className="text-center text-sm text-neutral-600">
+            <p className="text-center text-sm text-muted">
                 {t("signup.haveAccount")}{" "}
-                <Link href="/login" className="font-medium underline">
+                <Link href="/login" className="font-medium text-accent underline">
                     {t("signup.goLogin")}
                 </Link>
             </p>

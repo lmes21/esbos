@@ -27,7 +27,7 @@ export default async function NewProjectPage({
 
     return (
         <main className="mx-auto max-w-xl space-y-6 px-4 py-10">
-            <h1 className="text-2xl font-bold">{t("newTitle")}</h1>
+            <h1 className="font-display text-4xl uppercase tracking-tight">{t("newTitle")}</h1>
             <ProjectForm userId={user.id} username={profile.username} />
         </main>
     );
