@@ -6,7 +6,7 @@ export default async function NotFound() {
 
     return (
         <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 px-4 py-10 text-center">
-            <p className="text-5xl font-bold text-neutral-300" aria-hidden="true">
+            <p className="text-5xl font-bold text-neutral-500" aria-hidden="true">
                 404
             </p>
             <h1 className="text-2xl font-bold">{t("title")}</h1>
