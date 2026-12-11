@@ -9,6 +9,7 @@ import Comments from "./Comments";
 import DeleteProjectButton from "./DeleteProjectButton";
 import ReportButton from "@/components/ReportButton";
 import type { Metadata } from "next";
+import { pillGhost } from "@/components/ui";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -95,83 +96,89 @@ export default async function ProjectPage({
     );
 
     return (
-        <main className="mx-auto max-w-3xl space-y-8 px-4 py-10">
-            <header className="space-y-3">
-                <h1 className="text-3xl font-bold">{project.title}</h1>
-
-                <Link
-                    href={`/u/${project.author.username}`}
-                    className="flex w-fit items-center gap-2 hover:underline"
-                >
-                    <Avatar url={avatarUrl(project.author.avatar_path)} name={project.author.display_name} size={32} />
-                    <span className="font-medium">{project.author.display_name}</span>
-                </Link>
-
-                <div className="flex flex-wrap gap-1.5 text-xs">
-                    <span className="rounded-full bg-neutral-100 px-2 py-0.5">{tDisc(project.discipline)}</span>
-                    <span className="rounded-full bg-neutral-100 px-2 py-0.5">
-                        {project.status === "finished" ? t("statusFinished") : t("statusInProgress")}
-                    </span>
-                    {project.seeking_collaborators && (
-                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-amber-900">{t("collab")}</span>
-                    )}
-                </div>
-
-                <p className="text-sm text-neutral-500">
-                    {t("publishedOn", {
-                        date: format.dateTime(new Date(project.created_at), { dateStyle: "long" }),
-                    })}
-                </p>
-            </header>
-
-            <div className="space-y-4">
-                {images.map((img: { path: string; alt_text: string | null }, i: number) => (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                        key={img.path}
-                        src={projectImageUrl(img.path)}
-                        alt={img.alt_text || project.title}
-                        loading={i === 0 ? "eager" : "lazy"}
-                        className="w-full rounded-xl"
-                    />
-                ))}
-            </div>
-
-            <p className="whitespace-pre-line break-words text-neutral-800">{project.description}</p>
-
-            {project.tags.length > 0 && (
-                <ul className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
-                    {project.tags.map((tag: string) => (
-                        <li key={tag}>
-                            <Link href={{ pathname: "/feed", query: { tag } }} className="text-neutral-600 hover:underline">
-                                #{tag}
-                            </Link>
-                        </li>
+        <main className="mx-auto max-w-6xl px-4 py-10 sm:px-8">
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
+                <div className="space-y-4">
+                    {images.map((img: { path: string; alt_text: string | null }, i: number) => (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                            key={img.path}
+                            src={projectImageUrl(img.path)}
+                            alt={img.alt_text || project.title}
+                            loading={i === 0 ? "eager" : "lazy"}
+                            className="w-full rounded-3xl"
+                        />
                     ))}
-                </ul>
-            )}
-
-            {project.seeking_collaborators && (
-                <aside className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-                    <h2 className="font-semibold text-amber-900">{t("detailCollabTitle")}</h2>
-                    <p className="mt-1 text-sm text-amber-900">{t("detailCollabText")}</p>
-                </aside>
-            )}
-            {user?.id === project.author_id && (
-                <div className="flex flex-wrap items-center gap-4">
-                    <Link
-                        href={`/p/${project.id}/edit`}
-                        className="rounded-full border border-neutral-300 px-4 py-1.5 text-sm font-medium hover:border-neutral-900"
-                    >
-                        {t("edit")}
-                    </Link>
-                    <DeleteProjectButton projectId={project.id} />
                 </div>
-            )}
-            {user && user.id !== project.author_id && (
-                <ReportButton targetType="project" targetId={project.id} />
-            )}
-        <Comments projectId={project.id} projectAuthorId={project.author_id} userId={user?.id ?? null} />
+
+                <aside className="space-y-6">
+                    <header className="space-y-4">
+                        <h1 className="font-display text-4xl uppercase leading-none tracking-tight sm:text-5xl">
+                            {project.title}
+                        </h1>
+
+                        <Link
+                            href={`/u/${project.author.username}`}
+                            className="flex w-fit items-center gap-3 hover:text-accent"
+                        >
+                            <Avatar url={avatarUrl(project.author.avatar_path)} name={project.author.display_name} size={40} />
+                            <span className="font-semibold">{project.author.display_name}</span>
+                        </Link>
+
+                        <div className="flex flex-wrap gap-1.5 text-xs font-medium">
+                            <span className="rounded-full bg-tag px-2.5 py-1 text-tag-fg">{tDisc(project.discipline)}</span>
+                            <span className="rounded-full border border-line px-2.5 py-1 text-muted">
+                                {project.status === "finished" ? t("statusFinished") : t("statusInProgress")}
+                            </span>
+                            {project.seeking_collaborators && (
+                                <span className="rounded-full bg-brand px-2.5 py-1 text-brand-fg">{t("collab")}</span>
+                            )}
+                        </div>
+
+                        <p className="text-sm text-muted">
+                            {t("publishedOn", {
+                                date: format.dateTime(new Date(project.created_at), { dateStyle: "long" }),
+                            })}
+                        </p>
+                    </header>
+
+                    <p className="whitespace-pre-line break-words leading-relaxed">{project.description}</p>
+
+                    {project.tags.length > 0 && (
+                        <ul className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
+                            {project.tags.map((tag: string) => (
+                                <li key={tag}>
+                                    <Link href={{ pathname: "/feed", query: { tag } }} className="text-muted hover:text-accent">
+                                        #{tag}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+
+                    {project.seeking_collaborators && (
+                        <div className="rounded-2xl bg-tag p-4 text-tag-fg">
+                            <h2 className="font-semibold">{t("detailCollabTitle")}</h2>
+                            <p className="mt-1 text-sm">{t("detailCollabText")}</p>
+                        </div>
+                    )}
+
+                    {user?.id === project.author_id && (
+                        <div className="flex flex-wrap items-center gap-4">
+                            <Link href={`/p/${project.id}/edit`} className={pillGhost}>
+                                {t("edit")}
+                            </Link>
+                            <DeleteProjectButton projectId={project.id} />
+                        </div>
+                    )}
+
+                    {user && user.id !== project.author_id && (
+                        <ReportButton targetType="project" targetId={project.id} />
+                    )}
+
+                    <Comments projectId={project.id} projectAuthorId={project.author_id} userId={user?.id ?? null} />
+                </aside>
+            </div>
         </main>
     );
 }
