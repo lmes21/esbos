@@ -5,6 +5,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 import SiteFooter from "@/components/SiteFooter";
+import { Anton, Inter, Yellowtail } from "next/font/google";
+
+const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
+const yellowtail = Yellowtail({ weight: "400", subsets: ["latin"], variable: "--font-yellowtail" });
 
 type Props = {
     children: React.ReactNode;
@@ -29,8 +34,12 @@ export default async function LocaleLayout({ children, params }: Props) {
     setRequestLocale(locale);
 
     return (
-        <html lang={locale}>
-            <body className="min-h-screen bg-white text-neutral-900 antialiased">
+        <html
+            lang={locale}
+            data-theme="light"
+            className={`${anton.variable} ${inter.variable} ${yellowtail.variable}`}
+        >
+            <body className="min-h-screen bg-page font-sans text-fg antialiased">
                 <NextIntlClientProvider>
                     {children}
                     <SiteFooter />
