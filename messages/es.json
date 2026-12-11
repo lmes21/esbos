@@ -223,6 +223,20 @@
         "thanks": "gracias por pasar"
     },
 
+    "Landing": {
+        "badge": "Red social de Bellas Artes",
+        "titleStart": "Tu portfolio, como un libro",
+        "titleScript": "visual",
+        "subtitle": "Sube tus proyectos, ordénalos como páginas y deja que otros estudiantes los descubran, comenten y propongan colaborar.",
+        "createBook": "Crear mi libro",
+        "uploadProject": "Subir un proyecto",
+        "explore": "Explorar proyectos",
+        "scroll": "Desplaza para avanzar",
+        "finalStart": "Y ahora,",
+        "finalScript": "el tuyo",
+        "finalText": "Crea tu libro visual y enseña tus proyectos."
+    },
+
     "Footer": {
         "label": "Información legal",
         "privacy": "Aviso de privacidad",

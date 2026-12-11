@@ -223,6 +223,20 @@
         "thanks": "gràcies per passar"
     },
 
+    "Landing": {
+        "badge": "Xarxa social de Belles Arts",
+        "titleStart": "El teu portafoli, com un llibre",
+        "titleScript": "visual",
+        "subtitle": "Puja els teus projectes, ordena'ls com a pàgines i deixa que altres estudiants els descobreixin, comentin i proposin col·laborar.",
+        "createBook": "Crea el meu llibre",
+        "uploadProject": "Puja un projecte",
+        "explore": "Explorar projectes",
+        "scroll": "Desplaça per avançar",
+        "finalStart": "I ara,",
+        "finalScript": "el teu",
+        "finalText": "Crea el teu llibre visual i ensenya els teus projectes."
+    },
+
     "Footer": {
         "label": "Informació legal",
         "privacy": "Avís de privacitat",
