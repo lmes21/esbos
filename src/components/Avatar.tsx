@@ -14,7 +14,7 @@ export default function Avatar({ url, name, size = 96 }: Props) {
         return <img src={url} alt="" width={size} height={size} style={style} className="rounded-full object-cover" />;
     }
     return (
-        <div aria-hidden style={style} className="flex items-center justify-center rounded-full bg-neutral-200 text-xl font-semibold text-neutral-600">
+        <div aria-hidden style={style} className="flex items-center justify-center rounded-full bg-tag text-xl font-semibold text-tag-fg">
             {initials}
         </div>
     );
