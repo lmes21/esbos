@@ -10,6 +10,7 @@ import DeleteProjectButton from "./DeleteProjectButton";
 import ReportButton from "@/components/ReportButton";
 import type { Metadata } from "next";
 import { pillGhost } from "@/components/ui";
+import LikeButton from "@/components/LikeButton";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -95,6 +96,20 @@ export default async function ProjectPage({
         (a: { position: number }, b: { position: number }) => a.position - b.position,
     );
 
+    const likeCount =
+        (await supabase.from("likes").select("*", { count: "exact", head: true }).eq("project_id", project.id))
+            .count ?? 0;
+    const liked = user
+        ? !!(
+            await supabase
+                .from("likes")
+                .select("project_id")
+                .eq("project_id", project.id)
+                .eq("user_id", user.id)
+                .maybeSingle()
+        ).data
+        : false;
+
     return (
         <main className="mx-auto max-w-6xl px-4 py-10 sm:px-8">
             <Link
@@ -149,6 +164,13 @@ export default async function ProjectPage({
                             })}
                         </p>
                     </header>
+
+                    <LikeButton
+                        projectId={project.id}
+                        initialCount={likeCount}
+                        initialLiked={liked}
+                        loggedIn={!!user}
+                    />
 
                     <p className="whitespace-pre-line break-words leading-relaxed">{project.description}</p>
 

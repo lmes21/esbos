@@ -354,5 +354,12 @@
             "auth": "La teua sessió ha caducat. Torna a entrar.",
             "generic": "No s'ha pogut eliminar el compte. Torna-ho a provar."
         }
+    },
+
+    "Likes": {
+        "like": "Donar m'agrada",
+        "unlike": "Treure l'm'agrada",
+        "loginToLike": "Inicia sessió per donar m'agrada",
+        "count": "{count} m'agrada"
     }
 }

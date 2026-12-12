@@ -354,5 +354,12 @@
             "auth": "Tu sesión ha caducado. Vuelve a entrar.",
             "generic": "No se pudo eliminar la cuenta. Inténtalo de nuevo."
         }
+    },
+
+    "Likes": {
+        "like": "Dar me gusta",
+        "unlike": "Quitar me gusta",
+        "loginToLike": "Inicia sesión para dar me gusta",
+        "count": "{count} me gusta"
     }
 }
