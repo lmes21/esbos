@@ -361,5 +361,19 @@
         "unlike": "Treure l'm'agrada",
         "loginToLike": "Inicia sessió per donar m'agrada",
         "count": "{count} m'agrada"
+    },
+
+    "Follow": {
+        "follow": "Seguir",
+        "following": "Seguint",
+        "unfollow": "Deixar de seguir",
+        "loginToFollow": "Inicia sessió per seguir"
+    },
+    
+    "Stats": {
+        "projects": "Projectes",
+        "followers": "Seguidors",
+        "following": "Seguint",
+        "likes": "M'agrada"
     }
 }

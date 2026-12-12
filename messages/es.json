@@ -361,5 +361,19 @@
         "unlike": "Quitar me gusta",
         "loginToLike": "Inicia sesión para dar me gusta",
         "count": "{count} me gusta"
+    },
+
+    "Follow": {
+        "follow": "Seguir",
+        "following": "Siguiendo",
+        "unfollow": "Dejar de seguir",
+        "loginToFollow": "Inicia sesión para seguir"
+    },
+    
+    "Stats": {
+        "projects": "Proyectos",
+        "followers": "Seguidores",
+        "following": "Siguiendo",
+        "likes": "Me gusta"
     }
 }

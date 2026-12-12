@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Avatar from "@/components/Avatar";
 import BookViewer, { type BookProject } from "@/components/BookViewer";
+import ProfileStats from "@/components/ProfileStats";
 import ProjectCard, { type ProjectCardData } from "@/components/ProjectCard";
 import { pillGhost, pillPrimary } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
@@ -35,14 +36,31 @@ export default async function PublicProfilePage({
     } = await supabase.auth.getUser();
     const isOwn = user?.id === profile.id;
 
-    const { data } = await supabase
-        .from("projects")
-        .select(
-            "id, title, description, status, discipline, tags, seeking_collaborators, created_at, project_images(path, position, alt_text), likes(count)",
-        )
-        .eq("author_id", profile.id)
-        .order("created_at", { ascending: false });
+    const [{ data }, followersRes, followingRes] = await Promise.all([
+        supabase
+            .from("projects")
+            .select(
+                "id, title, description, status, discipline, tags, seeking_collaborators, created_at, project_images(path, position, alt_text), likes(count)",
+            )
+            .eq("author_id", profile.id)
+            .order("created_at", { ascending: false }),
+        supabase.from("follows").select("*", { count: "exact", head: true }).eq("following_id", profile.id),
+        supabase.from("follows").select("*", { count: "exact", head: true }).eq("follower_id", profile.id),
+    ]);
     const projects = (data ?? []) as unknown as ProfileProject[];
+    const totalLikes = projects.reduce((sum, p) => sum + (p.likes?.[0]?.count ?? 0), 0);
+
+    const isFollowing =
+        user && !isOwn
+            ? !!(
+                await supabase
+                    .from("follows")
+                    .select("follower_id")
+                    .eq("follower_id", user.id)
+                    .eq("following_id", profile.id)
+                    .maybeSingle()
+            ).data
+            : false;
 
     const bookProjects: BookProject[] = projects.map((p) => ({
         id: p.id,
@@ -52,6 +70,7 @@ export default async function PublicProfilePage({
         status: p.status === "finished" ? tProj("statusFinished") : tProj("statusInProgress"),
         collab: p.seeking_collaborators,
         year: new Date(p.created_at).getFullYear(),
+        likes: p.likes?.[0]?.count ?? 0,
         tags: p.tags ?? [],
         images: [...p.project_images]
             .sort((a, b) => a.position - b.position)
@@ -76,9 +95,17 @@ export default async function PublicProfilePage({
                         {profile.bio ?? t("noBio")}
                     </p>
                 </div>
-                <div>
-                    <p className="font-display text-5xl leading-none text-num">{projects.length}</p>
-                    <p className="text-sm text-muted">{tProj("myProjects")}</p>
+                <div className="w-full sm:w-auto">
+                    <ProfileStats
+                        profileId={profile.id}
+                        projects={projects.length}
+                        followers={followersRes.count ?? 0}
+                        following={followingRes.count ?? 0}
+                        likes={totalLikes}
+                        isOwn={isOwn}
+                        loggedIn={!!user}
+                        initiallyFollowing={isFollowing}
+                    />
                 </div>
             </section>
 

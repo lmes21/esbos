@@ -12,6 +12,7 @@ export type BookProject = {
     status: string;
     collab: boolean;
     year: number;
+    likes: number;
     tags: string[];
     images: { url: string; alt: string }[];
 };
@@ -29,6 +30,28 @@ function TitleLine({ text }: { text: string }) {
             {words.join(" ")}{" "}
             <span className="font-script text-[1.15em] normal-case text-[#7a1650]">{last}</span>
         </>
+    );
+}
+
+function LikesBadge({ count }: { count: number }) {
+    const t = useTranslations("Likes");
+    return (
+        <span className="inline-flex items-center gap-1 text-xs text-ink-muted" aria-label={t("count", { count })}>
+            <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill={count > 0 ? "#7a1650" : "none"}
+                stroke="#7a1650"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+            >
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" />
+            </svg>
+            <span aria-hidden="true">{count}</span>
+        </span>
     );
 }
 
@@ -67,8 +90,11 @@ function TextFace({ p, index }: { p: BookProject; index: number }) {
                 <TitleLine text={p.title} />
             </h3>
             <p className="mt-4 line-clamp-6 whitespace-pre-line text-sm leading-relaxed">{p.description}</p>
+            <div className="mt-3">
+                <LikesBadge count={p.likes} />
+            </div>
             {p.tags.length > 0 && (
-                <p className="mt-3 text-xs text-ink-muted">{p.tags.map((x) => `#${x}`).join(" ")}</p>
+                <p className="mt-2 text-xs text-ink-muted">{p.tags.map((x) => `#${x}`).join(" ")}</p>
             )}
             {p.collab && (
                 <span className="mt-3 w-fit rounded-full bg-[#7a1650] px-3 py-1 text-xs font-medium text-white">
@@ -119,12 +145,15 @@ function MobileFace({ p, index }: { p: BookProject; index: number }) {
             <h3 className="mt-1 line-clamp-2 font-display text-2xl uppercase leading-tight">
                 <TitleLine text={p.title} />
             </h3>
-            <Link
-                href={`/p/${p.id}`}
-                className="mt-3 w-fit rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-paper hover:opacity-90"
-            >
-                {t("open")} →
-            </Link>
+            <div className="mt-3 flex items-center justify-between gap-3">
+                <Link
+                    href={`/p/${p.id}`}
+                    className="rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-paper hover:opacity-90"
+                >
+                    {t("open")} →
+                </Link>
+                <LikesBadge count={p.likes} />
+            </div>
         </div>
     );
 }
