@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { pillGhost, pillPrimary } from "@/components/ui";
@@ -60,7 +61,15 @@ function FinalText({ loggedIn }: { loggedIn: boolean }) {
     );
 }
 
-function StaticLanding({ projects, loggedIn, className }: { projects: LandingProject[]; loggedIn: boolean; className: string }) {
+function StaticLanding({
+    projects,
+    loggedIn,
+    className,
+}: {
+    projects: LandingProject[];
+    loggedIn: boolean;
+    className: string;
+}) {
     return (
         <div className={className}>
             <section className="mx-auto max-w-3xl px-4 py-16 text-center">
@@ -70,8 +79,15 @@ function StaticLanding({ projects, loggedIn, className }: { projects: LandingPro
                 <section className="mx-auto grid max-w-6xl gap-6 px-4 pb-16 sm:grid-cols-2 lg:grid-cols-4">
                     {projects.slice(0, 8).map((p) => (
                         <Link key={p.id} href={`/p/${p.id}`} className="block">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={p.url} alt="" loading="lazy" className="aspect-[4/5] w-full rounded-3xl object-cover" />
+                            <Image
+                                src={p.url}
+                                alt=""
+                                width={600}
+                                height={750}
+                                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                                loading="lazy"
+                                className="aspect-[4/5] w-full rounded-3xl object-cover"
+                            />
                             <p className="mt-2 text-sm font-semibold">{p.title}</p>
                         </Link>
                     ))}
@@ -129,7 +145,8 @@ export default function LandingScroll({
                 if (!el) return;
                 const side = i % 2 === 0 ? -1 : 1;
                 const z = S * 1.2 - i * 300 + 300;
-                const op = clamp((z + 3000) / 1000, 0, 1) * clamp(1 - (z - 150) / 450, 0, 1) * (1 - q) * reveal;
+                const op =
+                    clamp((z + 3000) / 1000, 0, 1) * clamp(1 - (z - 150) / 450, 0, 1) * (1 - q) * reveal;
                 const x = mobile ? side * (vw * 0.27 + DX[i] * 0.3) : side * (400 + DX[i]) * kx;
                 const y = mobile ? DY[i] * 0.7 : DY[i];
                 el.style.opacity = String(op);
@@ -193,10 +210,13 @@ export default function LandingScroll({
                                         className="absolute left-1/2 top-1/2 -ml-[75px] -mt-[98px] w-[150px] opacity-0 md:-ml-[115px] md:-mt-[150px] md:w-[230px]"
                                     >
                                         <Link href={`/p/${p.id}`} tabIndex={-1} className="block">
-                                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                                            <img
+                                            <Image
                                                 src={p.url}
                                                 alt=""
+                                                width={460}
+                                                height={600}
+                                                sizes="(min-width: 768px) 230px, 150px"
+                                                loading="lazy"
                                                 className="h-[195px] w-full rounded-2xl object-cover shadow-lg md:h-[300px]"
                                             />
                                             <p className="mt-2 truncate px-0.5 text-xs font-semibold text-fg md:text-sm">

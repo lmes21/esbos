@@ -6,6 +6,7 @@ const isDev = process.env.NODE_ENV === "development";
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 if (!supabaseUrl) throw new Error("Falta NEXT_PUBLIC_SUPABASE_URL");
 const supabaseHost = new URL(supabaseUrl).host;
+const supabaseHostname = new URL(supabaseUrl).hostname;
 
 const csp = [
     "default-src 'self'",
@@ -33,6 +34,15 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
     poweredByHeader: false,
+    images: {
+        remotePatterns: [
+            {
+                protocol: "https",
+                hostname: supabaseHostname,
+                pathname: "/storage/v1/object/public/**",
+            },
+        ],
+    },
     async headers() {
         return [{ source: "/(.*)", headers: securityHeaders }];
     },
