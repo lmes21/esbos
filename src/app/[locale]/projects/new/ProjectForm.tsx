@@ -106,6 +106,7 @@ export default function ProjectForm({
             items.forEach((i) => URL.revokeObjectURL(i.preview));
             router.push(`/u/${username}`);
         } catch (err) {
+            console.error("Publicar proyecto falló:", err);
             if (uploaded.length > 0) {
                 await supabase.storage.from("project-images").remove(uploaded);
             }
@@ -113,7 +114,8 @@ export default function ProjectForm({
                 err instanceof Error && (err.message === "invalid" || err.message === "rateLimit")
                     ? err.message
                     : "generic";
-            setError(t(`errors.${key}`));
+            const detail = err instanceof Error ? err.message : String(err);
+            setError(key === "generic" ? `${t("errors.generic")} (${detail})` : t(`errors.${key}`));
             setBusy(false);
         }
     }
