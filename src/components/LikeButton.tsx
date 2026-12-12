@@ -40,11 +40,16 @@ export default function LikeButton({
     const t = useTranslations("Likes");
     const [liked, setLiked] = useState(initialLiked);
     const [count, setCount] = useState(initialCount);
+    const [burst, setBurst] = useState(0); // cambia en cada "me gusta" para reiniciar la animación
     const [pending, startTransition] = useTransition();
 
     if (!loggedIn) {
         return (
-            <Link href="/login" aria-label={`${t("loginToLike")}, ${t("count", { count })}`} className={`${base} text-fg`}>
+            <Link
+                href="/login"
+                aria-label={`${t("loginToLike")}, ${t("count", { count })}`}
+                className={`${base} text-fg`}
+            >
                 <Heart filled={false} />
                 <span>{count}</span>
             </Link>
@@ -55,6 +60,7 @@ export default function LikeButton({
         const next = !liked;
         setLiked(next);
         setCount((c) => c + (next ? 1 : -1));
+        if (next) setBurst((b) => b + 1);
         startTransition(async () => {
             const res = await setLike(projectId, next);
             if (!res.ok) {
@@ -73,7 +79,18 @@ export default function LikeButton({
             aria-label={`${liked ? t("unlike") : t("like")}, ${t("count", { count })}`}
             className={`${base} ${liked ? "text-accent" : "text-fg"}`}
         >
-            <Heart filled={liked} />
+            <span className="relative inline-flex">
+                {burst > 0 && liked && (
+                    <span
+                        key={`ring-${burst}`}
+                        aria-hidden="true"
+                        className="heart-ring pointer-events-none absolute -inset-1 rounded-full border-2 border-current"
+                    />
+                )}
+                <span key={`heart-${burst}`} className={burst > 0 && liked ? "heart-pop inline-flex" : "inline-flex"}>
+                    <Heart filled={liked} />
+                </span>
+            </span>
             <span>{count}</span>
         </button>
     );
