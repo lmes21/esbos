@@ -32,5 +32,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         [pool[i], pool[j]] = [pool[j], pool[i]];
     }
 
-    return <LandingScroll projects={pool.slice(0, 12)} loggedIn={!!user} />;
+    return (
+        <main>
+            <LandingScroll projects={pool.slice(0, 12)} loggedIn={!!user} />
+        </main>
+    );
 }
