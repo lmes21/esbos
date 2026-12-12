@@ -36,7 +36,7 @@ export default async function FeedPage({
     let query = supabase
         .from("projects")
         .select(
-            "id, title, status, discipline, tags, seeking_collaborators, author:profiles(username, display_name, avatar_path), project_images(path, position, alt_text)",
+            "id, title, status, discipline, tags, seeking_collaborators, author:profiles(username, display_name, avatar_path), project_images(path, position, alt_text), likes(count)",
             { count: "exact" },
         )
         .order("created_at", { ascending: false })
