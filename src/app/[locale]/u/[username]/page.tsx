@@ -38,7 +38,7 @@ export default async function PublicProfilePage({
     const { data } = await supabase
         .from("projects")
         .select(
-            "id, title, description, status, discipline, tags, seeking_collaborators, created_at, project_images(path, position, alt_text)",
+            "id, title, description, status, discipline, tags, seeking_collaborators, created_at, project_images(path, position, alt_text), likes(count)",
         )
         .eq("author_id", profile.id)
         .order("created_at", { ascending: false });

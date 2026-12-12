@@ -14,6 +14,7 @@ export type ProjectCardData = {
     seeking_collaborators: boolean;
     author?: { username: string; display_name: string; avatar_path: string | null };
     project_images: { path: string; position: number; alt_text: string | null }[];
+    likes?: { count: number }[];
 };
 
 export default function ProjectCard({
@@ -25,9 +26,11 @@ export default function ProjectCard({
 }) {
     const t = useTranslations("Projects");
     const tDisc = useTranslations("Disciplines");
+    const tLikes = useTranslations("Likes");
 
     const cover = [...project.project_images].sort((a, b) => a.position - b.position)[0];
     const tags = project.tags ?? [];
+    const likeCount = project.likes?.[0]?.count;
 
     return (
         <article className="group">
@@ -52,9 +55,32 @@ export default function ProjectCard({
             </Link>
 
             <div className="space-y-2 pt-3">
-                <h2 className="font-semibold">
-                    <Link href={`/p/${project.id}`} className="hover:text-accent">{project.title}</Link>
-                </h2>
+                <div className="flex items-start justify-between gap-3">
+                    <h2 className="font-semibold">
+                        <Link href={`/p/${project.id}`} className="hover:text-accent">{project.title}</Link>
+                    </h2>
+                    {likeCount !== undefined && (
+                        <span
+                            className="flex shrink-0 items-center gap-1 pt-0.5 text-sm text-muted"
+                            aria-label={tLikes("count", { count: likeCount })}
+                        >
+                            <svg
+                                width="15"
+                                height="15"
+                                viewBox="0 0 24 24"
+                                fill={likeCount > 0 ? "currentColor" : "none"}
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" />
+                            </svg>
+                            <span aria-hidden="true">{likeCount}</span>
+                        </span>
+                    )}
+                </div>
 
                 {project.author && (
                     <Link
