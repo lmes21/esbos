@@ -97,6 +97,14 @@ export default async function ProjectPage({
 
     return (
         <main className="mx-auto max-w-6xl px-4 py-10 sm:px-8">
+            <Link
+                href={`/u/${project.author.username}`}
+                className="mb-6 inline-block py-2 text-sm font-medium text-muted hover:text-accent"
+            >
+                <span aria-hidden="true">← </span>
+                {t("backToBook", { name: project.author.display_name })}
+            </Link>
+
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
                 <div className="space-y-4">
                     {images.map((img: { path: string; alt_text: string | null }, i: number) => (
@@ -145,10 +153,13 @@ export default async function ProjectPage({
                     <p className="whitespace-pre-line break-words leading-relaxed">{project.description}</p>
 
                     {project.tags.length > 0 && (
-                        <ul className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
+                        <ul className="-mx-1 flex flex-wrap gap-x-2 text-sm">
                             {project.tags.map((tag: string) => (
                                 <li key={tag}>
-                                    <Link href={{ pathname: "/feed", query: { tag } }} className="text-muted hover:text-accent">
+                                    <Link
+                                        href={{ pathname: "/feed", query: { tag } }}
+                                        className="inline-block px-1 py-2 text-muted hover:text-accent"
+                                    >
                                         #{tag}
                                     </Link>
                                 </li>

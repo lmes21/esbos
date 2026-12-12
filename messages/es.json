@@ -147,7 +147,8 @@
         "save": "Guardar cambios",
         "saving": "Guardando…",
         "delete": "Eliminar proyecto",
-        "confirmDelete": "¿Eliminar este proyecto y sus imágenes? No se puede deshacer."
+        "confirmDelete": "¿Eliminar este proyecto y sus imágenes? No se puede deshacer.",
+        "backToBook": "Volver al libro de {name}"
     },
 
     "Feed": {

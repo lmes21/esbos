@@ -147,7 +147,8 @@
         "save": "Guarda els canvis",
         "saving": "Guardant…",
         "delete": "Elimina el projecte",
-        "confirmDelete": "Vols eliminar este projecte i les seues imatges? No es pot desfer."
+        "confirmDelete": "Vols eliminar este projecte i les seues imatges? No es pot desfer.",
+        "backToBook": "Tornar al llibre de {name}"
     },
     
     "Feed": {
