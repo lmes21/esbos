@@ -65,8 +65,8 @@ export default async function FeedPage({
 
             {projects.length > 0 ? (
                 <div className="grid items-start gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:[&>*:nth-child(4n+2)]:mt-10 lg:[&>*:nth-child(4n+4)]:mt-20">
-                    {projects.map((p) => (
-                        <ProjectCard key={p.id} project={p} />
+                    {projects.map((p, i) => (
+                        <ProjectCard key={p.id} project={p} priority={i < 4} />
                     ))}
                 </div>
             ) : (

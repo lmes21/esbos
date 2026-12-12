@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import Avatar from "@/components/Avatar";
 import { Link } from "@/i18n/navigation";
@@ -15,7 +16,13 @@ export type ProjectCardData = {
     project_images: { path: string; position: number; alt_text: string | null }[];
 };
 
-export default function ProjectCard({ project }: { project: ProjectCardData }) {
+export default function ProjectCard({
+    project,
+    priority = false,
+}: {
+    project: ProjectCardData;
+    priority?: boolean;
+}) {
     const t = useTranslations("Projects");
     const tDisc = useTranslations("Disciplines");
 
@@ -30,23 +37,24 @@ export default function ProjectCard({ project }: { project: ProjectCardData }) {
                 aria-hidden="true"
                 className="block overflow-hidden rounded-3xl bg-tag"
             >
-                {cover ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                        src={projectImageUrl(cover.path)}
-                        alt={cover.alt_text || project.title}
-                        loading="lazy"
-                        className="aspect-[4/5] w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                    />
-                ) : (
-                    <div className="aspect-[4/5] w-full" />
-                )}
+                <div className="relative aspect-[4/5] w-full">
+                    {cover && (
+                        <Image
+                            src={projectImageUrl(cover.path)}
+                            alt={cover.alt_text || project.title}
+                            fill
+                            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                            priority={priority}
+                            className="object-cover transition duration-300 group-hover:scale-[1.03]"
+                        />
+                    )}
+                </div>
             </Link>
 
             <div className="space-y-2 pt-3">
-                <h3 className="font-semibold">
+                <h2 className="font-semibold">
                     <Link href={`/p/${project.id}`} className="hover:text-accent">{project.title}</Link>
-                </h3>
+                </h2>
 
                 {project.author && (
                     <Link
@@ -69,10 +77,13 @@ export default function ProjectCard({ project }: { project: ProjectCardData }) {
                 </div>
 
                 {tags.length > 0 && (
-                    <ul className="flex flex-wrap gap-x-2 gap-y-1 text-xs">
+                    <ul className="-mx-1 flex flex-wrap gap-x-1 text-xs">
                         {tags.map((tag) => (
                             <li key={tag}>
-                                <Link href={{ pathname: "/feed", query: { tag } }} className="text-muted hover:text-accent">
+                                <Link
+                                    href={{ pathname: "/feed", query: { tag } }}
+                                    className="inline-block px-1 py-2 text-muted hover:text-accent"
+                                >
                                     #{tag}
                                 </Link>
                             </li>
