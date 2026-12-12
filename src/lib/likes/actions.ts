@@ -14,13 +14,13 @@ export async function setLike(projectId: string, liked: boolean): Promise<{ ok: 
     if (!user) return { ok: false };
 
     const { error } = liked
-        ? await supabase
-            .from("likes")
-            .upsert(
-                { user_id: user.id, project_id: projectId },
-                { onConflict: "user_id,project_id", ignoreDuplicates: true },
-            )
+        ? await supabase.from("likes").insert({ user_id: user.id, project_id: projectId })
         : await supabase.from("likes").delete().eq("user_id", user.id).eq("project_id", projectId);
 
-    return { ok: !error };
+    // 23505 = ya existía ese me gusta: el resultado deseado ya se cumple
+    if (error && error.code !== "23505") {
+        console.error("setLike falló:", error.code, error.message);
+        return { ok: false };
+    }
+    return { ok: true };
 }
