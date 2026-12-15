@@ -61,8 +61,21 @@ export async function resizeToWebp(file: File, maxSize: number): Promise<Blob> {
     ctx.drawImage(src.image, 0, 0, width, height);
     src.release();
 
-    // Safari no siempre sabe codificar WebP: si no puede, usamos PNG para no fallar
-    const blob = (await toBlob(canvas, "image/webp", 0.85)) ?? (await toBlob(canvas, "image/png"));
-    if (!blob) throw new Error("encode");
-    return blob;
+    // Chrome, Edge y Firefox codifican WebP de verdad
+    const webp = await toBlob(canvas, "image/webp", 0.85);
+    if (webp && webp.type === "image/webp") return webp;
+
+    // Safari no sabe: devuelve un PNG pesado. Usamos JPEG sobre fondo blanco
+    const flat = document.createElement("canvas");
+    flat.width = width;
+    flat.height = height;
+    const flatCtx = flat.getContext("2d");
+    if (!flatCtx) throw new Error("canvas");
+    flatCtx.fillStyle = "#ffffff";
+    flatCtx.fillRect(0, 0, width, height);
+    flatCtx.drawImage(canvas, 0, 0);
+
+    const jpeg = await toBlob(flat, "image/jpeg", 0.85);
+    if (!jpeg) throw new Error("encode");
+    return jpeg;
 }
