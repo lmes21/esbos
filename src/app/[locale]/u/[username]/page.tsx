@@ -22,6 +22,7 @@ export default async function PublicProfilePage({
     const t = await getTranslations("Profile");
     const tDisc = await getTranslations("Disciplines");
     const tProj = await getTranslations("Projects");
+    const tCollab = await getTranslations("Collab");
 
     const supabase = await createClient();
     const { data: profile } = await supabase
@@ -113,6 +114,9 @@ export default async function PublicProfilePage({
                 <div className="mt-6 flex flex-wrap gap-3">
                     <Link href="/profile/edit" className={pillGhost}>
                         {t("edit")}
+                    </Link>
+                    <Link href="/inbox" className={pillGhost}>
+                        {tCollab("inboxLink")}
                     </Link>
                     <Link href="/projects/new" className={pillPrimary}>
                         {tProj("newButton")}

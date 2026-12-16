@@ -375,5 +375,35 @@
         "followers": "Seguidors",
         "following": "Seguint",
         "likes": "M'agrada"
+    },
+
+    "Collab": {
+        "propose": "Proposar col·laboració",
+        "messageLabel": "Missatge",
+        "messagePlaceholder": "Presenta't i explica què podries aportar al projecte…",
+        "contactLabel": "Com contactar-te (opcional)",
+        "contactHint": "Només ho veurà l'autor del projecte.",
+        "contactPlaceholder": "Correu, Instagram…",
+        "send": "Enviar proposta",
+        "cancel": "Cancel·lar",
+        "loginToPropose": "Inicia sessió per proposar col·laboració",
+        "yourRequest": "La teva proposta:",
+        "errorGeneric": "No s'ha pogut enviar la proposta. Torna-ho a provar.",
+        "errorShort": "El missatge és massa curt (mínim 10 caràcters).",
+        "errorDuplicate": "Ja has enviat una proposta a aquest projecte.",
+        "statusPending": "Pendent",
+        "statusAccepted": "Acceptada",
+        "statusDeclined": "Rebutjada",
+        "inboxTitle": "Propostes",
+        "inboxLink": "Propostes",
+        "received": "Rebudes",
+        "sentTitle": "Enviades",
+        "emptyReceived": "Encara no has rebut propostes.",
+        "emptySent": "Encara no has enviat propostes.",
+        "accept": "Acceptar",
+        "decline": "Rebutjar",
+        "from": "De {name}",
+        "toProject": "Per al projecte",
+        "contact": "Contacte"
     }
 }

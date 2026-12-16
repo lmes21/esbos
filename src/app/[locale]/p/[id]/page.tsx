@@ -11,6 +11,7 @@ import ReportButton from "@/components/ReportButton";
 import type { Metadata } from "next";
 import { pillGhost } from "@/components/ui";
 import LikeButton from "@/components/LikeButton";
+import CollabRequestForm from "@/components/CollabRequestForm";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -109,6 +110,18 @@ export default async function ProjectPage({
                 .maybeSingle()
         ).data
         : false;
+    
+    const myRequest =
+        user && user.id !== project.author_id
+            ? (
+                await supabase
+                    .from("collab_requests")
+                    .select("status")
+                    .eq("project_id", project.id)
+                    .eq("sender_id", user.id)
+                    .maybeSingle()
+            ).data
+            : null;
 
     return (
         <main className="mx-auto max-w-6xl px-4 py-10 sm:px-8">
@@ -193,6 +206,17 @@ export default async function ProjectPage({
                         <div className="rounded-2xl bg-tag p-4 text-tag-fg">
                             <h2 className="font-semibold">{t("detailCollabTitle")}</h2>
                             <p className="mt-1 text-sm">{t("detailCollabText")}</p>
+                            {user?.id !== project.author_id && (
+                                <div className="mt-4">
+                                    <CollabRequestForm
+                                        projectId={project.id}
+                                        loggedIn={!!user}
+                                        initialStatus={
+                                            (myRequest?.status as "pending" | "accepted" | "declined" | undefined) ?? null
+                                        }
+                                    />
+                                </div>
+                            )}
                         </div>
                     )}
 

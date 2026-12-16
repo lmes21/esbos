@@ -375,5 +375,35 @@
         "followers": "Seguidores",
         "following": "Siguiendo",
         "likes": "Me gusta"
+    },
+
+    "Collab": {
+        "propose": "Proponer colaboración",
+        "messageLabel": "Mensaje",
+        "messagePlaceholder": "Preséntate y cuenta qué podrías aportar al proyecto…",
+        "contactLabel": "Cómo contactarte (opcional)",
+        "contactHint": "Solo lo verá el autor del proyecto.",
+        "contactPlaceholder": "Correo, Instagram…",
+        "send": "Enviar propuesta",
+        "cancel": "Cancelar",
+        "loginToPropose": "Inicia sesión para proponer colaboración",
+        "yourRequest": "Tu propuesta:",
+        "errorGeneric": "No se pudo enviar la propuesta. Inténtalo de nuevo.",
+        "errorShort": "El mensaje es demasiado corto (mínimo 10 caracteres).",
+        "errorDuplicate": "Ya enviaste una propuesta a este proyecto.",
+        "statusPending": "Pendiente",
+        "statusAccepted": "Aceptada",
+        "statusDeclined": "Rechazada",
+        "inboxTitle": "Propuestas",
+        "inboxLink": "Propuestas",
+        "received": "Recibidas",
+        "sentTitle": "Enviadas",
+        "emptyReceived": "Todavía no has recibido propuestas.",
+        "emptySent": "Todavía no has enviado propuestas.",
+        "accept": "Aceptar",
+        "decline": "Rechazar",
+        "from": "De {name}",
+        "toProject": "Para el proyecto",
+        "contact": "Contacto"
     }
 }
