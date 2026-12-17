@@ -208,7 +208,10 @@
         "toLight": "Canviar a mode clar"
     },
     "Header": {
-        "label": "Navegació principal"
+        "label": "Navegació principal",
+        "myBook": "El meu llibre",
+        "upload": "+ Puja un projecte",
+        "createAccount": "Crea un compte"
     },
 
     "Book": {

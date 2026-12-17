@@ -208,7 +208,10 @@
         "toLight": "Cambiar a modo claro"
     },
     "Header": {
-        "label": "Navegación principal"
+        "label": "Navegación principal",
+        "myBook": "Mi libro",
+        "upload": "+ Subir proyecto",
+        "createAccount": "Crear cuenta"
     },
 
     "Book": {
