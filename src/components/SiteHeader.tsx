@@ -5,6 +5,7 @@ import { pillPrimary } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { logout } from "@/lib/auth/actions";
 import { createClient } from "@/lib/supabase/server";
+import InboxLink from "@/components/InboxLink";
 
 export default async function SiteHeader() {
     const t = await getTranslations("Header");
@@ -43,6 +44,7 @@ export default async function SiteHeader() {
                                     {tAuth("nav.myProfile")}
                                 </Link>
                             )}
+                            <InboxLink userId={user.id} className="hover:text-accent" />
                             <Link href="/projects/new" className={pillPrimary}>
                                 {tProjects("newButton")}
                             </Link>

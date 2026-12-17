@@ -404,6 +404,7 @@
         "decline": "Rebutjar",
         "from": "De {name}",
         "toProject": "Per al projecte",
-        "contact": "Contacte"
+        "contact": "Contacte",
+        "inboxPending": "Propostes, {count} pendents"
     }
 }
