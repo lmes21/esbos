@@ -162,6 +162,7 @@ export default function LandingScroll({
             if (overlayRef.current) {
                 const o = overlayRef.current.style;
                 o.opacity = String(clamp((S - 2250) / 150, 0, 1));
+                o.pointerEvents = q > 0.9 ? "auto" : "none";
                 o.left = `${37.5 * (1 - q)}%`;
                 o.top = `${34 * (1 - q)}%`;
                 o.width = `${25 + 75 * q}%`;
