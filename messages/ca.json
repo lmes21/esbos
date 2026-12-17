@@ -168,7 +168,9 @@
         "pagination": "Paginació",
         "prev": "Anterior",
         "next": "Següent",
-        "page": "Pàgina {page} de {total}"
+        "page": "Pàgina {page} de {total}",
+        "filters": "Filtres",
+        "removeTag": "Treure l'etiqueta {tag}"
     },
 
     "Comments": {

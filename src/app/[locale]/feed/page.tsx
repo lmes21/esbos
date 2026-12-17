@@ -4,6 +4,7 @@ import ProjectCard, { type ProjectCardData } from "@/components/ProjectCard";
 import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { buildFeedQuery, feedFiltersSchema } from "@/lib/validation/feed";
+import ScriptTitle from "@/components/ScriptTitle";
 
 const PAGE_SIZE = 12;
 
@@ -55,7 +56,9 @@ export default async function FeedPage({
 
     return (
         <main className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-8">
-            <h1 className="font-display text-5xl uppercase tracking-tight sm:text-6xl">{t("title")}</h1>
+            <h1 className="font-display text-5xl uppercase tracking-tight sm:text-6xl">
+                <ScriptTitle text={t("title")} />
+            </h1>
 
             <FeedFilters filters={filters} />
 

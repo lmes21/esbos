@@ -168,7 +168,9 @@
         "pagination": "Paginación",
         "prev": "Anterior",
         "next": "Siguiente",
-        "page": "Página {page} de {total}"
+        "page": "Página {page} de {total}",
+        "filters": "Filtros",
+        "removeTag": "Quitar la etiqueta {tag}"
     },
 
     "Comments": {
