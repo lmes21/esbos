@@ -50,6 +50,7 @@ export default async function PublicProfilePage({
     ]);
     const projects = (data ?? []) as unknown as ProfileProject[];
     const totalLikes = projects.reduce((sum, p) => sum + (p.likes?.[0]?.count ?? 0), 0);
+    const seeksCollab = projects.some((p) => p.seeking_collaborators);
 
     const isFollowing =
         user && !isOwn
@@ -79,35 +80,45 @@ export default async function PublicProfilePage({
     }));
 
     return (
-        <main className="mx-auto max-w-6xl px-4 py-10 sm:px-8">
+        <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
             <section className="flex flex-wrap items-center gap-x-8 gap-y-6">
-                <Avatar url={avatarUrl(profile.avatar_path)} name={profile.display_name} size={128} />
+                <Avatar url={avatarUrl(profile.avatar_path)} name={profile.display_name} size={112} />
+
                 <div className="min-w-0 flex-1 space-y-2">
-                    <p className="text-sm font-medium text-muted">@{profile.username}</p>
-                    <h1 className="font-script text-6xl leading-tight text-accent sm:text-7xl">
+                    <p className="text-sm font-medium text-muted">
+                        @{profile.username}
+                        {profile.discipline && ` · ${tDisc(profile.discipline)}`}
+                    </p>
+                    <h1 className="font-script text-6xl leading-none text-accent sm:text-7xl">
                         {profile.display_name}
                     </h1>
-                    {profile.discipline && (
-                        <span className="inline-block rounded-full bg-tag px-3 py-1 text-sm font-medium text-tag-fg">
-                            {tDisc(profile.discipline)}
-                        </span>
+                    <div className="flex flex-wrap gap-2 pt-1 text-xs font-medium">
+                        {profile.discipline && (
+                            <span className="rounded-full bg-tag px-3 py-1.5 text-tag-fg">
+                                {tDisc(profile.discipline)}
+                            </span>
+                        )}
+                        {seeksCollab && (
+                            <span className="rounded-full bg-tag px-3 py-1.5 text-tag-fg">{tProj("collab")}</span>
+                        )}
+                    </div>
+                    {profile.bio && (
+                        <p className="max-w-xl whitespace-pre-line pt-1 text-sm leading-relaxed text-muted">
+                            {profile.bio}
+                        </p>
                     )}
-                    <p className="max-w-xl whitespace-pre-line pt-1 leading-relaxed">
-                        {profile.bio ?? t("noBio")}
-                    </p>
                 </div>
-                <div className="w-full sm:w-auto">
-                    <ProfileStats
-                        profileId={profile.id}
-                        projects={projects.length}
-                        followers={followersRes.count ?? 0}
-                        following={followingRes.count ?? 0}
-                        likes={totalLikes}
-                        isOwn={isOwn}
-                        loggedIn={!!user}
-                        initiallyFollowing={isFollowing}
-                    />
-                </div>
+
+                <ProfileStats
+                    profileId={profile.id}
+                    projects={projects.length}
+                    followers={followersRes.count ?? 0}
+                    following={followingRes.count ?? 0}
+                    likes={totalLikes}
+                    isOwn={isOwn}
+                    loggedIn={!!user}
+                    initiallyFollowing={isFollowing}
+                />
             </section>
 
             {isOwn && (
@@ -124,7 +135,7 @@ export default async function PublicProfilePage({
                 </div>
             )}
 
-            <section className="mt-12">
+            <section className="mt-10">
                 {projects.length > 0 ? (
                     <BookViewer
                         projects={bookProjects}

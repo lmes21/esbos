@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { setFollow } from "@/lib/follows/actions";
 
 const btnBase =
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition disabled:opacity-60";
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-7 py-2.5 text-sm font-semibold transition disabled:opacity-60";
 
 function Stat({ value, label }: { value: number; label: string }) {
     return (
@@ -70,8 +70,8 @@ export default function ProfileStats({
     }
 
     return (
-        <div className="space-y-5">
-            <dl className="grid grid-cols-4 gap-5 sm:gap-8">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+            <dl className="flex gap-6 sm:gap-8">
                 <Stat value={projects} label={t("projects")} />
                 <Stat value={followers} label={t("followers")} />
                 <Stat value={following} label={t("following")} />
@@ -89,7 +89,7 @@ export default function ProfileStats({
                         onAnimationEnd={() => setPopping(false)}
                         className={`${btnBase} ${popping ? "follow-pop" : ""} ${isFollowing
                                 ? "border border-line bg-surface text-fg hover:border-accent"
-                                : "bg-brand text-brand-fg hover:opacity-90"
+                                : "bg-brand-grad text-brand-fg hover:opacity-90"
                             }`}
                     >
                         {isFollowing ? (
@@ -107,7 +107,7 @@ export default function ProfileStats({
                     <Link
                         href="/login"
                         aria-label={tf("loginToFollow")}
-                        className={`${btnBase} bg-brand text-brand-fg hover:opacity-90`}
+                        className={`${btnBase} bg-brand-grad text-brand-fg hover:opacity-90`}
                     >
                         {tf("follow")}
                     </Link>

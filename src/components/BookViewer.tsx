@@ -67,7 +67,7 @@ function ArtFace({ p, page }: { p: BookProject; page: number }) {
             </div>
             <div className="mt-3 flex justify-between gap-4 text-xs text-ink-muted">
                 <span>{page}</span>
-                <span className="truncate">{p.title}</span>
+                <span className="truncate">{p.discipline} · {p.year}</span>
             </div>
         </div>
     );
@@ -242,7 +242,7 @@ export default function BookViewer({
                     {/* Escritorio: libro de dos páginas */}
                     <div className="hidden lg:block">
                         <div
-                            className="relative mx-auto aspect-[1000/620] w-full max-w-[1000px] rounded-md shadow-[0_28px_50px_-12px_rgba(40,20,30,0.35)]"
+                            className="relative mx-auto aspect-[1000/620] w-full max-w-[920px] rounded-md shadow-[0_28px_50px_-12px_rgba(40,20,30,0.35)]"
                             style={{ perspective: "2600px" }}
                         >
                             <div className="absolute left-0 top-0 h-full w-1/2" inert={cur !== 0}>

@@ -138,3 +138,13 @@ input[type="checkbox"] {
     animation: none;
   }
 }
+
+/* Botón principal con degradado (claro) y naranja liso (oscuro), como en el concepto */
+.bg-brand-grad {
+  background-image: linear-gradient(90deg, #7a1650, #b2345f);
+}
+
+[data-theme="dark"] .bg-brand-grad {
+  background-image: none;
+  background-color: #e2551d;
+}
