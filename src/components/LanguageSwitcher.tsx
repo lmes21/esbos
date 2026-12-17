@@ -11,7 +11,7 @@ export default function LanguageSwitcher() {
     const router = useRouter();
 
     return (
-        <div role="group" aria-label={t("label")} className="flex gap-1.5">
+        <div role="group" aria-label={t("label")} className="flex gap-1">
             {routing.locales.map((l) => (
                 <button
                     key={l}
@@ -20,8 +20,8 @@ export default function LanguageSwitcher() {
                     aria-label={t(l)}
                     onClick={() => router.replace(pathname, { locale: l })}
                     aria-pressed={l === locale}
-                    className={`rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wide transition ${l === locale
-                            ? "border-brand bg-brand text-brand-fg"
+                    className={`rounded-full border px-2.5 py-1 text-xs font-semibold uppercase tracking-wide transition ${l === locale
+                            ? "border-transparent bg-brand-grad text-brand-fg"
                             : "border-muted/60 text-fg hover:border-accent"
                         }`}
                 >
