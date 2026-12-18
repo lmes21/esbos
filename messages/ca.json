@@ -438,6 +438,14 @@
         "profileOwnText": "Puja el teu primer projecte i comença a omplir les pàgines.",
         "profileOwnCta": "Pujar el meu primer projecte",
         "profileOtherTitle": "Llibre en blanc",
-        "profileOtherText": "Aquest llibre encara no té cap projecte."
+        "profileOtherText": "Aquest llibre encara no té cap projecte.",
+        "feedFilteredTitle": "Cap resultat",
+        "feedFilteredText": "Prova amb altres filtres o treu-ne algun.",
+        "feedClear": "Treure els filtres",
+        "feedEmptyTitle": "Encara no hi ha projectes",
+        "feedEmptyText": "Sigues la primera persona a pujar-ne un.",
+        "feedEmptyCta": "Pujar projecte",
+        "inboxReceivedTitle": "Res per aquí",
+        "inboxSentTitle": "Encara no has proposat res"
     }
 }

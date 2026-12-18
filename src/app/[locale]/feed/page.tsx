@@ -5,6 +5,8 @@ import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { buildFeedQuery, feedFiltersSchema } from "@/lib/validation/feed";
 import ScriptTitle from "@/components/ScriptTitle";
+import EmptyState from "@/components/EmptyState";
+import { pillGhost, pillPrimary } from "@/components/ui";
 
 const PAGE_SIZE = 12;
 
@@ -21,6 +23,7 @@ export default async function FeedPage({
     const { locale } = await params;
     setRequestLocale(locale);
     const t = await getTranslations("Feed");
+    const tStates = await getTranslations("States");
     const sp = await searchParams;
 
     const filters = feedFiltersSchema.parse({
@@ -55,48 +58,83 @@ export default async function FeedPage({
     const hasFilters = Boolean(filters.discipline || filters.status || filters.tag || filters.collab);
 
     return (
-        <main className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-8">
-            <h1 className="font-display text-5xl uppercase tracking-tight sm:text-6xl">
-                <ScriptTitle text={t("title")} />
-            </h1>
+      <main className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-8">
+        <h1 className="font-display text-5xl uppercase tracking-tight sm:text-6xl">
+          <ScriptTitle text={t("title")} />
+        </h1>
 
-            <FeedFilters filters={filters} />
+        <FeedFilters filters={filters} />
 
-            <p className="text-sm text-muted" aria-live="polite">
-                {t("results", { count: total })}
-            </p>
+        <p className="text-sm text-muted" aria-live="polite">
+          {t("results", { count: total })}
+        </p>
 
-            {projects.length > 0 ? (
-                <div className="grid items-start gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:[&>*:nth-child(4n+2)]:mt-10 lg:[&>*:nth-child(4n+4)]:mt-20">
-                    {projects.map((p, i) => (
-                        <ProjectCard key={p.id} project={p} priority={i < 4} />
-                    ))}
-                </div>
+        {projects.length > 0 ? (
+          <div className="grid items-start gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:[&>*:nth-child(4n+2)]:mt-10 lg:[&>*:nth-child(4n+4)]:mt-20">
+            {projects.map((p, i) => (
+              <ProjectCard key={p.id} project={p} priority={i < 4} />
+            ))}
+          </div>
+        ) : hasFilters ? (
+          <EmptyState
+            variant="search"
+            title={tStates("feedFilteredTitle")}
+            text={tStates("feedFilteredText")}
+            action={
+              <Link href="/feed" className={pillGhost}>
+                {tStates("feedClear")}
+              </Link>
+            }
+          />
+        ) : (
+          <EmptyState
+            variant="easel"
+            title={tStates("feedEmptyTitle")}
+            text={tStates("feedEmptyText")}
+            action={
+              <Link href="/projects/new" className={pillPrimary}>
+                {tStates("feedEmptyCta")}
+              </Link>
+            }
+          />
+        )}
+
+        {totalPages > 1 && (
+          <nav
+            className="flex items-center justify-between text-sm"
+            aria-label={t("pagination")}
+          >
+            {filters.page > 1 ? (
+              <Link
+                href={{
+                  pathname: "/feed",
+                  query: buildFeedQuery(filters, filters.page - 1),
+                }}
+                className="font-medium text-accent underline"
+              >
+                {t("prev")}
+              </Link>
             ) : (
-                <p className="py-10 text-center text-muted">
-                    {hasFilters ? t("empty") : t("emptyAll")}
-                </p>
+              <span />
             )}
-
-            {totalPages > 1 && (
-                <nav className="flex items-center justify-between text-sm" aria-label={t("pagination")}>
-                    {filters.page > 1 ? (
-                        <Link href={{ pathname: "/feed", query: buildFeedQuery(filters, filters.page - 1) }} className="font-medium text-accent underline">
-                            {t("prev")}
-                        </Link>
-                    ) : (
-                        <span />
-                    )}
-                    <span className="text-muted">{t("page", { page: filters.page, total: totalPages })}</span>
-                    {filters.page < totalPages ? (
-                        <Link href={{ pathname: "/feed", query: buildFeedQuery(filters, filters.page + 1) }} className="font-medium text-accent underline">
-                            {t("next")}
-                        </Link>
-                    ) : (
-                        <span />
-                    )}
-                </nav>
+            <span className="text-muted">
+              {t("page", { page: filters.page, total: totalPages })}
+            </span>
+            {filters.page < totalPages ? (
+              <Link
+                href={{
+                  pathname: "/feed",
+                  query: buildFeedQuery(filters, filters.page + 1),
+                }}
+                className="font-medium text-accent underline"
+              >
+                {t("next")}
+              </Link>
+            ) : (
+              <span />
             )}
-        </main>
+          </nav>
+        )}
+      </main>
     );
 }

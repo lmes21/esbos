@@ -438,6 +438,14 @@
         "profileOwnText": "Sube tu primer proyecto y empieza a llenar las páginas.",
         "profileOwnCta": "Subir mi primer proyecto",
         "profileOtherTitle": "Libro en blanco",
-        "profileOtherText": "Este libro todavía no tiene ningún proyecto."
+        "profileOtherText": "Este libro todavía no tiene ningún proyecto.",
+        "feedFilteredTitle": "Sin resultados",
+        "feedFilteredText": "Prueba con otros filtros o quita alguno.",
+        "feedClear": "Quitar filtros",
+        "feedEmptyTitle": "Aún no hay proyectos",
+        "feedEmptyText": "Sé la primera persona en subir uno.",
+        "feedEmptyCta": "Subir proyecto",
+        "inboxReceivedTitle": "Nada por aquí",
+        "inboxSentTitle": "Aún no has propuesto nada"
     }
 }

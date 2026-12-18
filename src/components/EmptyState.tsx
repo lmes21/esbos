@@ -1,9 +1,15 @@
 import type { ReactNode } from "react";
 import ScriptTitle from "@/components/ScriptTitle";
 
-type Variant = "easel" | "bookmark" | "letter";
+type Variant = "easel" | "bookmark" | "letter" | "search";
 
-function Illustration({ variant }: { variant: Variant }) {
+function Illustration({
+  variant,
+  compact,
+}: {
+  variant: Variant;
+  compact: boolean;
+}) {
   const common = {
     width: 160,
     height: 120,
@@ -14,7 +20,7 @@ function Illustration({ variant }: { variant: Variant }) {
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
     "aria-hidden": true,
-    className: "text-accent",
+    className: `h-auto text-accent ${compact ? "w-24" : "w-40"}`,
   };
 
   if (variant === "bookmark") {
@@ -55,6 +61,17 @@ function Illustration({ variant }: { variant: Variant }) {
     );
   }
 
+  if (variant === "search") {
+    return (
+      <svg {...common}>
+        <circle cx="70" cy="52" r="30" className="fill-tag" />
+        <path d="M92 74l30 30" strokeWidth={6} />
+        <path d="M54 52q8-10 16 0t16 0" />
+        <path d="M130 20l6 6M26 92l6-4M132 60h8" />
+      </svg>
+    );
+  }
+
   return (
     <svg {...common}>
       <rect x="30" y="12" width="100" height="78" rx="8" />
@@ -80,18 +97,27 @@ export default function EmptyState({
   title,
   text,
   action,
+  compact = false,
 }: {
   variant: Variant;
   title: string;
   text: string;
   action?: ReactNode;
+  compact?: boolean;
 }) {
+  const Heading = compact ? "h3" : "h2";
   return (
-    <div className="mx-auto flex max-w-md flex-col items-center gap-4 py-14 text-center">
-      <Illustration variant={variant} />
-      <h2 className="font-display text-3xl uppercase tracking-tight">
+    <div
+      className={`mx-auto flex max-w-md flex-col items-center text-center ${
+        compact ? "gap-3 py-8" : "gap-4 py-14"
+      }`}
+    >
+      <Illustration variant={variant} compact={compact} />
+      <Heading
+        className={`font-display uppercase tracking-tight ${compact ? "text-2xl" : "text-3xl"}`}
+      >
         <ScriptTitle text={title} />
-      </h2>
+      </Heading>
       <p className="text-muted">{text}</p>
       {action}
     </div>
