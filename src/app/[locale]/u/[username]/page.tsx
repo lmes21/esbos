@@ -4,11 +4,12 @@ import Avatar from "@/components/Avatar";
 import BookViewer, { type BookProject } from "@/components/BookViewer";
 import ProfileStats from "@/components/ProfileStats";
 import ProjectCard, { type ProjectCardData } from "@/components/ProjectCard";
-import { pillGhost } from "@/components/ui";
+import { pillGhost, pillPrimary } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { avatarUrl } from "@/lib/avatar";
 import { projectImageUrl } from "@/lib/projects";
 import { createClient } from "@/lib/supabase/server";
+import EmptyState from "@/components/EmptyState";
 
 type ProfileProject = ProjectCardData & {
   description: string;
@@ -25,6 +26,7 @@ export default async function PublicProfilePage({
   const t = await getTranslations("Profile");
   const tDisc = await getTranslations("Disciplines");
   const tProj = await getTranslations("Projects");
+  const tStates = await getTranslations("States");
 
   const supabase = await createClient();
   const { data: profile } = await supabase
@@ -166,7 +168,22 @@ export default async function PublicProfilePage({
             }
           />
         ) : (
-          <p className="text-muted">{tProj("noProjects")}</p>
+          <EmptyState
+            variant="easel"
+            title={
+              isOwn ? tStates("profileOwnTitle") : tStates("profileOtherTitle")
+            }
+            text={
+              isOwn ? tStates("profileOwnText") : tStates("profileOtherText")
+            }
+            action={
+              isOwn ? (
+                <Link href="/projects/new" className={pillPrimary}>
+                  {tStates("profileOwnCta")}
+                </Link>
+              ) : undefined
+            }
+          />
         )}
       </section>
     </main>

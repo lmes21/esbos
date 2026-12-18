@@ -430,6 +430,14 @@
         "errorTitle": "Alguna cosa ha anat malament",
         "errorText": "No hem pogut carregar aquesta pàgina. Torna-ho a provar d'aquí a uns segons.",
         "retry": "Torna-ho a provar",
-        "home": "Anar a l'inici"
+        "home": "Anar a l'inici",
+        "savedTitle": "Encara no has desat res",
+        "savedText": "Prem el marcador en un projecte que t'agradi i el tindràs aquí.",
+        "savedCta": "Explorar projectes",
+        "profileOwnTitle": "El teu llibre està en blanc",
+        "profileOwnText": "Puja el teu primer projecte i comença a omplir les pàgines.",
+        "profileOwnCta": "Pujar el meu primer projecte",
+        "profileOtherTitle": "Llibre en blanc",
+        "profileOtherText": "Aquest llibre encara no té cap projecte."
     }
 }

@@ -430,6 +430,14 @@
         "errorTitle": "Algo ha salido mal",
         "errorText": "No hemos podido cargar esta página. Prueba de nuevo en unos segundos.",
         "retry": "Reintentar",
-        "home": "Ir al inicio"
+        "home": "Ir al inicio",
+        "savedTitle": "Nada guardado todavía",
+        "savedText": "Pulsa el marcador en un proyecto que te guste y lo tendrás aquí.",
+        "savedCta": "Explorar proyectos",
+        "profileOwnTitle": "Tu libro está en blanco",
+        "profileOwnText": "Sube tu primer proyecto y empieza a llenar las páginas.",
+        "profileOwnCta": "Subir mi primer proyecto",
+        "profileOtherTitle": "Libro en blanco",
+        "profileOtherText": "Este libro todavía no tiene ningún proyecto."
     }
 }
