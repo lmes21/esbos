@@ -426,6 +426,10 @@
     },
 
     "States": {
-        "loading": "Carregant…"
+        "loading": "Carregant…",
+        "errorTitle": "Alguna cosa ha anat malament",
+        "errorText": "No hem pogut carregar aquesta pàgina. Torna-ho a provar d'aquí a uns segons.",
+        "retry": "Torna-ho a provar",
+        "home": "Anar a l'inici"
     }
 }

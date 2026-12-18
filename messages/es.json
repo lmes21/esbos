@@ -426,6 +426,10 @@
     },
 
     "States": {
-        "loading": "Cargando…"
+        "loading": "Cargando…",
+        "errorTitle": "Algo ha salido mal",
+        "errorText": "No hemos podido cargar esta página. Prueba de nuevo en unos segundos.",
+        "retry": "Reintentar",
+        "home": "Ir al inicio"
     }
 }
