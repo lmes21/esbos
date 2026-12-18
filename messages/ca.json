@@ -420,7 +420,12 @@
         "title": "Desats",
         "empty": "Encara no has desat cap projecte."
     },
+    
     "Gallery": {
         "view": "Veure la imatge {n} de {total}"
+    },
+
+    "States": {
+        "loading": "Carregant…"
     }
 }

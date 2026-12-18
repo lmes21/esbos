@@ -420,7 +420,12 @@
         "title": "Guardados",
         "empty": "Todavía no has guardado ningún proyecto."
     },
+    
     "Gallery": {
         "view": "Ver imagen {n} de {total}"
+    },
+
+    "States": {
+        "loading": "Cargando…"
     }
 }
