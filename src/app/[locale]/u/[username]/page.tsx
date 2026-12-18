@@ -4,158 +4,171 @@ import Avatar from "@/components/Avatar";
 import BookViewer, { type BookProject } from "@/components/BookViewer";
 import ProfileStats from "@/components/ProfileStats";
 import ProjectCard, { type ProjectCardData } from "@/components/ProjectCard";
-import { pillGhost, pillPrimary } from "@/components/ui";
+import { pillGhost } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { avatarUrl } from "@/lib/avatar";
 import { projectImageUrl } from "@/lib/projects";
 import { createClient } from "@/lib/supabase/server";
 
-type ProfileProject = ProjectCardData & { description: string; created_at: string };
+type ProfileProject = ProjectCardData & {
+  description: string;
+  created_at: string;
+};
 
 export default async function PublicProfilePage({
-    params,
+  params,
 }: {
-    params: Promise<{ locale: string; username: string }>;
+  params: Promise<{ locale: string; username: string }>;
 }) {
-    const { locale, username } = await params;
-    setRequestLocale(locale);
-    const t = await getTranslations("Profile");
-    const tDisc = await getTranslations("Disciplines");
-    const tProj = await getTranslations("Projects");
-    const tCollab = await getTranslations("Collab");
-    const tSaves = await getTranslations("Saves");
+  const { locale, username } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("Profile");
+  const tDisc = await getTranslations("Disciplines");
+  const tProj = await getTranslations("Projects");
 
-    const supabase = await createClient();
-    const { data: profile } = await supabase
-        .from("profiles")
-        .select("id, username, display_name, bio, discipline, avatar_path")
-        .eq("username", username.toLowerCase())
-        .maybeSingle();
-    if (!profile) notFound();
+  const supabase = await createClient();
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("id, username, display_name, bio, discipline, avatar_path")
+    .eq("username", username.toLowerCase())
+    .maybeSingle();
+  if (!profile) notFound();
 
-    const {
-        data: { user },
-    } = await supabase.auth.getUser();
-    const isOwn = user?.id === profile.id;
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  const isOwn = user?.id === profile.id;
 
-    const [{ data }, followersRes, followingRes] = await Promise.all([
-        supabase
-            .from("projects")
-            .select(
-                "id, title, description, status, discipline, tags, seeking_collaborators, created_at, project_images(path, position, alt_text), likes(count)",
-            )
-            .eq("author_id", profile.id)
-            .order("created_at", { ascending: false }),
-        supabase.from("follows").select("*", { count: "exact", head: true }).eq("following_id", profile.id),
-        supabase.from("follows").select("*", { count: "exact", head: true }).eq("follower_id", profile.id),
-    ]);
-    const projects = (data ?? []) as unknown as ProfileProject[];
-    const totalLikes = projects.reduce((sum, p) => sum + (p.likes?.[0]?.count ?? 0), 0);
-    const seeksCollab = projects.some((p) => p.seeking_collaborators);
+  const [{ data }, followersRes, followingRes] = await Promise.all([
+    supabase
+      .from("projects")
+      .select(
+        "id, title, description, status, discipline, tags, seeking_collaborators, created_at, project_images(path, position, alt_text), likes(count)",
+      )
+      .eq("author_id", profile.id)
+      .order("created_at", { ascending: false }),
+    supabase
+      .from("follows")
+      .select("*", { count: "exact", head: true })
+      .eq("following_id", profile.id),
+    supabase
+      .from("follows")
+      .select("*", { count: "exact", head: true })
+      .eq("follower_id", profile.id),
+  ]);
+  const projects = (data ?? []) as unknown as ProfileProject[];
+  const totalLikes = projects.reduce(
+    (sum, p) => sum + (p.likes?.[0]?.count ?? 0),
+    0,
+  );
+  const seeksCollab = projects.some((p) => p.seeking_collaborators);
 
-    const isFollowing =
-        user && !isOwn
-            ? !!(
-                await supabase
-                    .from("follows")
-                    .select("follower_id")
-                    .eq("follower_id", user.id)
-                    .eq("following_id", profile.id)
-                    .maybeSingle()
-            ).data
-            : false;
+  const isFollowing =
+    user && !isOwn
+      ? !!(
+          await supabase
+            .from("follows")
+            .select("follower_id")
+            .eq("follower_id", user.id)
+            .eq("following_id", profile.id)
+            .maybeSingle()
+        ).data
+      : false;
 
-    const bookProjects: BookProject[] = projects.map((p) => ({
-        id: p.id,
-        title: p.title,
-        description: p.description,
-        discipline: tDisc(p.discipline),
-        status: p.status === "finished" ? tProj("statusFinished") : tProj("statusInProgress"),
-        collab: p.seeking_collaborators,
-        year: new Date(p.created_at).getFullYear(),
-        likes: p.likes?.[0]?.count ?? 0,
-        tags: p.tags ?? [],
-        images: [...p.project_images]
-            .sort((a, b) => a.position - b.position)
-            .map((i) => ({ url: projectImageUrl(i.path), alt: i.alt_text || p.title })),
-    }));
+  const bookProjects: BookProject[] = projects.map((p) => ({
+    id: p.id,
+    title: p.title,
+    description: p.description,
+    discipline: tDisc(p.discipline),
+    status:
+      p.status === "finished"
+        ? tProj("statusFinished")
+        : tProj("statusInProgress"),
+    collab: p.seeking_collaborators,
+    year: new Date(p.created_at).getFullYear(),
+    likes: p.likes?.[0]?.count ?? 0,
+    tags: p.tags ?? [],
+    images: [...p.project_images]
+      .sort((a, b) => a.position - b.position)
+      .map((i) => ({
+        url: projectImageUrl(i.path),
+        alt: i.alt_text || p.title,
+      })),
+  }));
 
-    return (
-        <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
-            <section className="flex flex-wrap items-center gap-x-8 gap-y-6">
-                <Avatar url={avatarUrl(profile.avatar_path)} name={profile.display_name} size={112} />
+  return (
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
+      <section className="flex flex-wrap items-center gap-x-8 gap-y-6">
+        <Avatar
+          url={avatarUrl(profile.avatar_path)}
+          name={profile.display_name}
+          size={112}
+        />
 
-                <div className="min-w-0 flex-1 space-y-2">
-                    <p className="text-sm font-medium text-muted">
-                        @{profile.username}
-                        {profile.discipline && ` · ${tDisc(profile.discipline)}`}
-                    </p>
-                    <h1 className="font-script text-6xl leading-none text-accent sm:text-7xl">
-                        {profile.display_name}
-                    </h1>
-                    <div className="flex flex-wrap gap-2 pt-1 text-xs font-medium">
-                        {profile.discipline && (
-                            <span className="rounded-full bg-tag px-3 py-1.5 text-tag-fg">
-                                {tDisc(profile.discipline)}
-                            </span>
-                        )}
-                        {seeksCollab && (
-                            <span className="rounded-full bg-tag px-3 py-1.5 text-tag-fg">{tProj("collab")}</span>
-                        )}
-                    </div>
-                    {profile.bio && (
-                        <p className="max-w-xl whitespace-pre-line pt-1 text-sm leading-relaxed text-muted">
-                            {profile.bio}
-                        </p>
-                    )}
-                </div>
-
-                <ProfileStats
-                    profileId={profile.id}
-                    projects={projects.length}
-                    followers={followersRes.count ?? 0}
-                    following={followingRes.count ?? 0}
-                    likes={totalLikes}
-                    isOwn={isOwn}
-                    loggedIn={!!user}
-                    initiallyFollowing={isFollowing}
-                />
-            </section>
-
-            {isOwn && (
-                <div className="mt-6 flex flex-wrap gap-3">
-                    <Link href="/profile/edit" className={pillGhost}>
-                        {t("edit")}
-                    </Link>
-                    <Link href="/inbox" className={pillGhost}>
-                        {tCollab("inboxLink")}
-                    </Link>
-                    <Link href="/projects/new" className={pillPrimary}>
-                        {tProj("newButton")}
-                    </Link>
-                    <Link href="/saved" className={pillGhost}>
-                        {tSaves("title")}
-                    </Link>
-                </div>
+        <div className="min-w-0 flex-1 space-y-2">
+          <p className="text-sm font-medium text-muted">
+            @{profile.username}
+            {profile.discipline && ` · ${tDisc(profile.discipline)}`}
+          </p>
+          <h1 className="font-script text-6xl leading-none text-accent sm:text-7xl">
+            {profile.display_name}
+          </h1>
+          <div className="flex flex-wrap gap-2 pt-1 text-xs font-medium">
+            {profile.discipline && (
+              <span className="rounded-full bg-tag px-3 py-1.5 text-tag-fg">
+                {tDisc(profile.discipline)}
+              </span>
             )}
+            {seeksCollab && (
+              <span className="rounded-full bg-tag px-3 py-1.5 text-tag-fg">
+                {tProj("collab")}
+              </span>
+            )}
+          </div>
+          {profile.bio && (
+            <p className="max-w-xl whitespace-pre-line pt-1 text-sm leading-relaxed text-muted">
+              {profile.bio}
+            </p>
+          )}
+        </div>
 
-            <section className="mt-10">
-                {projects.length > 0 ? (
-                    <BookViewer
-                        projects={bookProjects}
-                        ownerName={profile.display_name}
-                        grid={
-                            <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-                                {projects.map((p) => (
-                                    <ProjectCard key={p.id} project={p} />
-                                ))}
-                            </div>
-                        }
-                    />
-                ) : (
-                    <p className="text-muted">{tProj("noProjects")}</p>
-                )}
-            </section>
-        </main>
-    );
+        <ProfileStats
+          profileId={profile.id}
+          projects={projects.length}
+          followers={followersRes.count ?? 0}
+          following={followingRes.count ?? 0}
+          likes={totalLikes}
+          isOwn={isOwn}
+          loggedIn={!!user}
+          initiallyFollowing={isFollowing}
+        />
+      </section>
+
+      {isOwn && (
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link href="/profile/edit" className={pillGhost}>
+            {t("edit")}
+          </Link>
+        </div>
+      )}
+
+      <section className="mt-10">
+        {projects.length > 0 ? (
+          <BookViewer
+            projects={bookProjects}
+            ownerName={profile.display_name}
+            grid={
+              <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+                {projects.map((p) => (
+                  <ProjectCard key={p.id} project={p} />
+                ))}
+              </div>
+            }
+          />
+        ) : (
+          <p className="text-muted">{tProj("noProjects")}</p>
+        )}
+      </section>
+    </main>
+  );
 }

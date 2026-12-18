@@ -13,6 +13,7 @@ const cta =
 export default async function SiteHeader() {
     const t = await getTranslations("Header");
     const tAuth = await getTranslations("Auth");
+    const tSaves = await getTranslations("Saves");
 
     const supabase = await createClient();
     const {
@@ -44,6 +45,7 @@ export default async function SiteHeader() {
                     {user ? (
                         <>
                             {username && <NavLink href={`/u/${username}`}>{t("myBook")}</NavLink>}
+                            <NavLink href="/saved">{tSaves("title")}</NavLink>
                             <InboxLink userId={user.id} className="hover:text-accent" />
                             <form action={logout}>
                                 <button type="submit" className="hover:text-accent">
