@@ -411,5 +411,16 @@
         "toProject": "Para el proyecto",
         "contact": "Contacto",
         "inboxPending": "Propuestas, {count} pendientes"
+    },
+
+    "Saves": {
+        "save": "Guardar proyecto",
+        "unsave": "Quitar de guardados",
+        "loginToSave": "Inicia sesión para guardar",
+        "title": "Guardados",
+        "empty": "Todavía no has guardado ningún proyecto."
+    },
+    "Gallery": {
+        "view": "Ver imagen {n} de {total}"
     }
 }

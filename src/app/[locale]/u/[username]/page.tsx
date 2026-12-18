@@ -23,6 +23,7 @@ export default async function PublicProfilePage({
     const tDisc = await getTranslations("Disciplines");
     const tProj = await getTranslations("Projects");
     const tCollab = await getTranslations("Collab");
+    const tSaves = await getTranslations("Saves");
 
     const supabase = await createClient();
     const { data: profile } = await supabase
@@ -131,6 +132,9 @@ export default async function PublicProfilePage({
                     </Link>
                     <Link href="/projects/new" className={pillPrimary}>
                         {tProj("newButton")}
+                    </Link>
+                    <Link href="/saved" className={pillGhost}>
+                        {tSaves("title")}
                     </Link>
                 </div>
             )}

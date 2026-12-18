@@ -411,5 +411,16 @@
         "toProject": "Per al projecte",
         "contact": "Contacte",
         "inboxPending": "Propostes, {count} pendents"
+    },
+
+    "Saves": {
+        "save": "Desa el projecte",
+        "unsave": "Treure dels desats",
+        "loginToSave": "Inicia sessió per desar",
+        "title": "Desats",
+        "empty": "Encara no has desat cap projecte."
+    },
+    "Gallery": {
+        "view": "Veure la imatge {n} de {total}"
     }
 }

@@ -8,7 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { sendCollabRequest } from "@/lib/collab/actions";
 
 const btn =
-    "inline-flex min-h-11 items-center justify-center rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-brand-fg transition hover:opacity-90 disabled:opacity-60";
+    "inline-flex min-h-11 w-full items-center justify-center rounded-full bg-brand-grad px-5 py-2.5 text-sm font-semibold text-brand-fg transition hover:opacity-90 disabled:opacity-60";
 
 export default function CollabRequestForm({
     projectId,
@@ -30,7 +30,7 @@ export default function CollabRequestForm({
 
     if (!loggedIn) {
         return (
-            <Link href="/login" className={btn}>
+            <Link href="/login" className={`${btn} min-w-0 flex-1`}>
                 {t("loginToPropose")}
             </Link>
         );
@@ -38,7 +38,7 @@ export default function CollabRequestForm({
 
     if (status) {
         return (
-            <p className="flex flex-wrap items-center gap-2 text-sm">
+            <p className="flex min-w-0 flex-1 flex-wrap items-center gap-2 text-sm">
                 <span className="font-semibold">{t("yourRequest")}</span>
                 <CollabStatusBadge status={status} />
             </p>
@@ -47,7 +47,7 @@ export default function CollabRequestForm({
 
     if (!open) {
         return (
-            <button type="button" onClick={() => setOpen(true)} className={btn}>
+            <button type="button" onClick={() => setOpen(true)} className={`${btn} min-w-0 flex-1`}>
                 {t("propose")}
             </button>
         );
@@ -73,7 +73,10 @@ export default function CollabRequestForm({
     }
 
     return (
-        <form onSubmit={onSubmit} className="space-y-3">
+        <form
+            onSubmit={onSubmit}
+            className="order-last w-full basis-full space-y-3 rounded-2xl border border-line bg-surface p-4"
+        >
             <div className="space-y-1">
                 <label htmlFor={`${id}-msg`} className="text-sm font-medium">
                     {t("messageLabel")}
@@ -87,7 +90,7 @@ export default function CollabRequestForm({
                     maxLength={1000}
                     rows={4}
                     placeholder={t("messagePlaceholder")}
-                    className={`${inputClass} text-fg`}
+                    className={inputClass}
                 />
             </div>
             <div className="space-y-1">
@@ -102,19 +105,19 @@ export default function CollabRequestForm({
                     maxLength={200}
                     placeholder={t("contactPlaceholder")}
                     aria-describedby={`${id}-hint`}
-                    className={`${inputClass} text-fg`}
+                    className={inputClass}
                 />
-                <p id={`${id}-hint`} className="text-xs">
+                <p id={`${id}-hint`} className="text-xs text-muted">
                     {t("contactHint")}
                 </p>
             </div>
             {error && (
-                <p role="alert" className="text-sm font-medium">
+                <p role="alert" className="text-sm font-medium text-accent">
                     {error}
                 </p>
             )}
-            <div className="flex flex-wrap gap-3">
-                <button type="submit" disabled={pending} className={btn}>
+            <div className="flex flex-wrap items-center gap-3">
+                <button type="submit" disabled={pending} className={`${btn} w-auto`}>
                     {t("send")}
                 </button>
                 <button
