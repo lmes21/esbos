@@ -8,6 +8,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { Anton, Inter, Yellowtail } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import ThemeSync from "@/components/ThemeSync";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
@@ -23,11 +24,24 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({
-    params,
+  params,
 }: Omit<Props, "children">): Promise<Metadata> {
-    const { locale } = await params;
-    const t = await getTranslations({ locale, namespace: "Metadata" });
-    return { title: t("title"), description: t("description") };
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: t("title"),
+    description: t("description"),
+    applicationName: SITE_NAME,
+    openGraph: {
+      siteName: SITE_NAME,
+      type: "website",
+      locale: locale === "ca" ? "ca_ES" : "es_ES",
+      title: t("title"),
+      description: t("description"),
+    },
+    twitter: { card: "summary_large_image" },
+  };
 }
 
 export default async function LocaleLayout({ children, params }: Props) {

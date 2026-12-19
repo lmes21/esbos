@@ -10,11 +10,66 @@ import { avatarUrl } from "@/lib/avatar";
 import { projectImageUrl } from "@/lib/projects";
 import { createClient } from "@/lib/supabase/server";
 import EmptyState from "@/components/EmptyState";
+import type { Metadata } from "next";
+import { SITE_NAME } from "@/lib/site";
 
 type ProfileProject = ProjectCardData & {
   description: string;
   created_at: string;
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; username: string }>;
+}): Promise<Metadata> {
+  const { locale, username } = await params;
+  const supabase = await createClient();
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("id, display_name, bio, avatar_path")
+    .eq("username", username.toLowerCase())
+    .maybeSingle();
+  if (!profile) return {};
+
+  const { data: last } = await supabase
+    .from("projects")
+    .select("project_images(path, position)")
+    .eq("author_id", profile.id)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  const images = ((
+    last as unknown as {
+      project_images: { path: string; position: number }[];
+    } | null
+  )?.project_images ?? []) as { path: string; position: number }[];
+  const firstImage = [...images].sort((a, b) => a.position - b.position)[0];
+
+  const tMeta = await getTranslations({ locale, namespace: "Metadata" });
+  const bio = profile.bio?.replace(/\s+/g, " ").trim();
+  const description = bio
+    ? bio.length > 160
+      ? `${bio.slice(0, 157)}…`
+      : bio
+    : tMeta("description");
+  const title = `${profile.display_name} (@${username.toLowerCase()}) · ${SITE_NAME}`;
+  const image = firstImage
+    ? projectImageUrl(firstImage.path)
+    : avatarUrl(profile.avatar_path);
+
+  return {
+    title,
+    description,
+    openGraph: {
+      siteName: SITE_NAME,
+      type: "profile",
+      title,
+      description,
+      images: image ? [image] : undefined,
+    },
+  };
+}
 
 export default async function PublicProfilePage({
   params,

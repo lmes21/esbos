@@ -15,6 +15,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { Metadata } from "next";
 import Comments from "./Comments";
 import DeleteProjectButton from "./DeleteProjectButton";
+import { SITE_NAME } from "@/lib/site";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -58,14 +59,15 @@ export async function generateMetadata({
     const description = flat.length > 160 ? `${flat.slice(0, 157)}…` : flat;
 
     return {
-        title: `${project.title} · Esbós`,
+      title: `${project.title} · Esbós`,
+      description,
+      openGraph: {
+        siteName: SITE_NAME,
+        title: project.title,
         description,
-        openGraph: {
-            title: project.title,
-            description,
-            type: "article",
-            images: first ? [projectImageUrl(first.path)] : undefined,
-        },
+        type: "article",
+        images: first ? [projectImageUrl(first.path)] : undefined,
+      },
     };
 }
 
