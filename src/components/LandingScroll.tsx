@@ -203,28 +203,33 @@ export default function LandingScroll({
                             {Array.from({ length: N }, (_, i) => {
                                 const p = projects[i % projects.length];
                                 return (
-                                    <div
-                                        key={i}
-                                        ref={(el) => {
-                                            cardRefs.current[i] = el;
-                                        }}
-                                        className="absolute left-1/2 top-1/2 -ml-[75px] -mt-[98px] w-[150px] opacity-0 md:-ml-[115px] md:-mt-[150px] md:w-[230px]"
+                                  <div
+                                    key={i}
+                                    ref={(el) => {
+                                      cardRefs.current[i] = el;
+                                    }}
+                                    className="absolute left-1/2 top-1/2 -ml-[75px] -mt-[98px] w-[150px] opacity-0 md:-ml-[115px] md:-mt-[150px] md:w-[230px]"
+                                  >
+                                    <Link
+                                      href={`/p/${p.id}`}
+                                      tabIndex={-1}
+                                      className="block"
                                     >
-                                        <Link href={`/p/${p.id}`} tabIndex={-1} className="block">
-                                            <Image
-                                                src={p.url}
-                                                alt=""
-                                                width={460}
-                                                height={600}
-                                                sizes="(min-width: 768px) 230px, 150px"
-                                                loading="lazy"
-                                                className="h-[195px] w-full rounded-2xl object-cover shadow-lg md:h-[300px]"
-                                            />
-                                            <p className="mt-2 truncate px-0.5 text-xs font-semibold text-fg md:text-sm">
-                                                {p.title}
-                                            </p>
-                                        </Link>
-                                    </div>
+                                      <Image
+                                        src={p.url}
+                                        alt=""
+                                        loading={i < 4 ? "eager" : "lazy"}
+                                        fetchPriority={i < 2 ? "high" : "auto"}
+                                        height={600}
+                                        sizes="(min-width: 768px) 230px, 150px"
+                                        loading="lazy"
+                                        className="h-[195px] w-full rounded-2xl object-cover shadow-lg md:h-[300px]"
+                                      />
+                                      <p className="mt-2 truncate px-0.5 text-xs font-semibold text-fg md:text-sm">
+                                        {p.title}
+                                      </p>
+                                    </Link>
+                                  </div>
                                 );
                             })}
                         </div>

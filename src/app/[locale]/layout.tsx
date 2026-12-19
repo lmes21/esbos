@@ -10,6 +10,7 @@ import SiteHeader from "@/components/SiteHeader";
 import ThemeSync from "@/components/ThemeSync";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { ViewTransition } from "react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
@@ -65,6 +66,7 @@ export default async function LocaleLayout({ children, params }: Props) {
             <ViewTransition>{children}</ViewTransition>
             <SiteFooter />
           </NextIntlClientProvider>
+          <SpeedInsights />
         </body>
       </html>
     );
