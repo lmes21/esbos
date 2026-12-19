@@ -12,6 +12,7 @@ import { createClient } from "@/lib/supabase/server";
 import EmptyState from "@/components/EmptyState";
 import type { Metadata } from "next";
 import { SITE_NAME } from "@/lib/site";
+import { getSavedIds } from "@/lib/saves/queries";
 
 type ProfileProject = ProjectCardData & {
   description: string;
@@ -119,6 +120,11 @@ export default async function PublicProfilePage({
     0,
   );
   const seeksCollab = projects.some((p) => p.seeking_collaborators);
+  const savedIds = await getSavedIds(
+    supabase,
+    user?.id,
+    projects.map((p) => p.id),
+  );
 
   const isFollowing =
     user && !isOwn
@@ -217,7 +223,12 @@ export default async function PublicProfilePage({
             grid={
               <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
                 {projects.map((p) => (
-                  <ProjectCard key={p.id} project={p} />
+                  <ProjectCard
+                    key={p.id}
+                    project={p}
+                    loggedIn={!!user}
+                    saved={savedIds.has(p.id)}
+                  />
                 ))}
               </div>
             }

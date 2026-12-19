@@ -7,6 +7,7 @@ import { buildFeedQuery, feedFiltersSchema } from "@/lib/validation/feed";
 import ScriptTitle from "@/components/ScriptTitle";
 import EmptyState from "@/components/EmptyState";
 import { pillGhost, pillPrimary } from "@/components/ui";
+import { getSavedIds } from "@/lib/saves/queries";
 
 const PAGE_SIZE = 12;
 
@@ -56,6 +57,14 @@ export default async function FeedPage({
     const total = error ? 0 : (count ?? 0);
     const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
     const hasFilters = Boolean(filters.discipline || filters.status || filters.tag || filters.collab);
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    const savedIds = await getSavedIds(
+      supabase,
+      user?.id,
+      projects.map((p) => p.id),
+    );
 
     return (
       <main className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-8">
@@ -72,7 +81,13 @@ export default async function FeedPage({
         {projects.length > 0 ? (
           <div className="grid items-start gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:[&>*:nth-child(4n+2)]:mt-10 lg:[&>*:nth-child(4n+4)]:mt-20">
             {projects.map((p, i) => (
-              <ProjectCard key={p.id} project={p} priority={i < 4} />
+              <ProjectCard
+                key={p.id}
+                project={p}
+                priority={i < 4}
+                loggedIn={!!user}
+                saved={savedIds.has(p.id)}
+              />
             ))}
           </div>
         ) : hasFilters ? (

@@ -148,7 +148,9 @@
         "saving": "Guardando…",
         "delete": "Eliminar proyecto",
         "confirmDelete": "¿Eliminar este proyecto y sus imágenes? No se puede deshacer.",
-        "backToBook": "Volver al libro de {name}"
+        "backToBook": "Volver al libro de {name}",
+        "open": "Ver proyecto",
+        "imageCount": "{count, plural, one {# imagen} other {# imágenes}}"
     },
 
     "Feed": {

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant can-hover (@media (hover: hover));
 
 :root {
   --bg: #faf6f1;

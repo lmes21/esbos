@@ -44,7 +44,13 @@ export default async function SavedPage({
       {projects.length > 0 ? (
         <div className="grid items-start gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {projects.map((p, i) => (
-            <ProjectCard key={p.id} project={p} priority={i < 4} />
+            <ProjectCard
+              key={p.id}
+              project={p}
+              priority={i < 4}
+              loggedIn
+              saved
+            />
           ))}
         </div>
       ) : (
