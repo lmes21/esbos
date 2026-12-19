@@ -14,6 +14,7 @@ import { getSavedIds } from "@/lib/saves/queries";
 import { SITE_NAME } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
 import { getUser } from "@/lib/supabase/user";
+import { getProfileByUsername } from "@/lib/cached-queries";
 
 type ProfileProject = ProjectCardData & {
   description: string;
@@ -27,12 +28,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, username } = await params;
   const supabase = await createClient();
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("id, display_name, bio, avatar_path")
-    .eq("username", username.toLowerCase())
-    .maybeSingle();
-  if (!profile) return {};
+  const profile = await getProfileByUsername(username);
+  if (!profile) notFound();
 
   const { data: last } = await supabase
     .from("projects")

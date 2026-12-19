@@ -18,59 +18,38 @@ import DeleteProjectButton from "./DeleteProjectButton";
 import { SITE_NAME } from "@/lib/site";
 import ShareButton from "@/components/ShareButton";
 import { getUser } from "@/lib/supabase/user";
+import { getProjectDetail } from "@/lib/cached-queries";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-type ProjectDetail = {
-    id: string;
-    author_id: string;
-    title: string;
-    description: string;
-    status: "in_progress" | "finished";
-    discipline: string;
-    tags: string[];
-    seeking_collaborators: boolean;
-    created_at: string;
-    author: { username: string; display_name: string; avatar_path: string | null };
-    project_images: { path: string; position: number; alt_text: string | null }[];
-};
-
 export async function generateMetadata({
-    params,
+  params,
 }: {
-    params: Promise<{ locale: string; id: string }>;
+  params: Promise<{ locale: string; id: string }>;
 }): Promise<Metadata> {
-    const { id } = await params;
-    if (!UUID_RE.test(id)) return {};
+  const { id } = await params;
+  if (!UUID_RE.test(id)) return {};
 
-    const supabase = await createClient();
-    const { data } = await supabase
-        .from("projects")
-        .select("title, description, project_images(path, position)")
-        .eq("id", id)
-        .maybeSingle();
-    if (!data) return {};
+  const project = await getProjectDetail(id);
+  if (!project) return {};
 
-    const project = data as unknown as {
-        title: string;
-        description: string;
-        project_images: { path: string; position: number }[];
-    };
-    const first = [...project.project_images].sort((a, b) => a.position - b.position)[0];
-    const flat = project.description.replace(/\s+/g, " ").trim();
-    const description = flat.length > 160 ? `${flat.slice(0, 157)}…` : flat;
+  const first = [...project.project_images].sort(
+    (a, b) => a.position - b.position,
+  )[0];
+  const flat = project.description.replace(/\s+/g, " ").trim();
+  const description = flat.length > 160 ? `${flat.slice(0, 157)}…` : flat;
 
-    return {
-      title: `${project.title} · Esbós`,
+  return {
+    title: `${project.title} · Esbós`,
+    description,
+    openGraph: {
+      siteName: SITE_NAME,
+      title: project.title,
       description,
-      openGraph: {
-        siteName: SITE_NAME,
-        title: project.title,
-        description,
-        type: "article",
-        images: first ? [projectImageUrl(first.path)] : undefined,
-      },
-    };
+      type: "article",
+      images: first ? [projectImageUrl(first.path)] : undefined,
+    },
+  };
 }
 
 export default async function ProjectPage({
@@ -87,17 +66,10 @@ export default async function ProjectPage({
     const format = await getFormatter();
 
         const supabase = await createClient();
-        const [{ data }, user] = await Promise.all([
-          supabase
-            .from("projects")
-            .select(
-              "id, author_id, title, description, status, discipline, tags, seeking_collaborators, created_at, author:profiles(username, display_name, avatar_path), project_images(path, position, alt_text)",
-            )
-            .eq("id", id)
-            .maybeSingle(),
+        const [project, user] = await Promise.all([
+          getProjectDetail(id),
           getUser(),
         ]);
-        const project = data as unknown as ProjectDetail | null;
         if (!project) notFound();
         const isOwner = user?.id === project.author_id;
 
