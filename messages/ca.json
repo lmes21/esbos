@@ -57,6 +57,15 @@
             "confirm": "Repeteix la contrasenya",
             "submit": "Guarda la contrasenya"
         },
+        "resend": {
+            "prompt": "No t'ha arribat el correu? Mira també a l'spam.",
+            "button": "Reenviar correu",
+            "wait": "Podràs reenviar-lo en {seconds} s",
+            "sent": "Correu reenviat. Revisa la safata.",
+            "rateLimit": "Has demanat massa correus. Torna-ho a provar més tard.",
+            "error": "No s'ha pogut enviar. Torna-ho a provar.",
+            "expiry": "L'enllaç caduca en 3 hores. Passat aquest temps el compte s'elimina i hauràs de registrar-te de nou."
+        },
         "errors": {
             "invalid": "Revisa les dades: hi ha camps incorrectes.",
             "usernameTaken": "Eixe nom d'usuari ja està en ús.",

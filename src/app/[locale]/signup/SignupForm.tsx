@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { buttonClass, inputClass } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { signup, type AuthState } from "@/lib/auth/actions";
+import { ResendConfirmation } from "@/components/auth/ResendConfirmation";
 
 const initial: AuthState = { status: "idle" };
 
@@ -15,6 +16,7 @@ export default function SignupForm() {
   const emailRef = useRef<HTMLInputElement>(null);
   const confirmRef = useRef<HTMLInputElement>(null);
   const [mismatch, setMismatch] = useState(false);
+  const [sentEmail, setSentEmail] = useState("");
 
   function checkEmails() {
     const a = emailRef.current;
@@ -34,12 +36,17 @@ export default function SignupForm() {
           {t("signup.successTitle")}
         </h1>
         <p className="text-muted">{t("signup.successText")}</p>
+        {sentEmail && <ResendConfirmation email={sentEmail} />}
       </div>
     );
   }
 
   return (
-    <form action={formAction} className="space-y-4">
+    <form
+      action={formAction}
+      onSubmit={() => setSentEmail(emailRef.current?.value.trim() ?? "")}
+      className="space-y-4"
+    >
       <h1 className="font-display text-4xl uppercase tracking-tight">
         {t("signup.title")}
       </h1>

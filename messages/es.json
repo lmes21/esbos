@@ -57,6 +57,15 @@
             "confirm": "Repite la contraseña",
             "submit": "Guardar contraseña"
         },
+        "resend": {
+            "prompt": "¿No te ha llegado el correo? Mira también en spam.",
+            "button": "Reenviar correo",
+            "wait": "Podrás reenviarlo en {seconds} s",
+            "sent": "Correo reenviado. Revisa tu bandeja.",
+            "rateLimit": "Has pedido demasiados correos. Inténtalo más tarde.",
+            "error": "No se ha podido enviar. Inténtalo de nuevo.",
+            "expiry": "El enlace caduca en 3 horas. Pasado ese tiempo la cuenta se elimina y tendrás que registrarte de nuevo."
+        },
         "errors": {
             "invalid": "Revisa los datos: hay campos incorrectos.",
             "usernameTaken": "Ese nombre de usuario ya está en uso.",
