@@ -41,6 +41,7 @@ export async function generateMetadata({
       description: t("description"),
     },
     twitter: { card: "summary_large_image" },
+    verification: { google: "5LRwLrUcDMaG0wqQzw_bG3zI8x6hGkuY3DpAuGmYUm4" },
   };
 }
 
