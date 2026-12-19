@@ -33,19 +33,22 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-    poweredByHeader: false,
-    images: {
-        remotePatterns: [
-            {
-                protocol: "https",
-                hostname: supabaseHostname,
-                pathname: "/storage/v1/object/public/**",
-            },
-        ],
-    },
-    async headers() {
-        return [{ source: "/(.*)", headers: securityHeaders }];
-    },
+  poweredByHeader: false,
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: supabaseHostname,
+        pathname: "/storage/v1/object/public/**",
+      },
+    ],
+  },
+  outputFileTracingIncludes: {
+    "/**": ["./src/assets/fonts/**/*"],
+  },
+  async headers() {
+    return [{ source: "/(.*)", headers: securityHeaders }];
+  },
 };
 
 const withNextIntl = createNextIntlPlugin();
