@@ -9,6 +9,7 @@ import { Anton, Inter, Yellowtail } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import ThemeSync from "@/components/ThemeSync";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { ViewTransition } from "react";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
@@ -51,20 +52,20 @@ export default async function LocaleLayout({ children, params }: Props) {
     setRequestLocale(locale);
 
     return (
-        <html
-            lang={locale}
-            data-theme="light"
-            suppressHydrationWarning
-            className={`${anton.variable} ${inter.variable} ${yellowtail.variable}`}
-        >
-            <body className="min-h-screen bg-page font-sans text-fg antialiased">
-                <ThemeSync />
-                <NextIntlClientProvider>
-                    <SiteHeader />
-                    {children}
-                    <SiteFooter />
-                </NextIntlClientProvider>
-            </body>
-        </html>
+      <html
+        lang={locale}
+        data-theme="light"
+        suppressHydrationWarning
+        className={`${anton.variable} ${inter.variable} ${yellowtail.variable}`}
+      >
+        <body className="min-h-screen bg-page font-sans text-fg antialiased">
+          <ThemeSync />
+          <NextIntlClientProvider>
+            <SiteHeader />
+            <ViewTransition>{children}</ViewTransition>
+            <SiteFooter />
+          </NextIntlClientProvider>
+        </body>
+      </html>
     );
 }

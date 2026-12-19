@@ -142,102 +142,128 @@ export default async function ProjectPage({
             : null;
 
     return (
-        <main className="mx-auto max-w-6xl px-4 py-6 sm:px-8">
-            <Link
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-8">
+        <Link
+          href={`/u/${project.author.username}`}
+          className="mb-6 inline-block py-2 text-sm font-semibold text-accent hover:underline"
+        >
+          <span aria-hidden="true">← </span>
+          {t("backToBook", { name: project.author.display_name })}
+        </Link>
+
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
+          <ProjectGallery projectId={project.id} images={galleryImages} />
+
+          <aside className="space-y-6">
+            <header className="space-y-4">
+              {project.seeking_collaborators && (
+                <span className="inline-block rounded-full bg-tag px-3 py-1.5 text-xs font-medium text-tag-fg">
+                  {t("collab")}
+                </span>
+              )}
+              <h1 className="font-display text-4xl uppercase leading-none tracking-tight sm:text-5xl">
+                <ScriptTitle text={project.title} />
+              </h1>
+
+              <Link
                 href={`/u/${project.author.username}`}
-                className="mb-6 inline-block py-2 text-sm font-semibold text-accent hover:underline"
-            >
-                <span aria-hidden="true">← </span>
-                {t("backToBook", { name: project.author.display_name })}
-            </Link>
+                className="flex w-fit items-center gap-3 hover:text-accent"
+              >
+                <Avatar
+                  url={avatarUrl(project.author.avatar_path)}
+                  name={project.author.display_name}
+                  size={44}
+                />
+                <span>
+                  <span className="block font-semibold leading-tight">
+                    {project.author.display_name}
+                  </span>
+                  <span className="block text-xs text-muted">
+                    {t("publishedOn", {
+                      date: format.dateTime(new Date(project.created_at), {
+                        dateStyle: "long",
+                      }),
+                    })}
+                  </span>
+                </span>
+              </Link>
+            </header>
 
-            <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
-                <ProjectGallery images={galleryImages} />
+            <p className="whitespace-pre-line break-words leading-relaxed text-muted">
+              {project.description}
+            </p>
 
-                <aside className="space-y-6">
-                    <header className="space-y-4">
-                        {project.seeking_collaborators && (
-                            <span className="inline-block rounded-full bg-tag px-3 py-1.5 text-xs font-medium text-tag-fg">
-                                {t("collab")}
-                            </span>
-                        )}
-                        <h1 className="font-display text-4xl uppercase leading-none tracking-tight sm:text-5xl">
-                            <ScriptTitle text={project.title} />
-                        </h1>
+            <ul className="flex flex-wrap gap-2 text-xs font-medium">
+              <li className="inline-flex min-h-8 items-center rounded-full bg-tag px-3 text-tag-fg">
+                {tDisc(project.discipline)}
+              </li>
+              <li className="inline-flex min-h-8 items-center rounded-full border border-line px-3 text-muted">
+                {project.status === "finished"
+                  ? t("statusFinished")
+                  : t("statusInProgress")}
+              </li>
+              {project.tags.map((tag) => (
+                <li key={tag}>
+                  <Link
+                    href={{ pathname: "/feed", query: { tag } }}
+                    className="inline-flex min-h-8 items-center rounded-full bg-tag px-3 text-tag-fg hover:opacity-80"
+                  >
+                    #{tag}
+                  </Link>
+                </li>
+              ))}
+            </ul>
 
-                        <Link
-                            href={`/u/${project.author.username}`}
-                            className="flex w-fit items-center gap-3 hover:text-accent"
-                        >
-                            <Avatar url={avatarUrl(project.author.avatar_path)} name={project.author.display_name} size={44} />
-                            <span>
-                                <span className="block font-semibold leading-tight">{project.author.display_name}</span>
-                                <span className="block text-xs text-muted">
-                                    {t("publishedOn", {
-                                        date: format.dateTime(new Date(project.created_at), { dateStyle: "long" }),
-                                    })}
-                                </span>
-                            </span>
-                        </Link>
-                    </header>
-
-                    <p className="whitespace-pre-line break-words leading-relaxed text-muted">{project.description}</p>
-
-                    <ul className="flex flex-wrap gap-2 text-xs font-medium">
-                        <li className="inline-flex min-h-8 items-center rounded-full bg-tag px-3 text-tag-fg">
-                            {tDisc(project.discipline)}
-                        </li>
-                        <li className="inline-flex min-h-8 items-center rounded-full border border-line px-3 text-muted">
-                            {project.status === "finished" ? t("statusFinished") : t("statusInProgress")}
-                        </li>
-                        {project.tags.map((tag) => (
-                            <li key={tag}>
-                                <Link
-                                    href={{ pathname: "/feed", query: { tag } }}
-                                    className="inline-flex min-h-8 items-center rounded-full bg-tag px-3 text-tag-fg hover:opacity-80"
-                                >
-                                    #{tag}
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-
-                    <div className="flex flex-wrap items-center gap-3">
-                        {project.seeking_collaborators && !isOwner && (
-                            <CollabRequestForm
-                                projectId={project.id}
-                                loggedIn={!!user}
-                                initialStatus={
-                                    (myRequest?.status as "pending" | "accepted" | "declined" | undefined) ?? null
-                                }
-                            />
-                        )}
-                        <LikeButton
-                            projectId={project.id}
-                            initialCount={likeCount}
-                            initialLiked={liked}
-                            loggedIn={!!user}
-                        />
-                        <SaveButton projectId={project.id} initialSaved={saved} loggedIn={!!user} />
-                        <ShareButton title={project.title} />
-                    </div>
-
-                    {isOwner && (
-                        <div className="flex flex-wrap items-center gap-4">
-                            <Link href={`/p/${project.id}/edit`} className={pillGhost}>
-                                {t("edit")}
-                            </Link>
-                            <DeleteProjectButton projectId={project.id} />
-                        </div>
-                    )}
-
-                    {user && !isOwner && <ReportButton targetType="project" targetId={project.id} />}
-
-                    <div className="border-t border-line pt-6">
-                        <Comments projectId={project.id} projectAuthorId={project.author_id} userId={user?.id ?? null} />
-                    </div>
-                </aside>
+            <div className="flex flex-wrap items-center gap-3">
+              {project.seeking_collaborators && !isOwner && (
+                <CollabRequestForm
+                  projectId={project.id}
+                  loggedIn={!!user}
+                  initialStatus={
+                    (myRequest?.status as
+                      | "pending"
+                      | "accepted"
+                      | "declined"
+                      | undefined) ?? null
+                  }
+                />
+              )}
+              <LikeButton
+                projectId={project.id}
+                initialCount={likeCount}
+                initialLiked={liked}
+                loggedIn={!!user}
+              />
+              <SaveButton
+                projectId={project.id}
+                initialSaved={saved}
+                loggedIn={!!user}
+              />
+              <ShareButton title={project.title} />
             </div>
-        </main>
+
+            {isOwner && (
+              <div className="flex flex-wrap items-center gap-4">
+                <Link href={`/p/${project.id}/edit`} className={pillGhost}>
+                  {t("edit")}
+                </Link>
+                <DeleteProjectButton projectId={project.id} />
+              </div>
+            )}
+
+            {user && !isOwner && (
+              <ReportButton targetType="project" targetId={project.id} />
+            )}
+
+            <div className="border-t border-line pt-6">
+              <Comments
+                projectId={project.id}
+                projectAuthorId={project.author_id}
+                userId={user?.id ?? null}
+              />
+            </div>
+          </aside>
+        </div>
+      </main>
     );
 }

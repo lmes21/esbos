@@ -5,6 +5,7 @@ import {
   useEffect,
   useRef,
   useState,
+  ViewTransition,
   type TouchEvent,
 } from "react";
 import Image from "next/image";
@@ -37,7 +38,7 @@ function Icon({ d }: { d: string }) {
 const roundBtn =
   "pointer-events-auto grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20";
 
-export default function ProjectGallery({ images }: { images: GalleryImage[] }) {
+export default function ProjectGallery({ images, projectId }: { images: GalleryImage[]; projectId?: string; }) {
   const t = useTranslations("Gallery");
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
@@ -192,17 +193,23 @@ export default function ProjectGallery({ images }: { images: GalleryImage[] }) {
           aria-label={t("zoom")}
           className="group relative inline-block max-w-full cursor-zoom-in rounded-3xl"
         >
-          <Image
-            ref={mainImgRef}
-            key={current.url}
-            src={current.url}
-            alt={current.alt}
-            width={0}
-            height={0}
-            sizes="(min-width: 1024px) 60vw, 100vw"
-            priority
-            className="block h-auto max-h-[80vh] w-auto max-w-full rounded-3xl"
-          />
+          <ViewTransition
+            name={projectId ? `project-${projectId}` : undefined}
+            share="auto"
+            default="none"
+          >
+            <Image
+              ref={mainImgRef}
+              key={current.url}
+              src={current.url}
+              alt={current.alt}
+              width={0}
+              height={0}
+              sizes="(min-width: 1024px) 60vw, 100vw"
+              priority
+              className="block h-auto max-h-[80vh] w-auto max-w-full rounded-3xl"
+            />
+          </ViewTransition>
           <span
             aria-hidden="true"
             className="absolute bottom-3 right-3 grid h-10 w-10 place-items-center rounded-full bg-black/55 text-white transition group-hover:bg-black/75"

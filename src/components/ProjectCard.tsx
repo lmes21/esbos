@@ -5,6 +5,7 @@ import SaveButton from "@/components/SaveButton";
 import { Link } from "@/i18n/navigation";
 import { avatarUrl } from "@/lib/avatar";
 import { projectImageUrl } from "@/lib/projects";
+import { ViewTransition } from "react";
 
 export type ProjectCardData = {
   id: string;
@@ -54,18 +55,24 @@ export default function ProjectCard({
           aria-hidden="true"
           className="block"
         >
-          <div className="relative aspect-[4/5] w-full">
-            {cover && (
-              <Image
-                src={projectImageUrl(cover.path)}
-                alt={cover.alt_text || project.title}
-                fill
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                priority={priority}
-                className="object-cover transition duration-500 motion-safe:can-hover:group-hover:scale-105"
-              />
-            )}
-          </div>
+          <ViewTransition
+            name={`project-${project.id}`}
+            share="auto"
+            default="none"
+          >
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl">
+              {cover && (
+                <Image
+                  src={projectImageUrl(cover.path)}
+                  alt={cover.alt_text || project.title}
+                  fill
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  priority={priority}
+                  className="object-cover transition duration-500 motion-safe:can-hover:group-hover:scale-105"
+                />
+              )}
+            </div>
+          </ViewTransition>
         </Link>
 
         {/* Degradado con "Ver proyecto" (solo con ratón o al enfocar con teclado) */}
