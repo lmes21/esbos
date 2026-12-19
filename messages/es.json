@@ -172,7 +172,10 @@
         "next": "Siguiente",
         "page": "Página {page} de {total}",
         "filters": "Filtros",
-        "removeTag": "Quitar la etiqueta {tag}"
+        "removeTag": "Quitar la etiqueta {tag}",
+        "tabs": "Origen de los proyectos",
+        "tabAll": "Todos",
+        "tabFollowing": "Siguiendo"
     },
 
     "Comments": {
@@ -453,7 +456,9 @@
         "feedEmptyText": "Sé la primera persona en subir uno.",
         "feedEmptyCta": "Subir proyecto",
         "inboxReceivedTitle": "Nada por aquí",
-        "inboxSentTitle": "Aún no has propuesto nada"
+        "inboxSentTitle": "Aún no has propuesto nada",
+        "followingEmptyTitle": "Aquí aparecerán tus artistas",
+        "followingEmptyText": "Sigue a otras personas desde su perfil y sus proyectos saldrán en esta pestaña."
     },
 
     "Share": {

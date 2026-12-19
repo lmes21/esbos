@@ -172,7 +172,10 @@
         "next": "Següent",
         "page": "Pàgina {page} de {total}",
         "filters": "Filtres",
-        "removeTag": "Treure l'etiqueta {tag}"
+        "removeTag": "Treure l'etiqueta {tag}",
+        "tabs": "Origen dels projectes",
+        "tabAll": "Tots",
+        "tabFollowing": "Seguint"
     },
 
     "Comments": {
@@ -453,7 +456,9 @@
         "feedEmptyText": "Sigues la primera persona a pujar-ne un.",
         "feedEmptyCta": "Pujar projecte",
         "inboxReceivedTitle": "Res per aquí",
-        "inboxSentTitle": "Encara no has proposat res"
+        "inboxSentTitle": "Encara no has proposat res",
+        "followingEmptyTitle": "Aquí apareixeran els teus artistes",
+        "followingEmptyText": "Segueix altres persones des del seu perfil i els seus projectes eixiran en aquesta pestanya."
     },
 
     "Share": {
