@@ -193,7 +193,16 @@
             "auth": "Inicia sessió per a comentar.",
             "generic": "Alguna cosa ha anat malament. Torna-ho a provar.",
             "rateLimit": "Estàs comentant massa ràpid. Espera un minut."
-        }
+        },
+        "reply": "Respondre",
+        "replyLabel": "La teua resposta",
+        "replyPlaceholder": "Escriu una resposta…",
+        "replySend": "Enviar resposta",
+        "replyCancel": "Cancel·lar",
+        "replyError": "No s'ha pogut enviar la resposta.",
+        "replyRateLimit": "Vas massa ràpid. Espera un moment i torna-ho a provar.",
+        "likeComment": "M'agrada aquest comentari",
+        "unlikeComment": "Treure el m'agrada del comentari"
     },
     
     "Disciplines": {

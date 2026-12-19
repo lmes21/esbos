@@ -193,7 +193,16 @@
             "auth": "Inicia sesión para comentar.",
             "generic": "Algo ha ido mal. Inténtalo de nuevo.",
             "rateLimit": "Estás comentando demasiado rápido. Espera un minuto."
-        }
+        },
+        "reply": "Responder",
+        "replyLabel": "Tu respuesta",
+        "replyPlaceholder": "Escribe una respuesta…",
+        "replySend": "Enviar respuesta",
+        "replyCancel": "Cancelar",
+        "replyError": "No se ha podido enviar la respuesta.",
+        "replyRateLimit": "Vas muy rápido. Espera un momento y vuelve a intentarlo.",
+        "likeComment": "Me gusta este comentario",
+        "unlikeComment": "Quitar el me gusta del comentario"
     },
     
     "Disciplines": {
