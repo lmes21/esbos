@@ -17,6 +17,7 @@ import Comments from "./Comments";
 import DeleteProjectButton from "./DeleteProjectButton";
 import { SITE_NAME } from "@/lib/site";
 import ShareButton from "@/components/ShareButton";
+import { getUser } from "@/lib/supabase/user";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -85,61 +86,63 @@ export default async function ProjectPage({
     const tDisc = await getTranslations("Disciplines");
     const format = await getFormatter();
 
-    const supabase = await createClient();
-    const { data } = await supabase
-        .from("projects")
-        .select(
-            "id, author_id, title, description, status, discipline, tags, seeking_collaborators, created_at, author:profiles(username, display_name, avatar_path), project_images(path, position, alt_text)",
-        )
-        .eq("id", id)
-        .maybeSingle();
-    const project = data as unknown as ProjectDetail | null;
-    if (!project) notFound();
-    const {
-        data: { user },
-    } = await supabase.auth.getUser();
-    const isOwner = user?.id === project.author_id;
+        const supabase = await createClient();
+        const [{ data }, user] = await Promise.all([
+          supabase
+            .from("projects")
+            .select(
+              "id, author_id, title, description, status, discipline, tags, seeking_collaborators, created_at, author:profiles(username, display_name, avatar_path), project_images(path, position, alt_text)",
+            )
+            .eq("id", id)
+            .maybeSingle(),
+          getUser(),
+        ]);
+        const project = data as unknown as ProjectDetail | null;
+        if (!project) notFound();
+        const isOwner = user?.id === project.author_id;
 
-    const images = [...project.project_images].sort((a, b) => a.position - b.position);
-    const galleryImages = images.map((img) => ({
-        url: projectImageUrl(img.path),
-        alt: img.alt_text || project.title,
-    }));
+        const images = [...project.project_images].sort(
+          (a, b) => a.position - b.position,
+        );
+        const galleryImages = images.map((img) => ({
+          url: projectImageUrl(img.path),
+          alt: img.alt_text || project.title,
+        }));
 
-    const likeCount =
-        (await supabase.from("likes").select("*", { count: "exact", head: true }).eq("project_id", project.id))
-            .count ?? 0;
-    const liked = user
-        ? !!(
-            await supabase
+        const [likesRes, likedRes, savedRes, requestRes] = await Promise.all([
+          supabase
+            .from("likes")
+            .select("*", { count: "exact", head: true })
+            .eq("project_id", project.id),
+          user
+            ? supabase
                 .from("likes")
                 .select("project_id")
                 .eq("project_id", project.id)
                 .eq("user_id", user.id)
                 .maybeSingle()
-        ).data
-        : false;
-    const saved = user
-        ? !!(
-            await supabase
+            : null,
+          user
+            ? supabase
                 .from("saves")
                 .select("project_id")
                 .eq("project_id", project.id)
                 .eq("user_id", user.id)
                 .maybeSingle()
-        ).data
-        : false;
-    const myRequest =
-        user && !isOwner
-            ? (
-                await supabase
-                    .from("collab_requests")
-                    .select("status")
-                    .eq("project_id", project.id)
-                    .eq("sender_id", user.id)
-                    .maybeSingle()
-            ).data
-            : null;
+            : null,
+          user && !isOwner
+            ? supabase
+                .from("collab_requests")
+                .select("status")
+                .eq("project_id", project.id)
+                .eq("sender_id", user.id)
+                .maybeSingle()
+            : null,
+        ]);
+        const likeCount = likesRes.count ?? 0;
+        const liked = !!likedRes?.data;
+        const saved = !!savedRes?.data;
+        const myRequest = requestRes?.data ?? null;
 
     return (
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-8">

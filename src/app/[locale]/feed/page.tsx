@@ -8,6 +8,7 @@ import ScriptTitle from "@/components/ScriptTitle";
 import EmptyState from "@/components/EmptyState";
 import { pillGhost, pillPrimary } from "@/components/ui";
 import { getSavedIds } from "@/lib/saves/queries";
+import { getUser } from "@/lib/supabase/user";
 
 const PAGE_SIZE = 12;
 
@@ -52,14 +53,14 @@ export default async function FeedPage({
     if (filters.collab) query = query.eq("seeking_collaborators", true);
     if (filters.tag) query = query.contains("tags", [filters.tag]);
 
-    const { data, count, error } = await query;
+    const [{ data, count, error }, user] = await Promise.all([
+      query,
+      getUser(),
+    ]);
     const projects = error ? [] : ((data ?? []) as unknown as ProjectCardData[]);
     const total = error ? 0 : (count ?? 0);
     const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
     const hasFilters = Boolean(filters.discipline || filters.status || filters.tag || filters.collab);
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
     const savedIds = await getSavedIds(
       supabase,
       user?.id,

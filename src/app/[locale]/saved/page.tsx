@@ -4,6 +4,7 @@ import ProjectCard, { type ProjectCardData } from "@/components/ProjectCard";
 import { pillPrimary } from "@/components/ui";
 import { Link, redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { getUser } from "@/lib/supabase/user";
 
 export default async function SavedPage({
   params,
@@ -16,9 +17,7 @@ export default async function SavedPage({
   const tStates = await getTranslations("States");
 
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getUser();
   if (!user) return redirect({ href: "/login", locale });
 
   const { data } = await supabase

@@ -218,11 +218,11 @@ export default function LandingScroll({
                                       <Image
                                         src={p.url}
                                         alt=""
-                                        loading={i < 4 ? "eager" : "lazy"}
-                                        fetchPriority={i < 2 ? "high" : "auto"}
+                                        width={460}
                                         height={600}
                                         sizes="(min-width: 768px) 230px, 150px"
-                                        loading="lazy"
+                                        loading={i < 4 ? "eager" : "lazy"}
+                                        fetchPriority={i < 2 ? "high" : "auto"}
                                         className="h-[195px] w-full rounded-2xl object-cover shadow-lg md:h-[300px]"
                                       />
                                       <p className="mt-2 truncate px-0.5 text-xs font-semibold text-fg md:text-sm">

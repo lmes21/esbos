@@ -1,18 +1,19 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Avatar from "@/components/Avatar";
 import BookViewer, { type BookProject } from "@/components/BookViewer";
+import EmptyState from "@/components/EmptyState";
 import ProfileStats from "@/components/ProfileStats";
 import ProjectCard, { type ProjectCardData } from "@/components/ProjectCard";
 import { pillGhost, pillPrimary } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { avatarUrl } from "@/lib/avatar";
 import { projectImageUrl } from "@/lib/projects";
-import { createClient } from "@/lib/supabase/server";
-import EmptyState from "@/components/EmptyState";
-import type { Metadata } from "next";
-import { SITE_NAME } from "@/lib/site";
 import { getSavedIds } from "@/lib/saves/queries";
+import { SITE_NAME } from "@/lib/site";
+import { createClient } from "@/lib/supabase/server";
+import { getUser } from "@/lib/supabase/user";
 
 type ProfileProject = ProjectCardData & {
   description: string;
@@ -92,12 +93,8 @@ export default async function PublicProfilePage({
     .maybeSingle();
   if (!profile) notFound();
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  const isOwn = user?.id === profile.id;
-
-  const [{ data }, followersRes, followingRes] = await Promise.all([
+  const [user, { data }, followersRes, followingRes] = await Promise.all([
+    getUser(),
     supabase
       .from("projects")
       .select(
@@ -114,29 +111,30 @@ export default async function PublicProfilePage({
       .select("*", { count: "exact", head: true })
       .eq("follower_id", profile.id),
   ]);
+  const isOwn = user?.id === profile.id;
   const projects = (data ?? []) as unknown as ProfileProject[];
   const totalLikes = projects.reduce(
     (sum, p) => sum + (p.likes?.[0]?.count ?? 0),
     0,
   );
   const seeksCollab = projects.some((p) => p.seeking_collaborators);
-  const savedIds = await getSavedIds(
-    supabase,
-    user?.id,
-    projects.map((p) => p.id),
-  );
 
-  const isFollowing =
+  const [savedIds, followRes] = await Promise.all([
+    getSavedIds(
+      supabase,
+      user?.id,
+      projects.map((p) => p.id),
+    ),
     user && !isOwn
-      ? !!(
-          await supabase
-            .from("follows")
-            .select("follower_id")
-            .eq("follower_id", user.id)
-            .eq("following_id", profile.id)
-            .maybeSingle()
-        ).data
-      : false;
+      ? supabase
+          .from("follows")
+          .select("follower_id")
+          .eq("follower_id", user.id)
+          .eq("following_id", profile.id)
+          .maybeSingle()
+      : null,
+  ]);
+  const isFollowing = !!followRes?.data;
 
   const bookProjects: BookProject[] = projects.map((p) => ({
     id: p.id,

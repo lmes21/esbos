@@ -6,6 +6,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { Link } from "@/i18n/navigation";
 import { logout } from "@/lib/auth/actions";
 import { createClient } from "@/lib/supabase/server";
+import { getUser } from "@/lib/supabase/user";
 
 const cta =
     "inline-flex min-h-11 items-center rounded-full bg-brand-grad px-6 py-2.5 text-sm font-semibold text-brand-fg transition hover:opacity-90";
@@ -16,9 +17,7 @@ export default async function SiteHeader() {
     const tSaves = await getTranslations("Saves");
 
     const supabase = await createClient();
-    const {
-        data: { user },
-    } = await supabase.auth.getUser();
+    const user = await getUser();
 
     let username: string | null = null;
     if (user) {

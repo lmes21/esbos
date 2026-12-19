@@ -7,6 +7,7 @@ import { avatarUrl } from "@/lib/avatar";
 import { createClient } from "@/lib/supabase/server";
 import EmptyState from "@/components/EmptyState";
 import { pillGhost } from "@/components/ui";
+import { getUser } from "@/lib/supabase/user";
 
 type Person = { username: string; display_name: string; avatar_path: string | null };
 type Row = {
@@ -31,9 +32,7 @@ export default async function InboxPage({ params }: { params: Promise<{ locale: 
     const format = await getFormatter();
 
     const supabase = await createClient();
-    const {
-        data: { user },
-    } = await supabase.auth.getUser();
+    const user = await getUser();
     if (!user) return redirect({ href: "/login", locale });
 
     const [receivedRes, sentRes] = await Promise.all([
