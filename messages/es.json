@@ -422,7 +422,12 @@
     },
     
     "Gallery": {
-        "view": "Ver imagen {n} de {total}"
+        "view": "Ver imagen {n} de {total}",
+        "zoom": "Ampliar imagen",
+        "close": "Cerrar",
+        "prev": "Imagen anterior",
+        "next": "Imagen siguiente",
+        "counter": "{n} / {total}"
     },
 
     "States": {
