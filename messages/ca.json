@@ -447,5 +447,10 @@
         "feedEmptyCta": "Pujar projecte",
         "inboxReceivedTitle": "Res per aquí",
         "inboxSentTitle": "Encara no has proposat res"
+    },
+
+    "Share": {
+        "share": "Compartir projecte",
+        "copied": "Enllaç copiat"
     }
 }

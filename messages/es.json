@@ -447,5 +447,10 @@
         "feedEmptyCta": "Subir proyecto",
         "inboxReceivedTitle": "Nada por aquí",
         "inboxSentTitle": "Aún no has propuesto nada"
+    },
+
+    "Share": {
+        "share": "Compartir proyecto",
+        "copied": "Enlace copiado"
     }
 }

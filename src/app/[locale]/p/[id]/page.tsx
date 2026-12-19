@@ -16,6 +16,7 @@ import type { Metadata } from "next";
 import Comments from "./Comments";
 import DeleteProjectButton from "./DeleteProjectButton";
 import { SITE_NAME } from "@/lib/site";
+import ShareButton from "@/components/ShareButton";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -218,6 +219,7 @@ export default async function ProjectPage({
                             loggedIn={!!user}
                         />
                         <SaveButton projectId={project.id} initialSaved={saved} loggedIn={!!user} />
+                        <ShareButton title={project.title} />
                     </div>
 
                     {isOwner && (
