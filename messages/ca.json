@@ -31,7 +31,8 @@
             "haveAccount": "Ja tens compte?",
             "goLogin": "Entra",
             "successTitle": "Revisa el teu correu",
-            "successText": "T'hem enviat un enllaç per a confirmar el teu compte. Si no el veus, mira en la carpeta de correu brossa."
+            "successText": "T'hem enviat un enllaç per a confirmar el teu compte. Si no el veus, mira en la carpeta de correu brossa.",
+            "emailConfirm": "Repeteix el teu correu"
         },
         "login": {
             "title": "Entra en Esbós",
@@ -65,7 +66,8 @@
             "notConfirmed": "Encara no has confirmat el correu. Revisa la safata d'entrada.",
             "expiredLink": "L'enllaç ha caducat. Demana'n un de nou.",
             "samePassword": "La contrasenya nova ha de ser diferent de l'anterior.",
-            "generic": "Alguna cosa ha anat malament. Torna-ho a provar."
+            "generic": "Alguna cosa ha anat malament. Torna-ho a provar.",
+            "emailMismatch": "Els dos correus no coincideixen. Revisa'ls."
         }
     },
 

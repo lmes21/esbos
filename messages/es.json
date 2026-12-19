@@ -31,7 +31,8 @@
             "haveAccount": "¿Ya tienes cuenta?",
             "goLogin": "Entra",
             "successTitle": "Revisa tu correo",
-            "successText": "Te hemos enviado un enlace para confirmar tu cuenta. Si no lo ves, mira en la carpeta de spam."
+            "successText": "Te hemos enviado un enlace para confirmar tu cuenta. Si no lo ves, mira en la carpeta de spam.",
+            "emailConfirm": "Repite tu correo"
         },
         "login": {
             "title": "Entra en Esbós",
@@ -65,7 +66,8 @@
             "notConfirmed": "Aún no has confirmado tu correo. Revisa tu bandeja de entrada.",
             "expiredLink": "El enlace ha caducado. Pide uno nuevo.",
             "samePassword": "La contraseña nueva debe ser distinta de la anterior.",
-            "generic": "Algo ha ido mal. Inténtalo de nuevo."
+            "generic": "Algo ha ido mal. Inténtalo de nuevo.",
+            "emailMismatch": "Los dos correos no coinciden. Revísalos."
         }
     },
 

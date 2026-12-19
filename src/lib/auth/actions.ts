@@ -11,15 +11,16 @@ import {
 } from "@/lib/validation/auth";
 
 export type AuthErrorCode =
-    | "invalid"
-    | "usernameTaken"
-    | "weakPassword"
-    | "rateLimit"
-    | "invalidCredentials"
-    | "notConfirmed"
-    | "expiredLink"
-    | "samePassword"
-    | "generic";
+  | "invalid"
+  | "usernameTaken"
+  | "weakPassword"
+  | "rateLimit"
+  | "invalidCredentials"
+  | "notConfirmed"
+  | "expiredLink"
+  | "samePassword"
+  | "emailMismatch"
+  | "generic";
 
 export type AuthState =
     | { status: "idle" }
@@ -43,6 +44,11 @@ export async function signup(
         email: text(formData, "email"),
     };
 
+    const emailConfirm = text(formData, "emailConfirm");
+    if (values.email.toLowerCase() !== emailConfirm.toLowerCase()) {
+        return { status: "error", error: "emailMismatch", values };
+    }
+
     const parsed = signupSchema.safeParse({
         ...values,
         password: String(formData.get("password") ?? ""),
@@ -63,12 +69,12 @@ export async function signup(
 
     const locale = await getLocale();
     const { error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-            emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/callback?locale=${locale}`,
-            data: { username, display_name: displayName },
-        },
+      email,
+      password,
+      options: {
+        emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/callback?locale=${locale}`,
+        data: { username, display_name: displayName, locale },
+      },
     });
 
     if (error) {
