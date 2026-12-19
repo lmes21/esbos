@@ -68,6 +68,15 @@ export async function signup(
     if (existing) return { status: "error", error: "usernameTaken", values };
 
     const locale = await getLocale();
+    const { data: taken } = await supabase
+      .from("profiles")
+      .select("id")
+      .eq("username", values.username.toLowerCase())
+      .maybeSingle();
+
+    if (taken) {
+      return { status: "error", error: "usernameTaken", values };
+    }
     const { error } = await supabase.auth.signUp({
       email,
       password,
