@@ -438,6 +438,24 @@
         "inboxPending": "Propostes, {count} pendents"
     },
 
+    "Notifications": {
+        "title": "Notificacions",
+        "link": "Notificacions",
+        "unread": "{count, plural, one {# notificació sense llegir} other {# notificacions sense llegir}}",
+        "new": "Nova",
+        "someone": "Algú",
+        "emptyTitle": "Tot tranquil per ací",
+        "emptyText": "Quan algú done m'agrada, comente o et seguisca, ho veuràs ací.",
+        "text": {
+            "project_like": "ha donat m'agrada al teu projecte",
+            "comment": "ha comentat al teu projecte",
+            "reply": "ha respost al teu comentari a",
+            "comment_like": "ha donat m'agrada al teu comentari a",
+            "follow": "ha començat a seguir-te",
+            "collab_request": "t'ha proposat col·laborar a"
+        }
+    },
+
     "Saves": {
         "save": "Desa el projecte",
         "unsave": "Treure dels desats",

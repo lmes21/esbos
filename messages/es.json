@@ -438,6 +438,24 @@
         "inboxPending": "Propuestas, {count} pendientes"
     },
 
+    "Notifications": {
+        "title": "Notificaciones",
+        "link": "Notificaciones",
+        "unread": "{count, plural, one {# notificación sin leer} other {# notificaciones sin leer}}",
+        "new": "Nueva",
+        "someone": "Alguien",
+        "emptyTitle": "Todo tranquilo por aquí",
+        "emptyText": "Cuando alguien dé me gusta, comente o te siga, lo verás aquí.",
+        "text": {
+            "project_like": "ha dado me gusta a tu proyecto",
+            "comment": "ha comentado en tu proyecto",
+            "reply": "ha respondido a tu comentario en",
+            "comment_like": "ha dado me gusta a tu comentario en",
+            "follow": "ha empezado a seguirte",
+            "collab_request": "te ha propuesto colaborar en"
+        }
+    },
+
     "Saves": {
         "save": "Guardar proyecto",
         "unsave": "Quitar de guardados",
